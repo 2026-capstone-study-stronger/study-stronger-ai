@@ -6,12 +6,12 @@
 시험 내용
   1. 사진 1장 → 전사 01(v1, OCR) 계약 통과 · 확인 필요(7+k 오독)
   2. 학생 확인 → 01(v2, USER_EDIT, confirmed) · 확인 항목 비움 · 없는 문항 번호는 거부
-  3. 평가 → 02 계약 통과 · itemLabel · transcriptionVersion 2 · 같은 작업·시도면 같은 평가 ID
+  3. 평가 → 02 계약 통과 · itemIndex/itemLabel · transcriptionVersion 2 · 같은 작업·시도면 같은 평가 ID · 쪽 이미지 · 실패 문항만 재시도 · 자체 검사
   4. PDF 7쪽 + 사진 1장 = 8쪽 → 5쪽씩 2번 전사 · 쪽 번호·블록 ID가 실제 쪽 · fileId/pageInFile 그대로
   5. 21쪽 · 깨진 PDF · 지원 안 하는 형식 → REJECTED UNREADABLE
   6. API 오류 → FAILED PROVIDER_ERROR · 출력 형식 오류 → FAILED LLM_OUTPUT_INVALID (전사·평가 모두)
   7. 학생 글씨 없음 → REJECTED NO_HANDWRITING · 정답 미입력이면 최종 답 상한 미적용(D4)
-  8. 과정·단원 코드 → 개념 목록·단원 이름이 바뀜 · 모르는 코드는 거부
+  8. 과정·단원 코드 → 개념 목록·단원 이름이 바뀜 · 모르는 코드는 거부 · 단원 없으면 전체 목록 + UNIT_NOT_SPECIFIED
   9. 평가 프롬프트 v0.5 → 자리표시자가 모두 채워짐
  10. (SERVER_REPO가 있을 때) 서버 prototype_contracts.validate 규칙으로 01·02·03 통과
 """
@@ -94,14 +94,14 @@ check("1b. 7+k 오독 → 학생 확인 필요", t.get("needsStudentCheck") is T
 # 2 ---------------------------------------------------------------------------
 c = tr1["checkItems"][0]
 tr2 = wa.apply_confirmation(tr1, [{"blockId": c["blockId"], "lineIndex": c["lineIndex"], "content": "$f(-1)=-1-3+9+k=5+k=10$"}],
-                            [{"itemLabel": "1", "finalAnswer": "5"}])
+                            [{"itemIndex": 0, "finalAnswer": "5"}])
 edited = [b for it in tr2["items"] for b in it["studentBlocks"] if b["blockId"] == c["blockId"]][0]
 check("2. 확인 반영 → 01 v2 USER_EDIT confirmed", tr2["version"] == 2 and tr2["sourceKind"] == "USER_EDIT" and tr2["confirmed"]
       and tr2["pages"] == tr1["pages"] and tr2["transcriptionId"] == tr1["transcriptionId"])
 check("2b. 고친 줄 반영 · edited · 확인 항목 비움 · 답 CONFIRMED", "5+k=10" in edited["content"] and edited["edited"]
       and tr2["checkItems"] == [] and tr2["finalSelection"][0]["decision"] == "CONFIRMED" and tr2["finalSelection"][0]["finalAnswer"] == "5")
 try:
-    wa.apply_confirmation(tr1, [], [{"itemLabel": "9", "finalAnswer": "1"}])
+    wa.apply_confirmation(tr1, [], [{"itemIndex": 9, "finalAnswer": "1"}])
     check("2c. 없는 문항 번호 거부", False)
 except ValueError:
     check("2c. 없는 문항 번호 거부", True)
@@ -112,7 +112,25 @@ ev = wa.run_evaluation(tr2, [{"itemLabel": "1", "answer": "5"}], unit_code="MATH
 r = ev["results"][0]
 e = r["evaluation"]["evaluation"]
 check("3. 평가 → 02 COMPLETED 계약 통과 · LEVEL_3", r["status"] == "COMPLETED" and e["scoreScale"] == "LEVEL_3" and ev["contractVersion"] == "AI_20261027")
-check("3b. itemLabel · 확인한 전사 버전(2) · 전사 ID", e["itemLabel"] == "1" and e["transcriptionVersion"] == 2 and e["transcriptionId"] == tr2["transcriptionId"])
+check("3b. itemIndex 0 · itemLabel · 확인한 전사 버전(2) · 전사 ID · attemptNo", e["itemIndex"] == 0 and r["itemIndex"] == 0 and e["itemLabel"] == "1"
+      and r["attemptNo"] == 1 and e["transcriptionVersion"] == 2 and e["transcriptionId"] == tr2["transcriptionId"])
+by_label = wa.apply_confirmation(tr1, [], [{"itemLabel": "1", "finalAnswer": "5"}])
+check("3f. 번호가 하나로 정해지면 itemLabel로 답해도 됨", by_label["finalSelection"][0]["decision"] == "CONFIRMED" and by_label["finalSelection"][0]["itemIndex"] == 0)
+check("3g. 확인 화면용 쪽 이미지(pageImages) 함께 돌려줌", len(t["pageImages"]) == len(tr1["pages"]) == 1 and isinstance(t["pageImages"][0]["content"], bytes)
+      and t["pageImages"][0]["fileId"] == tr1["pages"][0]["fileId"])
+only = wa.run_evaluation(tr2, None, meta={"jobId": job, "attempt": 2}, only_items=[0])["results"]
+check("3h. 실패 문항만 다시(only_items, attempt 2)", len(only) == 1 and only[0]["itemIndex"] == 0 and only[0]["attemptNo"] == 2)
+bad = copy.deepcopy(r["evaluation"])
+bad["evaluation"].update({"score": 0, "grade": "A", "gradeCapped": True, "normalizedScore": 0})
+bad2 = copy.deepcopy(r["evaluation"])
+bad2["evaluation"]["criteria"][0].update({"score": 0, "level": "미충족"})
+fails = 0
+for x in (bad, bad2):
+    try:
+        wa.check_contract("evaluation", x)
+    except wa.ContractViolation:
+        fails += 1
+check("3i. 자체 검사: 상한인데 0점·A, 항목 합≠총점 → 거부 (009 v2와 같은 규칙)", fails == 2)
 check("3c. 학생이 답했으니 '최종 풀이 확인 필요' 사유 없음", not any("최종 풀이" in x for x in e["reviewReasons"]))
 again = wa.run_evaluation(tr2, None, meta={"jobId": job})["results"][0]["evaluation"]["evaluationId"]
 other = wa.run_evaluation(tr2, None, meta={"jobId": job, "attempt": 2})["results"][0]["evaluation"]["evaluationId"]
@@ -182,8 +200,13 @@ fx = pl._fixed("MATH-2022-PROB-STAT")
 u = pl.build_eval_user({"items": []}, None, "PROBLEM_SOLVING", "MATH-2022-PROB-STAT")
 check("8. 확률과 통계 → 그 과정 개념 목록·요소표 안내·단원 이름", "MATH-2022-PROB-STAT-" in fx["system"] and "MATH-2022-CAL1-" not in fx["system"]
       and pl.NO_ELEMENTS in fx["system"] and "확률과 통계 · 통계" in u and "미적분Ⅰ" not in fx["system"])
-cal = pl._fixed(None)
-check("8b. 단원 없음 → 미적분Ⅰ (요소표 있음)", "MATH-2022-CAL1-DIFF-006" in cal["system"] and pl.NO_ELEMENTS not in cal["system"])
+cal = pl._fixed("MATH-2022-CAL1")
+check("8b. 미적분Ⅰ → 요소표 있음", "MATH-2022-CAL1-DIFF-006" in cal["system"] and pl.NO_ELEMENTS not in cal["system"])
+anyc = pl._fixed(None)
+nounit = wa.run_evaluation(tr2, {"1": "5"})["results"][0]["evaluation"]["evaluation"]
+check("8d. 단원 없음 → 미적분Ⅰ로 가정하지 않음(전체 개념 목록) · UNIT_NOT_SPECIFIED", "MATH-2022-CM1-POLY-001" in anyc["system"]
+      and "MATH-2022-CAL1-DIFF-006" in anyc["system"] and "과정 미지정" in anyc["system"] and "UNIT_NOT_SPECIFIED" in nounit["appliedRules"]
+      and "UNIT_NOT_SPECIFIED" not in e["appliedRules"])
 try:
     pl._fixed("SCIENCE-1")
     check("8c. 모르는 단원 코드 거부", False)

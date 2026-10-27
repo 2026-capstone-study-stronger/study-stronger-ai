@@ -80,6 +80,14 @@
     "transcriptionVersion"
    ],
    "properties": {
+    "itemIndex": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "10/27 팀 리뷰 반영. 문항 내부 번호 = 전사 items 안 순서(0부터) = 서버 transcription_blocks.item_index. 결과 구분·저장 키는 이것 (itemLabel은 표시용, 없거나 겹칠 수 있음)"
+    },
     "itemLabel": {
      "type": [
       "string",

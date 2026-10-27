@@ -8,10 +8,10 @@
 | `ai_client.py` | Messages API 호출 공통 (재시도, JSON 꺼내기, 스키마 검증 + 1회 재요청, 사진 보내기, 시스템 프롬프트 캐시, 가짜 모드) |
 | `transcribe.py` | 사진(쪽) 1~20장 → 5장씩 나눠 전사 → 합친 전사 JSON (06 스키마). 블록 ID·쪽을 실제 쪽으로, bbox를 원본 사진 기준으로 되돌림 |
 | `pipeline.py` | `transcribe_stage` · `apply_student_edits` · `evaluate_stage`(단원 코드·실패 결과) · `from_api_transcription` · `grade_submission` + 명령줄 데모(`--pdf`, `--unit`) |
-| `worker_adapter.py` | **서버 워커용** `load_pages` · `run_transcription` · `apply_confirmation` · `run_evaluation` · `check_contract` (11/5 연동) |
+| `worker_adapter.py` | **서버 워커용** `make_client(key)` · `load_pages` · `run_transcription`(+쪽 이미지) · `apply_confirmation`(itemIndex) · `run_evaluation`(문항별·시도별, `only_items`) · `check_contract`(009 v2 규칙) |
 | `api_router.py` | 시연·시험용 FastAPI 라우터 (`/ai/...`). 운영 연동에는 `worker_adapter` |
 | `test_pipeline.py` | 키 없이 전체 시험 (5/5) |
-| `test_worker_adapter.py` | 연동 계약 시험 (25/25, `SERVER_REPO` 주면 서버 검사 규칙까지 26/26) |
+| `test_worker_adapter.py` | 연동 계약 시험 (30/30, `SERVER_REPO` 주면 서버 검사 규칙까지 31/31) |
 | `mock/` | 가짜 모드 응답 (극댓값 문제, `7+k` 오독 포함) |
 
 ```bash

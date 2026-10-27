@@ -16,7 +16,9 @@
 원칙
   - ID는 서버가 준다(submissionId, transcriptionId, fileId). 어댑터는 서버 ID를 그대로 쓴다.
   - 결과는 모두 계약 스키마(03_JSON_Schema, $id …ai_20261027)를 통과한다. check_contract()로 서버와 같은 규칙을 미리 검사한다.
-  - DB에는 손대지 않는다. 키는 환경 변수 ANTHROPIC_API_KEY (서버 .env). 키 없이 시험: AI_MOCK=1
+  - DB에는 손대지 않는다. 키 없이 시험: AI_MOCK=1
+  - 키: 기본은 환경 변수 ANTHROPIC_API_KEY. 서버 .env가 워커 프로세스 환경에 자동으로 들어간다고 가정하지 말 것 →
+    워커가 설정에서 읽은 값을 직접 넘긴다: client = make_client(key=settings.anthropic_api_key)  후 run_*(…, client=client)
 """
 from __future__ import annotations
 
@@ -34,6 +36,11 @@ SCHEMAS = {"transcription": "01_transcription.schema.json", "evaluation": "02_ev
            "llm": "03_llm_eval_output.schema.json"}
 IMAGE_TYPES = {"image/jpeg", "image/png"}
 _NS = uuid.UUID("6f1c3a52-1d0b-4c55-9d3e-0a7b2f9c1e11")   # 평가 ID를 작업·문항에서 정해진 값으로 만들 때 (같은 시도 = 같은 ID)
+
+
+def make_client(key: str | None = None, **kw):
+    """워커용 AI 클라이언트. key를 직접 받는다 (없으면 환경 변수). 키를 로그·DB·응답에 남기지 않는다."""
+    return pl.make_client(key=key, **kw) if key else pl.make_client(**kw)
 
 
 class ContractViolation(ValueError):
@@ -85,16 +92,32 @@ def check_contract(kind: str, payload: dict) -> None:
                 raise ContractViolation("duplicate criterionId")
             if len({c["conceptId"] for c in ev["weakConcepts"]}) != len(ev["weakConcepts"]):
                 raise ContractViolation("duplicate weak concept")
-            if ev["scoreScale"] == "LEVEL_3":           # 009 DB 제약과 같은 규칙
-                if not (0 <= ev["score"] <= 4 and ev["score"] == int(ev["score"])):
+            if ev["scoreScale"] == "LEVEL_3":           # 009 v2 DB 제약·트리거와 같은 규칙
+                sc = ev["score"]
+                if not (sc in (0, 1, 2, 3, 4) and sc == int(sc)):
                     raise ContractViolation("LEVEL_3 score must be integer 0..4")
-                if any(not 0 <= c["score"] <= 2 for c in ev["criteria"]):
-                    raise ContractViolation("LEVEL_3 criterion score must be 0..2")
-                if round(ev["score"] / 4, 4) != round(ev["normalizedScore"], 4):
+                if ev.get("itemIndex") is None:
+                    raise ContractViolation("itemIndex required")
+                if ev["resultStatus"] not in ("VALID", "NEEDS_REVIEW"):
+                    raise ContractViolation("LEVEL_3 resultStatus must be VALID or NEEDS_REVIEW")
+                pts = {"충족": 2, "부분충족": 1, "미충족": 0}
+                for c in ev["criteria"]:
+                    if c["score"] != pts[c["level"]]:
+                        raise ContractViolation(f"criterion level/score mismatch: {c['criterionId']}")
+                overall = [c for c in ev["criteria"] if c.get("inOverall")]
+                if len(overall) != 2 or sum(c["score"] for c in overall) != sc:
+                    raise ContractViolation("sum of in-overall criteria must equal score (2 criteria)")
+                if round(sc / 4, 4) != round(ev["normalizedScore"], 4):
                     raise ContractViolation("normalizedScore must be score/4")
-                want = "A" if ev["score"] == 4 else "B" if ev["score"] >= 2 else "C"
-                if not ev.get("gradeCapped") and ev["grade"] != want:
+                want = "A" if sc == 4 else "B" if sc >= 2 else "C"
+                if ev.get("gradeCapped"):
+                    if not (sc == 4 and ev["grade"] == "B" and "FINAL_ANSWER_CAP" in ev["appliedRules"]):
+                        raise ContractViolation("grade cap allowed only as FINAL_ANSWER_CAP (score 4 → B)")
+                elif ev["grade"] != want:
                     raise ContractViolation("grade does not match score")
+                fsum = ev.get("feedbackSummary") or {}
+                if not fsum.get("strength") or not fsum.get("nextAction"):
+                    raise ContractViolation("feedbackSummary.strength / nextAction required")
     if kind == "llm" and payload is None:
         raise ContractViolation("llm raw output missing")
 
@@ -144,7 +167,8 @@ def _fail(meta, status, code, message):
 
 def run_transcription(files: list[dict], meta: dict, client=None) -> dict:
     """meta: {"submissionId", "transcriptionId", "evaluationId"(실패 결과용, 선택)}
-    성공: {"ok": True, "transcription": 01(v1, OCR), "needsStudentCheck": bool, "retakeRecommended": bool, "usage", "seconds"}
+    성공: {"ok": True, "transcription": 01(v1, OCR), "needsStudentCheck": bool, "retakeRecommended": bool,
+           "pageImages": [{page, fileId, pageInFile, mimeType, imageMimeType, content(bytes)}] ← 확인 화면에 띄울 쪽 이미지, "usage", "seconds"}
     실패: {"ok": False, "failure": 02 실패 payload}  → save_evaluation_failure
       REJECTED UNREADABLE     파일을 못 읽음 / 사진이 흐려 거의 못 읽음 (다시 제출)
       REJECTED NO_HANDWRITING 학생이 쓴 내용이 없음
@@ -173,8 +197,12 @@ def run_transcription(files: list[dict], meta: dict, client=None) -> dict:
         return _fail(meta, "REJECTED", "UNREADABLE", "사진이 흐리거나 작아서 읽을 수 없습니다. 다시 찍어 주세요")
     api = st["transcriptionApi"]
     check_contract("transcription", api)
+    # 확인 화면용 쪽 이미지: bbox는 이 이미지 기준 비율. PDF 쪽도 이미지로 바꾼 것이므로 서버가 저장해 앱에 주면 된다 (10/27 팀 리뷰)
+    page_images = [{**m, "imageMimeType": "image/jpeg" if m["mimeType"] == "application/pdf" else m["mimeType"], "content": img}
+                   for m, img in zip(manifest, images)]
     return {"ok": True, "transcription": api, "needsStudentCheck": pl.needs_student_check(api),
-            "retakeRecommended": st["retakeRecommended"], "usage": st["usage"], "seconds": round(time.time() - t0, 1)}
+            "retakeRecommended": st["retakeRecommended"], "pageImages": page_images,
+            "usage": st["usage"], "seconds": round(time.time() - t0, 1)}
 
 
 # ---------------------------------------------------------------------------
@@ -183,20 +211,28 @@ def run_transcription(files: list[dict], meta: dict, client=None) -> dict:
 def apply_confirmation(transcription: dict, edits: list[dict] | None = None, answers: list[dict] | None = None) -> dict:
     """transcription: 서버에 저장된 01 (최신 버전)
     edits:   [{"blockId": "p1-b4", "lineIndex": 0 또는 None, "content": "고친 내용"}]   (「고칠게요」)
-    answers: [{"itemLabel": "1", "finalAnswer": "5"}]                               (최종 답 질문 ASK에 대한 답)
+    answers: [{"itemIndex": 0, "finalAnswer": "5"}]   (최종 답 질문 ASK에 대한 답. itemIndex 권장, 번호가 확실하면 itemLabel도 가능)
     → 01 새 버전 (version+1, sourceKind USER_EDIT, confirmed=true). checkItems는 비우고(학생이 확인함),
       답한 문항은 finalSelection.decision=CONFIRMED."""
     import final_select as fs
     tr = pl.apply_student_edits(pl.from_api_transcription(transcription), edits or [])
     sels = fs.select(tr)
-    by_label = {a["itemLabel"]: a["finalAnswer"] for a in answers or []}
-    labels = {s["item_label"] for s in sels}
-    unknown = set(by_label) - labels
-    if unknown:
-        raise ValueError(f"없는 문항 번호: {sorted(unknown)}")
-    for s in sels:
-        if s["item_label"] in by_label:
-            s["decision"], s["final_answer"] = "CONFIRMED", by_label[s["item_label"]]
+    labels = [s["item_label"] for s in sels]
+    by_index = {}
+    for a in answers or []:
+        if "itemIndex" in a:
+            idx = a["itemIndex"]
+            if not isinstance(idx, int) or not 0 <= idx < len(sels):
+                raise ValueError(f"없는 문항 번호(itemIndex): {idx}")
+        else:
+            hits = [i for i, lb in enumerate(labels) if lb is not None and lb == a.get("itemLabel")]
+            if len(hits) != 1:
+                raise ValueError(f"문항 번호를 하나로 정할 수 없음(itemLabel): {a.get('itemLabel')} → itemIndex로 보내 주세요")
+            idx = hits[0]
+        by_index[idx] = a["finalAnswer"]
+    for i, s in enumerate(sels):
+        if i in by_index:
+            s["decision"], s["final_answer"] = "CONFIRMED", by_index[i]
     meta = {"submissionId": transcription["submissionId"], "transcriptionId": transcription["transcriptionId"],
             "pages": transcription["pages"], "version": transcription["version"] + 1, "sourceKind": "USER_EDIT", "confirmed": True}
     api = pl.to_api_transcription(tr, [], sels, meta)
@@ -216,24 +252,25 @@ def _answer_map(answer_keys):
 
 
 def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBLEM_SOLVING", unit_code: str | None = None,
-                   meta: dict | None = None, client=None) -> dict:
+                   meta: dict | None = None, client=None, only_items: list[int] | None = None) -> dict:
     """transcription: 서버에 저장된 01 (확인했으면 확인한 버전)
     answer_keys: [{"itemLabel": "1", "answer": "5"}] / {"1": "5"} / "5" / None (결정 D4)
     unit_code: 세션 단원 코드 (MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF, 결정 D9)
     meta: {"jobId": 작업 ID(선택), "attempt": 시도 번호(선택, 기본 1)}
-    → {"results": [{"itemLabel", "status", "evaluation": 02, "rawOutput": 03 또는 None}], "usage", "seconds"}
+    → {"results": [{"itemIndex", "itemLabel", "attemptNo", "status", "evaluation": 02, "rawOutput": 03 또는 None}], "usage", "seconds"}
+      저장 키는 (jobId, itemIndex, attemptNo) — 009 v2. 실패 문항만 attempt+1로 다시 부르면 된다 (only_items).
       status COMPLETED → save_evaluation(evaluation, raw_output=rawOutput) / 그 밖 → save_evaluation_failure(evaluation)"""
     meta = meta or {}
     client = client or pl.make_client()
     tr = pl.from_api_transcription(transcription)
-    confirmed = {s["itemLabel"]: s["finalAnswer"] for s in transcription.get("finalSelection", []) if s.get("decision") == "CONFIRMED"}
+    confirmed = {s.get("itemIndex", i): s["finalAnswer"] for i, s in enumerate(transcription.get("finalSelection", []))
+                 if s.get("decision") == "CONFIRMED"}
     still_ask = any(s.get("decision") == "ASK" for s in transcription.get("finalSelection", []))
-    labels = [it.get("item_label") for it in tr["items"]]
     eids = None
-    if meta.get("jobId"):
-        eids = {lb: str(uuid.uuid5(_NS, f"{meta['jobId']}:{meta.get('attempt', 1)}:{lb}")) for lb in labels}
+    if meta.get("jobId"):                        # 같은 작업·시도·문항 → 같은 평가 ID (다시 저장해도 충돌 없음)
+        eids = {i: str(uuid.uuid5(_NS, f"{meta['jobId']}:{meta.get('attempt', 1)}:{i}")) for i in range(len(tr["items"]))}
     st = pl.evaluate_stage(tr, _answer_map(answer_keys), sub_type, student_confirmed=not still_ask,
-                           final_answers=confirmed or None, client=client, unit_code=unit_code,
+                           final_answers=confirmed or None, client=client, unit_code=unit_code, only_items=only_items,
                            meta={"submissionId": transcription["submissionId"], "transcriptionId": transcription["transcriptionId"],
                                  "transcriptionVersion": transcription["version"], "evaluationIds": eids})
     out = []
@@ -242,7 +279,8 @@ def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBL
         check_contract("evaluation", r)
         if r["status"] == "COMPLETED":
             check_contract("llm", e["rawOutput"])
-        out.append({"itemLabel": e["itemLabel"], "status": r["status"], "evaluation": r, "rawOutput": e.get("rawOutput")})
+        out.append({"itemIndex": e["itemIndex"], "itemLabel": e["itemLabel"], "attemptNo": meta.get("attempt", 1),
+                    "status": r["status"], "evaluation": r, "rawOutput": e.get("rawOutput")})
     return {"results": out, "usage": st["usage"], "seconds": st["seconds"], "contractVersion": CONTRACT_VERSION}
 
 

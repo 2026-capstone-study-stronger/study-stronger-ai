@@ -221,6 +221,11 @@
    "items": {
     "type": "object",
     "properties": {
+     "itemIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "문항 내부 번호 (items 안 순서, 0부터). 학생 답(answers)은 이 번호로 보낸다"
+     },
      "itemLabel": {
       "type": [
        "string",

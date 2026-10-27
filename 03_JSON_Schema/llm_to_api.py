@@ -108,6 +108,7 @@ def convert(o, names, meta, decisions=None, needs_confirm=False):
     d = decisions or load_decisions()
     tid, model = meta.get("_tid"), meta.get("_model", "unknown")
     tver, evaluator, item = meta.get("_tver", 1), meta.get("_evaluator", "eval-v0.4"), meta.get("_item")
+    idx = meta.get("_idx")
     meta = {k: v for k, v in meta.items() if not k.startswith("_")}
     if not o["gradable"]:
         return {**meta, "status": "REJECTED", "error": {"errorCode": o["reject_code"], "message": ""}, "evaluation": None}
@@ -128,7 +129,7 @@ def convert(o, names, meta, decisions=None, needs_confirm=False):
     feedback_text = " ".join(x for x in (fs["strength"], fs.get("improvement")) if x)
 
     return {**meta, "status": "COMPLETED", "error": None, "evaluation": {
-        "itemLabel": item,
+        "itemIndex": idx, "itemLabel": item,
         "resultStatus": "NEEDS_REVIEW" if reasons else "VALID",
         "reviewReasons": reasons,
         "score": total, "scoreScale": "LEVEL_3", "grade": grade, "gradeCapped": capped,

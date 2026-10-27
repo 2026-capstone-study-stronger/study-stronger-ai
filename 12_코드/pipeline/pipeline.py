@@ -52,7 +52,7 @@ EVAL_SCHEMA = ROOT / "03_JSON_Schema" / "03_llm_eval_output.schema.json"
 CONCEPTS = ROOT / "04_개념사전" / "highschool_math_2022.csv"
 ELEMENTS = ROOT / "04_개념사전" / "평가요소표_미적분1_v0.json"
 MOCK_DIR = HERE / "mock"
-DEFAULT_UNIT = "MATH-2022-CAL1"   # 세션에 단원이 없을 때 (지금까지 시험한 과정)
+ALL_COURSES = "ALL"   # 단원 미지정: 특정 과정을 가정하지 않고 고등 수학 전체 개념 목록으로 평가 (10/27 팀 리뷰 반영)
 NO_ELEMENTS = "(이 과정의 평가 요소표는 아직 없습니다. 루브릭 정의와 특별 규칙으로 판단하고, element_checks에는 문제를 풀 때 꼭 필요한 단계를 요소로 적으세요.)"
 MAX_CHECK_ITEMS = 3            # 피그마 「읽은 내용 확인」: 최대 3개
 
@@ -134,9 +134,9 @@ def to_api_transcription(tr, checks, selections, meta=None) -> dict:
         "lowConfidenceCount": sum(1 for it in tr["items"] for b in it["student_blocks"] if b.get("low_confidence")),
         "confirmed": bool(meta.get("confirmed", False)),
         "checkItems": [{k: v for k, v in c.items() if not k.startswith("_")} for c in checks],
-        "finalSelection": [{"itemLabel": s["item_label"], "decision": s["decision"], "finalAnswer": s["final_answer"],
+        "finalSelection": [{"itemIndex": i, "itemLabel": s["item_label"], "decision": s["decision"], "finalAnswer": s["final_answer"],
                             "answerOnlyCorrection": s["answer_only_correction"], "confirmQuestion": s["confirm_question"]}
-                           for s in selections],
+                           for i, s in enumerate(selections)],
         "error": None,
     }
     return api
@@ -213,8 +213,11 @@ _FIXED: dict = {}
 
 
 def course_of(unit_code: str | None) -> str:
-    """세션 단원 코드(MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF) → 과정 코드(MATH-2022-CAL1). 결정 D9."""
-    code = unit_code or DEFAULT_UNIT
+    """세션 단원 코드(MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF) → 과정 코드(MATH-2022-CAL1). 결정 D9.
+    None → ALL_COURSES (미적분Ⅰ로 가정하지 않음 — 공통수학 문제를 미적분 기준으로 채점하는 일을 막음)"""
+    if not unit_code:
+        return ALL_COURSES
+    code = unit_code
     parts = code.split("-")
     if len(parts) < 3 or parts[0] != "MATH":
         raise ValueError(f"알 수 없는 단원 코드: {code}")
@@ -224,6 +227,10 @@ def course_of(unit_code: str | None) -> str:
 def unit_info(unit_code: str | None) -> dict:
     """과정 이름·대단원 이름 (개념사전 CSV: 과정, 대단원, 단원코드, 개념코드, 개념명)."""
     course = course_of(unit_code)
+    if course == ALL_COURSES:
+        rows = list(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))
+        name = "고등학교 수학(과정 미지정)"
+        return {"course": course, "course_name": name, "unit_name": name, "rows": rows}
     rows = [r for r in csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")) if r["단원코드"].startswith(course + "-")]
     if not rows:
         raise ValueError(f"개념사전에 없는 과정: {course}")
@@ -239,7 +246,7 @@ def _fixed(unit_code: str | None = None):
         text = EVAL_PROMPT.read_text(encoding="utf-8")
         sys_t = text.split("## [System]", 1)[1].split("## [User]", 1)[0].strip()
         concepts = "\n".join(f"{r['개념코드']} | {r['개념명']}" for r in info["rows"])
-        el = [r for r in json.loads(ELEMENTS.read_text(encoding="utf-8"))["rows"] if r["concept_code"].startswith(course + "-")]
+        el = [r for r in json.loads(ELEMENTS.read_text(encoding="utf-8"))["rows"] if course == ALL_COURSES or r["concept_code"].startswith(course + "-")]
         elements = "\n".join(f"{r['concept_code']} | {r['concept_name']} | {' ｜ '.join(r['elements'])} | {r.get('allowed_omission', '—')} | "
                              f"{r.get('outside_method', '—')} | {r.get('common_error', '—')}" for r in el) or NO_ELEMENTS
         system = (sys_t.replace("{{concept_list}}", concepts).replace("{{evaluation_elements}}", elements)
@@ -280,13 +287,14 @@ def failure_result(meta: dict, status: str, code: str, message: str, item_label=
 
 
 def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", student_confirmed=False,
-                   final_answers=None, client=None, meta=None, unit_code=None) -> dict:
+                   final_answers=None, client=None, meta=None, unit_code=None, only_items=None) -> dict:
     """확인된 전사 → 문항별 평가 결과(02 스키마).
     student_confirmed: 최종 풀이 질문(ASK)에 학생이 답했으면 True → '확인 필요' 사유를 붙이지 않음
-    final_answers: {item_label: 학생이 확인한 최종 답} (선택)
-    answer_key: 문자열(모든 문항 같음) 또는 {item_label: 정답}
-    unit_code: 세션 단원 코드 (MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF). 없으면 미적분Ⅰ
-    meta: submissionId, transcriptionId, transcriptionVersion, evaluationIds({item_label: uuid}, 선택)"""
+    문항은 itemIndex(전사 items 안 순서, 0부터 = 서버 transcription_blocks.item_index)로 구분한다. itemLabel은 표시용(없거나 겹칠 수 있음).
+    final_answers: {itemIndex(int) 또는 itemLabel(str): 학생이 확인한 최종 답} (선택)
+    answer_key: 문자열(모든 문항 같음) 또는 {itemLabel(str) 또는 itemIndex(int): 정답}
+    unit_code: 세션 단원 코드 (MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF). 없으면 고등 수학 전체 + appliedRules UNIT_NOT_SPECIFIED
+    meta: submissionId, transcriptionId, transcriptionVersion, evaluationIds({itemIndex: uuid}, 선택)"""
     import final_select as fs
     client = client or make_client()
     f = _fixed(unit_code)
@@ -295,15 +303,25 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
     sels = fs.select(tr)
     ev_in = fs.to_eval_input(tr, sels)
     results, usage, t0 = [], {}, time.time()
-    for it, sel in zip(ev_in["items"], sels):
+    def pick(mapping, idx, label):
+        if not isinstance(mapping, dict):
+            return mapping
+        if idx in mapping:
+            return mapping[idx]
+        return mapping.get(label) if label is not None else None
+
+    for idx, (it, sel) in enumerate(zip(ev_in["items"], sels)):
+        if only_items is not None and idx not in only_items:    # 실패한 문항만 다시 평가할 때
+            continue
         label = it.get("item_label")
-        if final_answers and label in final_answers:
-            it["final_answer"] = final_answers[label]
+        fa = pick(final_answers or {}, idx, label)
+        if fa is not None:
+            it["final_answer"] = fa
         needs_confirm = sel["decision"] == "ASK" and not student_confirmed
         it["needs_confirm"] = needs_confirm
-        key = answer_key.get(label) if isinstance(answer_key, dict) else answer_key
+        key = pick(answer_key, idx, label)
         item_tr = {"quality_flags": ev_in.get("quality_flags", []), "items": [it]}
-        eid = (meta.get("evaluationIds") or {}).get(label) or str(uuid.uuid4())
+        eid = (meta.get("evaluationIds") or {}).get(idx) or str(uuid.uuid4())
         fmeta = {"submissionId": meta.get("submissionId"), "evaluationId": eid}
         try:
             o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type, unit_code), f["validate"],
@@ -311,11 +329,11 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
         except AIOutputInvalid as ex:
             for k, v in ex.usage.items():
                 usage[k] = usage.get(k, 0) + v
-            results.append({"itemLabel": label, "result": failure_result(fmeta, "FAILED", "LLM_OUTPUT_INVALID", str(ex)),
+            results.append({"itemIndex": idx, "itemLabel": label, "result": failure_result(fmeta, "FAILED", "LLM_OUTPUT_INVALID", str(ex)),
                             "rawOutput": None, "debugTries": ex.tries})        # 실패한 응답 원문(앞 2000자) — 원인 확인용
             continue
         except AICallFailed as ex:                 # API 오류·시간 초과·한도 → 다시 시도할 수 있는 실패
-            results.append({"itemLabel": label, "result": failure_result(fmeta, "FAILED", "PROVIDER_ERROR", str(ex)),
+            results.append({"itemIndex": idx, "itemLabel": label, "result": failure_result(fmeta, "FAILED", "PROVIDER_ERROR", str(ex)),
                             "rawOutput": None})
             continue
         for k, v in info.get("usage", {}).items():
@@ -323,14 +341,16 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
         m = {"submissionId": meta.get("submissionId") or str(uuid.uuid4()), "evaluationId": eid,
              "completedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "_tid": meta.get("transcriptionId") or str(uuid.uuid4()), "_model": client.model,
-             "_tver": meta.get("transcriptionVersion", 1), "_item": label, "_evaluator": f"eval-v{EVAL_PROMPT_VERSION}"}
+             "_tver": meta.get("transcriptionVersion", 1), "_item": label, "_idx": idx, "_evaluator": f"eval-v{EVAL_PROMPT_VERSION}"}
         # 결정 D4 (확정): 정답이 입력되지 않은 문항은 모델이 직접 푼 답으로 최종 답을 판정하되,
         # 그 판정으로 등급을 낮추지 않는다 (최종 답 상한 FINAL_ANSWER_CAP 미적용) → appliedRules에 NO_ANSWER_KEY
         api = convert(o, f["names"], m, d if key else {**d, "final_answer_mode": "off"}, needs_confirm)
         if not key and api.get("evaluation"):
             api["evaluation"]["appliedRules"].append("NO_ANSWER_KEY")
+        if not unit_code and api.get("evaluation"):       # 과정을 모른 채 평가함 → 앱·통계에서 구분할 수 있게
+            api["evaluation"]["appliedRules"].append("UNIT_NOT_SPECIFIED")
         # result = 02 스키마 그대로 (화면용) · rawOutput = 모델 출력 (DB raw_output 저장용, 화면에는 안 씀)
-        results.append({"itemLabel": label, "result": api, "rawOutput": o})
+        results.append({"itemIndex": idx, "itemLabel": label, "result": api, "rawOutput": o})
     return {"mode": client.mode, "evaluations": results, "usage": usage, "seconds": round(time.time() - t0, 1)}
 
 

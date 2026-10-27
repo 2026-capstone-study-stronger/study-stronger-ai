@@ -92,6 +92,7 @@
  ],
  "finalSelection": [
   {
+   "itemIndex": 0,
    "itemLabel": "1",
    "decision": "AUTO",
    "finalAnswer": "5",
