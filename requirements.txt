@@ -1,0 +1,9 @@
+sympy>=1.13
+antlr4-python3-runtime==4.11
+opencv-python-headless>=4.8
+numpy
+jsonschema>=4.18
+# 서버 라우터(api_router.py)를 쓸 때
+fastapi>=0.115,<1.0
+python-multipart
+httpx
