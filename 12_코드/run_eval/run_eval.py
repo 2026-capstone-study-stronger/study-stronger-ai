@@ -39,6 +39,9 @@ sys.path.insert(0, str(CODE / "final_select"))
 sys.path.insert(0, str(CODE / "line_check"))
 sys.path.insert(0, str(CODE / "analysis"))
 from llm_to_api import convert, load_decisions, load_names  # noqa: E402
+sys.path.insert(0, str(CODE / "pipeline"))
+from ai_client import to_strict_schema  # noqa: E402
+STRUCTURED = {"on": os.environ.get("AI_STRUCTURED", "1") != "0"}
 
 API_URL = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/") + "/v1/messages"   # 시험용 가짜 서버 주소로 바꿀 수 있음
 PROMPT = ROOT / "02_프롬프트" / "prompt_eval_v0.4.md"
@@ -117,6 +120,9 @@ def call_api(key, args, system, user):
             # 시스템 프롬프트(규칙·개념 목록·평가 요소표)는 100건 모두 같으므로 캐시 → 입력 비용 절감
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}]}
+    if STRUCTURED["on"]:      # 구조화 출력: 스키마에 맞는 JSON만 나오게 (JSON 깨짐 방지, 10/27)
+        body["output_config"] = {"format": {"type": "json_schema",
+                                            "schema": to_strict_schema(json.loads(SCHEMA.read_text(encoding="utf-8")))}}
     headers = {"Authorization": f"Bearer {key}", "anthropic-version": args.api_version, "content-type": "application/json"}
     if os.environ.get("ANTHROPIC_WORKSPACE_ID"):          # 워크스페이스에 묶지 않은 키면 필수 (없으면 400)
         headers["anthropic-workspace-id"] = os.environ["ANTHROPIC_WORKSPACE_ID"]
@@ -132,6 +138,10 @@ def call_api(key, args, system, user):
                 print(f"    HTTP {e.code} → {wait}초 뒤 다시 시도", file=sys.stderr)
                 time.sleep(wait)
                 continue
+            if e.code == 400 and "output_config" in body:
+                print(f"    구조화 출력 거부 → 일반 모드로 다시 보냄: {msg[:150]}", file=sys.stderr)
+                STRUCTURED["on"] = False
+                return call_api(key, args, system, user)
             raise RuntimeError(f"HTTP {e.code}: {msg}")
         except urllib.error.URLError as e:
             if attempt < 3:
@@ -186,7 +196,7 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="앞에서 N건만 (시험용)")
     ap.add_argument("--model", default="claude-sonnet-5-5")
     ap.add_argument("--api-version", default="2023-06-01")
-    ap.add_argument("--max-tokens", type=int, default=4000)
+    ap.add_argument("--max-tokens", type=int, default=8000)
     ap.add_argument("--sleep", type=float, default=0.5, help="호출 사이 대기(초)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--dry-run", action="store_true", help="API 없이 프롬프트만 만들기")

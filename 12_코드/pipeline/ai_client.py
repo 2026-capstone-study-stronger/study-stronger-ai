@@ -37,8 +37,8 @@ DEFAULT_MODEL = "claude-sonnet-5-5"
 class AIOutputInvalid(Exception):
     """두 번 모두 스키마를 통과하지 못함 → 서버는 LLM_OUTPUT_INVALID로 처리."""
 
-    def __init__(self, name, tries):
-        self.name, self.tries = name, tries
+    def __init__(self, name, tries, usage=None):
+        self.name, self.tries, self.usage = name, tries, usage or {}
         super().__init__(f"{name}: 모델 출력이 스키마를 통과하지 못함 ({tries[-1]['errors'][:2]})")
 
 
@@ -69,6 +69,37 @@ def make_validator(schema_path: Path):
         return lambda o: [f"필수 키 없음: {k}" for k in req if k not in o]
 
 
+# 구조화 출력(output_config.format)이 받지 않는 키워드 → 보낼 때만 빼고, 받은 뒤 원래 스키마로 다시 검증한다
+_STRICT_DROP = {"$schema", "$id", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf",
+                "minLength", "maxLength", "maxItems", "format"}
+
+
+def to_strict_schema(schema):
+    """우리 JSON Schema → 구조화 출력용 스키마 (모든 object에 additionalProperties=false, 지원 안 되는 제약 제거)."""
+    if isinstance(schema, list):
+        return [to_strict_schema(x) for x in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {}
+    for k, v in schema.items():
+        if k in _STRICT_DROP:
+            continue
+        if k == "minItems":
+            if v in (0, 1):
+                out[k] = v
+            elif isinstance(v, int) and v > 1:
+                out[k] = 1
+            continue
+        if k in ("properties", "$defs", "definitions"):
+            out[k] = {name: to_strict_schema(sub) for name, sub in v.items()}
+        else:
+            out[k] = to_strict_schema(v)
+    t = out.get("type")
+    if t == "object" or (isinstance(t, list) and "object" in t) or "properties" in out:
+        out["additionalProperties"] = False
+    return out
+
+
 def image_block(jpeg_bytes: bytes, media_type="image/jpeg"):
     return {"type": "image", "source": {"type": "base64", "media_type": media_type,
                                         "data": base64.b64encode(jpeg_bytes).decode("ascii")}}
@@ -84,6 +115,8 @@ class AIClient:
         self.workspace_id = os.environ.get("ANTHROPIC_WORKSPACE_ID")
         self.mock_responder = mock_responder          # (kind) -> dict  가짜 모드에서 돌려줄 JSON
         self.timeout = timeout
+        # 구조화 출력: 모델이 스키마에 맞는 JSON만 내도록 강제 (따옴표·역슬래시 때문에 JSON이 깨지는 문제 방지)
+        self.structured = os.environ.get("AI_STRUCTURED", "1") != "0"
         if not self.mock and not self.key:
             raise AICallFailed("ANTHROPIC_API_KEY가 없습니다. export ANTHROPIC_API_KEY=... 또는 가짜 모드(AI_MOCK=1)")
 
@@ -118,17 +151,31 @@ class AIClient:
                     continue
                 raise AICallFailed(f"연결 실패: {getattr(e, 'reason', e)}")
 
-    def call(self, system: str, content, max_tokens=4000):
-        """한 번 호출 → (응답 글, usage, stop_reason). content는 문자열 또는 블록 목록(사진 포함)."""
+    def call(self, system: str, content, max_tokens=4000, schema=None):
+        """한 번 호출 → (응답 글, usage, stop_reason). content는 문자열 또는 블록 목록(사진 포함).
+        schema를 주면 구조화 출력(output_config.format)으로 요청한다. 서버가 그 스키마를 거부(400)하면
+        구조화 출력 없이 한 번 더 보낸다 (이후 이 클라이언트는 구조화 출력을 끈다)."""
         body = {"model": self.model, "max_tokens": max_tokens,
                 "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 "messages": [{"role": "user", "content": content}]}
-        resp = self._post(body)
+        if schema is not None and self.structured:
+            body["output_config"] = {"format": {"type": "json_schema", "schema": to_strict_schema(schema)}}
+        try:
+            resp = self._post(body)
+        except AICallFailed as ex:
+            if "output_config" in body and "HTTP 400" in str(ex):
+                print(f"[알림] 구조화 출력이 거부되어 일반 모드로 다시 보냅니다: {str(ex)[:200]}", file=sys.stderr)
+                self.structured = False
+                body.pop("output_config")
+                resp = self._post(body)
+            else:
+                raise
         text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
         return text, resp.get("usage", {}), resp.get("stop_reason")
 
-    def ask_json(self, name: str, system: str, content, validate, max_tokens=4000):
-        """JSON을 받아 검증. 실패하면 1회 재시도. → (객체, 정보{tries, usage, mode})"""
+    def ask_json(self, name: str, system: str, content, validate, max_tokens=4000, schema=None):
+        """JSON을 받아 검증. 실패하면 1회 재시도. → (객체, 정보{tries, usage, mode})
+        schema: 구조화 출력에 쓸 JSON Schema(dict). 검증은 validate(원래 스키마 전체)로 따로 한다."""
         if self.mock:
             o = self.mock_responder(name) if self.mock_responder else None
             if o is None:
@@ -139,7 +186,7 @@ class AIClient:
             return o, {"tries": 1, "usage": {}, "mode": "mock"}
         tries, usage = [], {}
         for _ in range(2):
-            text, us, stop = self.call(system, content, max_tokens)
+            text, us, stop = self.call(system, content, max_tokens, schema)
             for k, v in us.items():
                 if isinstance(v, int):
                     usage[k] = usage.get(k, 0) + v
@@ -148,7 +195,9 @@ class AIClient:
                 errs = validate(o)
             except Exception as ex:
                 o, errs = None, [f"JSON 해석 실패: {ex}"]
+            if errs and stop == "max_tokens":
+                errs = [f"출력이 max_tokens({max_tokens})에서 잘림"] + errs
             tries.append({"stop_reason": stop, "errors": errs, "text": text[:2000] if errs else None})
             if not errs:
                 return o, {"tries": len(tries), "usage": usage, "mode": "live"}
-        raise AIOutputInvalid(name, tries)
+        raise AIOutputInvalid(name, tries, usage)

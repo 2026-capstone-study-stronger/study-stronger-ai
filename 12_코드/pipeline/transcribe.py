@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -99,7 +100,10 @@ def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
         content.append({"type": "text", "text": f"{i}쪽"})
         content.append(image_block(p["jpeg"]))
     content.append({"type": "text", "text": f"위 사진 {len(preps)}장을 규칙대로 전사하고 JSON만 출력하세요."})
-    tr, info = client.ask_json("transcription", load_system_prompt(), content, make_validator(SCHEMA), max_tokens=6000)
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    # 사진 한 장 전사에 출력 약 5~6천 토큰 (10/27 실측) → 여유 있게 16000
+    tr, info = client.ask_json("transcription", load_system_prompt(), content, make_validator(SCHEMA),
+                               max_tokens=16000, schema=schema)
 
     # 서버 품질 검사 결과를 합치고, bbox를 원본 사진 기준으로 바꾼다
     flags = list(tr.get("quality_flags", []))

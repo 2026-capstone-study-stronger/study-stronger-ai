@@ -91,6 +91,9 @@ def find_check_items(tr: dict) -> list[dict]:
                     "aiReading": lines[idx] if 0 <= idx < len(lines) else b["content"], "lineIndex": idx,
                     "reason": "CALC_MISMATCH", "_note": f"{r.a} → {r.b}: {r.note}"})
     for bid, b in blocks.items():
+        # 그림 설명·표시([그림: …], [보기 ④에 체크])는 학생이 고칠 '읽은 내용'이 아니므로 띄우지 않는다 (10/27 실측)
+        if b["content"].lstrip().startswith("["):
+            continue
         if b.get("low_confidence") and not any(c["blockId"] == bid for c in out):
             out.append({"checkId": f"c{len(out) + 1}", "blockId": bid, "page": b.get("page", 1), "bbox": b.get("bbox"),
                         "aiReading": b["content"], "lineIndex": None, "reason": "LOW_CONFIDENCE"})
@@ -190,6 +193,7 @@ def _fixed():
         _FIXED["system"] = _FIXED["sys"].replace("{{concept_list}}", concepts).replace("{{evaluation_elements}}", elements)
         _FIXED["names"] = load_names(CONCEPTS)
         _FIXED["validate"] = make_validator(EVAL_SCHEMA)
+        _FIXED["schema"] = json.loads(EVAL_SCHEMA.read_text(encoding="utf-8"))
     return _FIXED
 
 
@@ -227,10 +231,14 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
         key = answer_key.get(label) if isinstance(answer_key, dict) else answer_key
         item_tr = {"quality_flags": ev_in.get("quality_flags", []), "items": [it]}
         try:
-            o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type), f["validate"])
+            o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type), f["validate"],
+                                      max_tokens=8000, schema=f["schema"])
         except AIOutputInvalid as ex:
+            for k, v in ex.usage.items():
+                usage[k] = usage.get(k, 0) + v
             results.append({"itemLabel": label, "result": {"status": "FAILED", "evaluation": None,
-                            "error": {"errorCode": "LLM_OUTPUT_INVALID", "message": str(ex)[:300]}}, "rawOutput": None})
+                            "error": {"errorCode": "LLM_OUTPUT_INVALID", "message": str(ex)[:300]}}, "rawOutput": None,
+                            "debugTries": ex.tries})        # 실패한 응답 원문(앞 2000자) — 원인 확인용
             continue
         for k, v in info.get("usage", {}).items():
             usage[k] = usage.get(k, 0) + v
