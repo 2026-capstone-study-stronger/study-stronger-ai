@@ -37,7 +37,7 @@ else:
     #   v2 = ai.apply_confirmation(저장된 01, edits, answers=[{"itemIndex": 0, "finalAnswer": "5"}]); save_transcription(v2)
 
 # ② 평가 작업 (job_kind=EVALUATION)
-ev = ai.run_evaluation(확정 01, answer_keys, "PROBLEM_SOLVING", unit_code, {"jobId": job_id, "attempt": n}, client)
+ev = ai.run_evaluation(확정 01, None, "PROBLEM_SOLVING", unit_code, {"jobId": job_id, "attempt": n}, client)   # 정답 입력 없음 (10/28 팀 결정, D4)
 for r in ev["results"]:          # 문항마다 1개. 저장 키 = (jobId, itemIndex, attemptNo)
     if r["status"] == "COMPLETED": save_result(r["evaluation"], raw_output=r["rawOutput"])
     else:                          save_failure(r["evaluation"])

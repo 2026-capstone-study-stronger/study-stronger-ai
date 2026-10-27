@@ -254,7 +254,8 @@ def _answer_map(answer_keys):
 def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBLEM_SOLVING", unit_code: str | None = None,
                    meta: dict | None = None, client=None, only_items: list[int] | None = None) -> dict:
     """transcription: 서버에 저장된 01 (확인했으면 확인한 버전)
-    answer_keys: [{"itemLabel": "1", "answer": "5"}] / {"1": "5"} / "5" / None (결정 D4)
+    answer_keys: 운영에서는 None (10/28 팀 결정: 제출 화면에 정답 입력 없음, D4) → 최종 답은 AI 판단·등급 상한 미적용·NO_ANSWER_KEY.
+                 시험·평가 실행기에서는 [{"itemLabel": "1", "answer": "5"}] / {"1": "5"} / "5"로 줄 수 있음
     unit_code: 세션 단원 코드 (MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF, 결정 D9)
     meta: {"jobId": 작업 ID(선택), "attempt": 시도 번호(선택, 기본 1)}
     → {"results": [{"itemIndex", "itemLabel", "attemptNo", "status", "evaluation": 02, "rawOutput": 03 또는 None}], "usage", "seconds"}
