@@ -118,6 +118,8 @@ def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
             page = b.get("page", 1)
             if b.get("bbox") and 1 <= page <= len(preps):
                 b["bbox"] = to_original_bbox(b["bbox"], preps[page - 1])
+            # 빈 줄 정리 (전사가 줄 사이에 빈 줄을 넣는 경우가 있음 → 확인 화면 줄 번호가 어긋나지 않게)
+            b["content"] = "\n".join(l for l in b["content"].split("\n") if l.strip())
             b.setdefault("role", "ATTEMPT")
             # 보기 체크는 답 표시 → SELF_MARK로 잘못 붙이면 최종 답을 못 찾으므로 바로잡는다 (10/27 실측)
             if b["role"] == "SELF_MARK" and re.search(r"\[보기[^\]]*(체크|동그라미|표시|V)", b["content"]):

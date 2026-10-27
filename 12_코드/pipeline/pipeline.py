@@ -95,8 +95,10 @@ def find_check_items(tr: dict) -> list[dict]:
         if b["content"].lstrip().startswith("["):
             continue
         if b.get("low_confidence") and not any(c["blockId"] == bid for c in out):
+            lines = [l for l in b["content"].split("\n")]
+            idx = next((i for i, l in enumerate(lines) if "판독 불가" in l), None)   # 읽지 못한 줄이 있으면 그 줄만
             out.append({"checkId": f"c{len(out) + 1}", "blockId": bid, "page": b.get("page", 1), "bbox": b.get("bbox"),
-                        "aiReading": b["content"], "lineIndex": None, "reason": "LOW_CONFIDENCE"})
+                        "aiReading": lines[idx] if idx is not None else b["content"], "lineIndex": idx, "reason": "LOW_CONFIDENCE"})
     return out[:MAX_CHECK_ITEMS]
 
 
