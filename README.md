@@ -43,13 +43,6 @@ app.include_router(ai_router)   # /ai/health · /ai/transcribe · /ai/evaluate �
 | `12_코드/grading/`, `variant_tests/`, `reference_set/`, `analysis/`, `run_eval/` | 등급 계산 시험, 변형 시험 86건, 기준 세트, 분석, 평가 일괄 실행기 |
 | `docs/` | 개발 설명(16), 연동 안내(17) |
 
-## 저장소에 없는 것
-
-- API 키 (`.env`) — 환경 변수로만
-- 실제 학생 자료: 사전검증 사진, 실제 풀이 전사(기준 세트 R07~R14), 실측 결과(`line_check/out` 등). 팀 Drive의 원본으로 로컬에서 만든다
-  (`python3 12_코드/reference_set/build_reference.py <사전검증 전사 폴더> <samples.csv>`)
-- 발표 자료·회의 문서 — 팀 Drive
 
 ## 시험 (GitHub Actions, 키 없이 PR마다)
-
 스키마 예시 5/5 · 등급 계산 12/12 · 최종 풀이 판단 6/6 · 변형 시험 SymPy 정답 10/10 · 채점 흐름 5/5
