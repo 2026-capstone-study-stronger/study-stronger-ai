@@ -289,6 +289,10 @@ def print_summary(r):
             print("  실패:", e["result"].get("error"))
             continue
         print(f"  등급 {ev['grade']} (합계 {ev['score']}/4, EXP용 {ev['normalizedScore']}) {ev['resultStatus']} {ev['appliedRules']}")
+        if ev.get("reviewReasons"):
+            print(f"  확인 필요 사유: {ev['reviewReasons']}")
+        if ev.get("methodScope") and ev["methodScope"] != "IN_CURRICULUM":
+            print(f"  방법 범위: {ev['methodScope']}")
         for c in ev["criteria"]:
             print(f"   - {c['label']}: {c['level']}")
         fsum = ev["feedbackSummary"]

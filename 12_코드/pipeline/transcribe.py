@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -118,6 +119,9 @@ def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
             if b.get("bbox") and 1 <= page <= len(preps):
                 b["bbox"] = to_original_bbox(b["bbox"], preps[page - 1])
             b.setdefault("role", "ATTEMPT")
+            # 보기 체크는 답 표시 → SELF_MARK로 잘못 붙이면 최종 답을 못 찾으므로 바로잡는다 (10/27 실측)
+            if b["role"] == "SELF_MARK" and re.search(r"\[보기[^\]]*(체크|동그라미|표시|V)", b["content"]):
+                b["role"], b["role_evidence"] = "ATTEMPT", ""
             b.setdefault("role_evidence", "")
     info["tokens_image_saved"] = sum(p["tokens_before"] - p["tokens_after"] for p in preps)
     return tr, [{k: v for k, v in p.items() if k != "jpeg"} for p in preps], info

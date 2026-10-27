@@ -71,7 +71,9 @@ def make_validator(schema_path: Path):
 
 # 구조화 출력(output_config.format)이 받지 않는 키워드 → 보낼 때만 빼고, 받은 뒤 원래 스키마로 다시 검증한다
 _STRICT_DROP = {"$schema", "$id", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf",
-                "minLength", "maxLength", "maxItems", "format"}
+                "minLength", "maxLength", "maxItems", "format", "pattern", "description", "title"}
+# pattern·description도 뺀다: 10/27 실측에서 전사 스키마가 "compiled grammar is too large"로 거부됨.
+# (형식 검사는 받은 뒤 원래 스키마로 그대로 한다)
 
 
 def to_strict_schema(schema):
@@ -117,6 +119,7 @@ class AIClient:
         self.timeout = timeout
         # 구조화 출력: 모델이 스키마에 맞는 JSON만 내도록 강제 (따옴표·역슬래시 때문에 JSON이 깨지는 문제 방지)
         self.structured = os.environ.get("AI_STRUCTURED", "1") != "0"
+        self._no_structured = set()        # 서버가 거부한 스키마 이름 (그 스키마만 일반 모드로)
         if not self.mock and not self.key:
             raise AICallFailed("ANTHROPIC_API_KEY가 없습니다. export ANTHROPIC_API_KEY=... 또는 가짜 모드(AI_MOCK=1)")
 
@@ -151,21 +154,21 @@ class AIClient:
                     continue
                 raise AICallFailed(f"연결 실패: {getattr(e, 'reason', e)}")
 
-    def call(self, system: str, content, max_tokens=4000, schema=None):
+    def call(self, system: str, content, max_tokens=4000, schema=None, name="default"):
         """한 번 호출 → (응답 글, usage, stop_reason). content는 문자열 또는 블록 목록(사진 포함).
         schema를 주면 구조화 출력(output_config.format)으로 요청한다. 서버가 그 스키마를 거부(400)하면
         구조화 출력 없이 한 번 더 보낸다 (이후 이 클라이언트는 구조화 출력을 끈다)."""
         body = {"model": self.model, "max_tokens": max_tokens,
                 "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 "messages": [{"role": "user", "content": content}]}
-        if schema is not None and self.structured:
+        if schema is not None and self.structured and name not in self._no_structured:
             body["output_config"] = {"format": {"type": "json_schema", "schema": to_strict_schema(schema)}}
         try:
             resp = self._post(body)
         except AICallFailed as ex:
             if "output_config" in body and "HTTP 400" in str(ex):
-                print(f"[알림] 구조화 출력이 거부되어 일반 모드로 다시 보냅니다: {str(ex)[:200]}", file=sys.stderr)
-                self.structured = False
+                print(f"[알림] '{name}' 구조화 출력이 거부되어 일반 모드로 다시 보냅니다: {str(ex)[:160]}", file=sys.stderr)
+                self._no_structured.add(name)
                 body.pop("output_config")
                 resp = self._post(body)
             else:
@@ -186,7 +189,7 @@ class AIClient:
             return o, {"tries": 1, "usage": {}, "mode": "mock"}
         tries, usage = [], {}
         for _ in range(2):
-            text, us, stop = self.call(system, content, max_tokens, schema)
+            text, us, stop = self.call(system, content, max_tokens, schema, name)
             for k, v in us.items():
                 if isinstance(v, int):
                     usage[k] = usage.get(k, 0) + v

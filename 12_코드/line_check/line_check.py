@@ -68,6 +68,8 @@ def clean(tex: str) -> str:
     t = re.sub(r"^\\(therefore|rightarrow|Rightarrow)\s*", "", t)   # 줄 앞 '∴', '→'
     t = t.replace(r"\times", r"\cdot")
     t = t.replace(r"\left(", "(").replace(r"\right)", ")")
+    # \left 없이 쓴 정적분 계산 표기 '[F]_{a}^{b}' → '\left[F\right]_{a}^{b}' (10/27 실측: 전사가 \left를 빼고 씀)
+    t = re.sub(r"(?<!\\left)\[([^\[\]]*)\](?=\s*[_^])", lambda m: r"\left[" + m.group(1) + r"\right]", t)
     t = re.sub(r"\\[,;! ]", " ", t)        # LaTeX 공백 명령
     t = re.sub(r"\.\s*$", "", t)
     t = re.sub(r"\.(?=\s*=)", "", t)       # 'a_3. = a+d' 의 마침표
