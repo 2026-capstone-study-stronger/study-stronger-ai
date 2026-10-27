@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "evaluation_result.v1.1",
+ "$id": "evaluation_result.ai_20261027",
  "title": "평가 결과 (GET /submissions/{id}/evaluation)",
  "description": "DB v5.1 evaluation_jobs + evaluation_results + evaluation_result_concepts를 묶은 응답. 화면 1쪽(결과): grade, exp / 2쪽(피드백): criteria, feedbackDetail, weakConcepts.",
  "type": "object",
@@ -53,7 +53,8 @@
     "message": {
      "type": "string"
     }
-   }
+   },
+   "description": "REJECTED/FAILED일 때. UNREADABLE·NO_HANDWRITING·OFF_TOPIC·NO_PROBLEM_CONTEXT = 채점 불가(REJECTED), LLM_OUTPUT_INVALID·PROVIDER_ERROR = 실패(FAILED, 다시 시도 가능)"
   },
   "evaluation": {
    "type": [
@@ -79,6 +80,13 @@
     "transcriptionVersion"
    ],
    "properties": {
+    "itemLabel": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "11/5 연동 추가. 결과가 어느 문항 것인지 (문항별 결과 1개, 결정 D2). DB evaluation_results.item_label"
+    },
     "resultStatus": {
      "enum": [
       "VALID",

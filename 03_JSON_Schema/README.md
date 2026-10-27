@@ -10,8 +10,15 @@
 | 05_review.schema.json | 복습, 객관식 2~3문항 | 지환, 승준 | review_tasks, assessment_runs, assessment_items, assessment_answer_batches |
 
 - API 응답(01·02·04·05)은 camelCase, 모델 출력(03)과 DB는 snake_case입니다.
-- `examples/`의 예시 5개를 `validate_all.py`로 검증합니다 (10/24: 5/5 통과). v0.3 재채점 출력(1~5점)은 03 v0.4를 통과하지 않습니다(score 대신 level).
+- `examples/`의 예시를 `validate_all.py`로 검증합니다 (10/27 밤: 11/11 통과). v0.3 재채점 출력(1~5점)은 03 v0.4를 통과하지 않습니다(score 대신 level).
 - `llm_to_api.py`: 모델 출력 → API 응답 변환 = **서버 등급 계산 참고 구현 (루브릭 v1.1)**. 충족 2·부분충족 1·미충족 0 → 합계(개념+풀이 0~4) → A(4)·B(2~3)·C(0~1) → 서버 규칙(ANSWER_ONLY, METHOD_SCOPE_CAP, FINAL_ANSWER_CAP, NEEDS_REVIEW) → normalizedScore = 합계÷4 (EXP용). 결정값은 `../12_코드/config/decisions.json`. 시험: `../12_코드/grading/test_llm_to_api.py` (12/12)
+
+## 11/5 연동 계약 `AI_20261027` (10/27 밤)
+- 네 스키마 `$id`를 `…ai_20261027`로 (01 transcription · 02 evaluation_result · 03 llm_eval_output · 06 llm_transcription_output). 서버 `contracts/ai_20261027/`로 복사해 쓰는 판.
+- 01: `finalSelection[].decision`에 `CONFIRMED`(학생이 최종 답 질문에 답함) 추가.
+- 02: `evaluation.itemLabel`(문항별 결과 1개) 추가. `transcriptionVersion`이 실제 평가한 전사 버전(확인 후 2)을 따름. 실패 결과는 `error.errorCode` 기존 목록 그대로 (REJECTED: UNREADABLE·NO_HANDWRITING / FAILED: LLM_OUTPUT_INVALID·PROVIDER_ERROR).
+- 예시 추가: `01_transcription.ocr_v1` · `01_transcription.confirmed_v2` · `02_evaluation_result.completed` · `.needs_review` · `.failed` · `03_llm_eval_output.raw` (모두 `worker_adapter`가 실제로 만든 결과, 서버 검사 규칙 통과)
+- **서버 W4 스키마(`contracts/w4`, SCORE_1_5)와는 호환되지 않음** → 서버 009 마이그레이션 + 계약 교체 필요 (study-stronger-integration §3)
 
 ## 10/27 바뀐 점
 - 01 transcription: studentBlocks에 `role`·`roleEvidence`·`bbox`, qualityFlags에 `TOO_DARK`·`LOW_RES`, 응답에 `checkItems`(읽은 내용 확인, 최대 3)·`finalSelection` 추가

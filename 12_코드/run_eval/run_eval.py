@@ -55,7 +55,7 @@ UNIT = "미적분Ⅰ"
 # 프롬프트 만들기
 # ---------------------------------------------------------------------------
 def load_prompt():
-    text = PROMPT.read_text(encoding="utf-8")
+    text = PROMPT.read_text(encoding="utf-8")       # --prompt 0.5 면 main()에서 PROMPT를 바꿈
     sys_part = text.split("## [System]", 1)[1].split("## [User]", 1)[0].strip()
     user_part = text.split("## [User]", 1)[1].strip()
     return sys_part, user_part
@@ -73,7 +73,8 @@ def element_table():
 
 
 def build(sys_t, user_t, case, fixed):
-    s = sys_t.replace("{{concept_list}}", fixed["concepts"]).replace("{{evaluation_elements}}", fixed["elements"])
+    s = (sys_t.replace("{{concept_list}}", fixed["concepts"]).replace("{{evaluation_elements}}", fixed["elements"])
+         .replace("{{course_name}}", UNIT))                # v0.5부터 과정 이름 자리표시자
     u = (user_t.replace("{{type}}", case["type"]).replace("{{unit_name}}", UNIT)
          .replace("{{answer_key}}", case["answer_key"] or "없음")
          .replace("{{transcription_json}}", json.dumps(case["input"], ensure_ascii=False, indent=1)))
@@ -200,7 +201,10 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.5, help="호출 사이 대기(초)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--dry-run", action="store_true", help="API 없이 프롬프트만 만들기")
+    ap.add_argument("--prompt", default="0.4", help="평가 프롬프트 버전 (0.4 기본, 0.5 = 10/27 실패 분석 반영본)")
     args = ap.parse_args()
+    global PROMPT
+    PROMPT = ROOT / "02_프롬프트" / f"prompt_eval_v{args.prompt}.md"
 
     for p in (PROMPT, SCHEMA, CONCEPTS, ELEMENTS):
         if not p.exists():
@@ -232,7 +236,7 @@ def main():
     validate = make_validator()
     names = load_names(CONCEPTS)
     d = load_decisions()
-    log = {"model": args.model, "set": args.set, "runs": args.runs, "started": datetime.now().isoformat(), "usage": {}, "failed": []}
+    log = {"model": args.model, "prompt": args.prompt, "set": args.set, "runs": args.runs, "started": datetime.now().isoformat(), "usage": {}, "failed": []}
     for run in range(1, args.runs + 1):
         rd = out / f"run{run}"
         (rd / "api").mkdir(parents=True, exist_ok=True)
@@ -260,7 +264,7 @@ def main():
                 print(f"[run{run} {i}/{len(cases)}] {c['id']} 스키마 실패 2회 → LLM_OUTPUT_INVALID")
                 continue
             f.write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
-            api = convert(o, names, {"_tid": None, "_model": args.model, "caseId": c["id"]}, d, c["needs_confirm"])
+            api = convert(o, names, {"_tid": None, "_model": args.model, "_evaluator": f"eval-v{args.prompt}", "caseId": c["id"]}, d, c["needs_confirm"])
             (rd / "api" / f"{c['id']}.json").write_text(json.dumps(api, ensure_ascii=False, indent=1), encoding="utf-8")
             ev = api.get("evaluation") or {}
             print(f"[run{run} {i}/{len(cases)}] {c['id']} → {ev.get('grade', 'REJECTED')} "

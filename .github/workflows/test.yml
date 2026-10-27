@@ -23,3 +23,5 @@ jobs:
         run: python3 12_코드/variant_tests/make_variants.py
       - name: 채점 흐름 (가짜 모드, API 포함)
         run: python3 12_코드/pipeline/test_pipeline.py
+      - name: 서버 연동 어댑터 (계약·PDF·실패 처리)
+        run: python3 12_코드/pipeline/test_worker_adapter.py

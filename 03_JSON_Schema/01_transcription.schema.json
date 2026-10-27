@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "transcription.v1",
+ "$id": "transcription.ai_20261027",
  "title": "전사 결과 (GET /submissions/{id}/transcription)",
  "description": "DB v5.1 transcriptions + transcription_versions + transcription_blocks를 화면용으로 묶은 응답. blockId = block_key, page = page_no.",
  "type": "object",
@@ -217,7 +217,7 @@
   },
   "finalSelection": {
    "type": "array",
-   "description": "10/27 추가. 문항별 최종 풀이 판단 (final_select). decision=ASK면 confirmQuestion을 학생에게",
+   "description": "10/27 추가. 문항별 최종 풀이 판단 (final_select). decision=ASK면 confirmQuestion을 학생에게 · 학생이 답하면 decision=CONFIRMED, finalAnswer=학생이 고른 답 (11/5 연동 추가)",
    "items": {
     "type": "object",
     "properties": {
@@ -230,8 +230,10 @@
      "decision": {
       "enum": [
        "AUTO",
-       "ASK"
-      ]
+       "ASK",
+       "CONFIRMED"
+      ],
+      "description": "AUTO=자동 결정, ASK=학생에게 물어봐야 함, CONFIRMED=학생이 답함(확인 후 새 버전)"
      },
      "finalAnswer": {
       "type": [

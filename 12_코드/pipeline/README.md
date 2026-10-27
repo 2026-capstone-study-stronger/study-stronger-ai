@@ -6,15 +6,19 @@
 | 파일 | 하는 일 |
 |---|---|
 | `ai_client.py` | Messages API 호출 공통 (재시도, JSON 꺼내기, 스키마 검증 + 1회 재요청, 사진 보내기, 시스템 프롬프트 캐시, 가짜 모드) |
-| `transcribe.py` | 사진 1~5장 → 전사 JSON (06 스키마). 블록 위치 bbox를 원본 사진 기준으로 되돌림 |
-| `pipeline.py` | `transcribe_stage` · `apply_student_edits` · `evaluate_stage` · `grade_submission` + 명령줄 데모 |
-| `api_router.py` | FastAPI 라우터 (`/ai/health`, `/ai/transcribe`, `/ai/evaluate`, `/ai/grade`) — 서버에 `include_router` 한 줄 |
+| `transcribe.py` | 사진(쪽) 1~20장 → 5장씩 나눠 전사 → 합친 전사 JSON (06 스키마). 블록 ID·쪽을 실제 쪽으로, bbox를 원본 사진 기준으로 되돌림 |
+| `pipeline.py` | `transcribe_stage` · `apply_student_edits` · `evaluate_stage`(단원 코드·실패 결과) · `from_api_transcription` · `grade_submission` + 명령줄 데모(`--pdf`, `--unit`) |
+| `worker_adapter.py` | **서버 워커용** `load_pages` · `run_transcription` · `apply_confirmation` · `run_evaluation` · `check_contract` (11/5 연동) |
+| `api_router.py` | 시연·시험용 FastAPI 라우터 (`/ai/...`). 운영 연동에는 `worker_adapter` |
 | `test_pipeline.py` | 키 없이 전체 시험 (5/5) |
+| `test_worker_adapter.py` | 연동 계약 시험 (23/23, `SERVER_REPO` 주면 서버 검사 규칙까지 24/24) |
 | `mock/` | 가짜 모드 응답 (극댓값 문제, `7+k` 오독 포함) |
 
 ```bash
 python3 12_코드/pipeline/test_pipeline.py                         # 키 없이 시험
+python3 12_코드/pipeline/test_worker_adapter.py                   # 서버 연동 계약 시험
 python3 12_코드/pipeline/pipeline.py 사진.jpg --answer 5 --mock    # 가짜 모드 데모
+python3 12_코드/pipeline/pipeline.py --pdf 풀이.pdf --unit MATH-2022-CAL1-DIFF --mock   # PDF·단원
 export ANTHROPIC_API_KEY=... && python3 12_코드/pipeline/pipeline.py 사진.jpg --answer 5   # 실제
 ```
-설정: `ANTHROPIC_API_KEY`, `AI_MOCK=1`, `AI_MODEL`(기본 claude-sonnet-5-5), `AI_API_VERSION`(기본 2023-06-01)
+설정: `ANTHROPIC_API_KEY`, `AI_MOCK=1`, `AI_MODEL`(기본 claude-sonnet-5-5), `AI_API_VERSION`(기본 2023-06-01), `AI_EVAL_PROMPT`(기본 0.4, 0.5 선택)

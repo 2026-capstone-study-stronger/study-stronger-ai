@@ -1,4 +1,8 @@
-"""FastAPI 라우터 — 승준 님 서버(main.py)에 한 줄로 붙이는 AI 채점 API (10/27 프로토타입)
+"""FastAPI 라우터 — AI 채점을 HTTP로 바로 불러 보는 시연·시험용 API (10/27 프로토타입)
+
+⚠️ 운영 연동에는 쓰지 않는다 (11/5 연동 결정, study-stronger-integration README §1).
+   이 라우터는 채점이 끝날 때까지 HTTP 응답을 붙잡는다. 서버는 작업(processing_jobs) + 워커 구조이므로
+   워커가 worker_adapter.py의 함수를 직접 부르고 결과를 save_transcription / save_evaluation으로 저장한다.
 
 붙이는 법 (서버 main.py)
     import sys; sys.path.insert(0, "<00_최신>/12_코드/pipeline")
@@ -95,6 +99,7 @@ class EvaluateRequest(BaseModel):
     finalAnswers: Optional[dict[str, str]] = None
     submissionId: Optional[str] = None
     transcriptionId: Optional[str] = None
+    unitCode: Optional[str] = None                # 세션 단원 코드 (예: MATH-2022-CAL1-DIFF). 없으면 미적분Ⅰ
 
 
 @router.post("/evaluate")
@@ -103,7 +108,7 @@ def evaluate(req: EvaluateRequest):
         raise HTTPException(422, {"errorCode": "INVALID_TYPE", "message": req.type})
     tr = _run(pl.apply_student_edits, req.transcription, [e.model_dump() for e in req.edits])
     return _run(pl.evaluate_stage, tr, req.answerKey, req.type, req.studentConfirmed, req.finalAnswers, client(),
-                {"submissionId": req.submissionId, "transcriptionId": req.transcriptionId})
+                {"submissionId": req.submissionId, "transcriptionId": req.transcriptionId}, req.unitCode)
 
 
 @router.post("/grade")

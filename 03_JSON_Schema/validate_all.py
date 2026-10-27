@@ -9,7 +9,9 @@ def v(schema, inst, name):
     return not errs
 ok = True
 for n in ["01_transcription", "02_evaluation_result", "03_llm_eval_output", "04_recall", "05_review"]:
-    ok &= v(f"{H}/{n}.schema.json", json.load(open(f"{H}/examples/{n}.example.json")), f"examples/{n}")
+    # 11/5 연동 예시(…ocr_v1, …confirmed_v2, …completed, …needs_review, …failed, …raw)도 같은 스키마로 검사
+    for f in sorted(glob.glob(f"{H}/examples/{n}*.example.json")):
+        ok &= v(f"{H}/{n}.schema.json", json.load(open(f)), "examples/" + os.path.basename(f))
 for f in sorted(glob.glob(sys.argv[1] + "/*.json")) if len(sys.argv) > 1 else []:
     ok &= v(f"{H}/03_llm_eval_output.schema.json", json.load(open(f)), os.path.basename(f))
 sys.exit(0 if ok else 1)

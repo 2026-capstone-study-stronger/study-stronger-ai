@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "llm_eval_output.v0.4",
+ "$id": "llm_eval_output.ai_20261027",
  "title": "평가 모델 출력 (eval-v0.4, 루브릭 v1.1, 내부용)",
  "description": "모델이 내는 JSON. 서버는 이 스키마로 검증하고, 실패하면 1회 재시도 후 LLM_OUTPUT_INVALID. 모델은 항목별 수준(충족·부분충족·미충족)만 내고, 합계·등급·상한·EXP용 점수는 서버(llm_to_api.py)가 계산한다. v0.3(1~5점)과 달리 score가 없다.",
  "type": "object",

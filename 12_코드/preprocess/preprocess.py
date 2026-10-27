@@ -163,6 +163,30 @@ def crop_report(img) -> dict:
     }
 
 
+PDF_MAX_SIDE = 2000      # PDF 쪽을 이미지로 바꿀 때 긴 변 (모델이 보는 1568px보다 조금 크게 → 여백 자르기 후에도 글씨 해상도 유지)
+
+
+def pdf_to_images(pdf, pages=None, max_side=PDF_MAX_SIDE, quality=90) -> list[bytes]:
+    """PDF(경로 또는 bytes) → 쪽마다 JPEG bytes. 11/5 연동(결정 D5): 서버 워커가 PDF 제출을 사진처럼 넘길 때 쓴다.
+    pages: 1부터 시작하는 쪽 번호 목록(서버의 selected_pages). None이면 전체.
+    pip install pymupdf"""
+    import pymupdf
+    doc = pymupdf.open(stream=bytes(pdf), filetype="pdf") if isinstance(pdf, (bytes, bytearray)) else pymupdf.open(str(pdf))
+    try:
+        nums = pages or range(1, doc.page_count + 1)
+        out = []
+        for n in nums:
+            if not 1 <= n <= doc.page_count:
+                raise ValueError(f"PDF에 {n}쪽이 없습니다 (전체 {doc.page_count}쪽)")
+            page = doc[n - 1]
+            zoom = max_side / max(page.rect.width, page.rect.height)
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), colorspace=pymupdf.csRGB, alpha=False)
+            out.append(pix.tobytes("jpeg", jpg_quality=quality))
+        return out
+    finally:
+        doc.close()
+
+
 def process(path: Path, out_dir: Path | None = None) -> dict:
     img = cv2.imread(str(path))
     q = measure(img)

@@ -107,6 +107,7 @@ def compute(o, decisions=None, needs_confirm=False):
 def convert(o, names, meta, decisions=None, needs_confirm=False):
     d = decisions or load_decisions()
     tid, model = meta.get("_tid"), meta.get("_model", "unknown")
+    tver, evaluator, item = meta.get("_tver", 1), meta.get("_evaluator", "eval-v0.4"), meta.get("_item")
     meta = {k: v for k, v in meta.items() if not k.startswith("_")}
     if not o["gradable"]:
         return {**meta, "status": "REJECTED", "error": {"errorCode": o["reject_code"], "message": ""}, "evaluation": None}
@@ -127,6 +128,7 @@ def convert(o, names, meta, decisions=None, needs_confirm=False):
     feedback_text = " ".join(x for x in (fs["strength"], fs.get("improvement")) if x)
 
     return {**meta, "status": "COMPLETED", "error": None, "evaluation": {
+        "itemLabel": item,
         "resultStatus": "NEEDS_REVIEW" if reasons else "VALID",
         "reviewReasons": reasons,
         "score": total, "scoreScale": "LEVEL_3", "grade": grade, "gradeCapped": capped,
@@ -143,8 +145,8 @@ def convert(o, names, meta, decisions=None, needs_confirm=False):
                            "concepts": o["feedback"]["concepts"], "nextQuestions": o["feedback"]["next_questions"]},
         "recommendedQuestionIds": [], "nextDirection": fs["next_action"],
         "uncertainty": [{"blockIds": u["block_ids"], "note": u["note"]} for u in o.get("uncertainty", [])],
-        "isProvisional": True, "method": "llm", "evaluatorVersion": "eval-v0.4", "rubricVersion": "1.1",
-        "modelIdentifier": model, "transcriptionId": tid, "transcriptionVersion": 1}}
+        "isProvisional": True, "method": "llm", "evaluatorVersion": evaluator, "rubricVersion": "1.1",
+        "modelIdentifier": model, "transcriptionId": tid, "transcriptionVersion": tver}}
 
 
 def load_names(csv_path):

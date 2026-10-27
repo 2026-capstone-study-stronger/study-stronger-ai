@@ -3,10 +3,16 @@
 피그마 「산출물 제출」 다음 단계. 결과는 「읽은 내용 확인」 화면과 평가 단계의 입력이 된다.
 
   prepare_image(사진)        품질 검사(quality_flags) + 글씨 영역 자르기 + 모델 크기로 줄이기 → JPEG
-  transcribe(사진들, client) 사진 여러 장(최대 5장)을 한 번에 전사 → 06 스키마로 검증한 전사 JSON
+  transcribe(사진들, client) 사진(쪽) 최대 20장을 5장씩 나눠 전사 → 합쳐서 06 스키마 모양 전사 JSON
                              bbox(블록 위치)는 자른 사진 기준으로 오므로, 원본 사진 기준 비율로 되돌려 놓는다.
 
-사진은 파일 경로 또는 bytes(업로드된 파일 내용) 둘 다 받는다. PDF는 아직 미지원 (서버가 쪽을 이미지로 바꿔 넘기면 됨).
+사진은 파일 경로 또는 bytes(업로드된 파일 내용) 둘 다 받는다.
+PDF는 preprocess.pdf_to_images()로 쪽마다 JPEG로 바꿔서 넘긴다 (서버 워커, 11/5 연동 결정 D5).
+
+여러 묶음 합치기 (11/5 연동, A2)
+  - 묶음마다 모델은 1쪽부터 센다 → 블록 ID·page를 실제 쪽 번호로 바꾼다 (p2-b3 → p7-b3).
+  - 묶음 첫 문항의 번호가 없으면(null) 앞 묶음 마지막 문항이 이어지는 것으로 보고 합친다.
+  - 같은 문항 번호가 앞 묶음에도 있으면 그 문항에 블록을 이어 붙인다.
 """
 from __future__ import annotations
 
@@ -25,7 +31,8 @@ from ai_client import image_block, make_validator  # noqa: E402
 
 PROMPT = ROOT / "02_프롬프트" / "prompt_transcription_v0.1.md"
 SCHEMA = ROOT / "03_JSON_Schema" / "06_llm_transcription_output.schema.json"
-MAX_IMAGES = 5                      # 피그마 「산출물 제출」: 총 5개
+MAX_IMAGES = 20                     # 서버 제출 한도: 전체 합계 20쪽 (11/5 연동)
+CHUNK = 5                           # 한 번 호출에 넣는 쪽 수 (출력 16000 토큰 안에 들어가게)
 MAX_BYTES = 10 * 1024 * 1024        # 파일당 10MB
 RETAKE_FLAGS = {"BLURRY", "LOW_RES"}   # 다시 찍기 권장 (나머지는 경고만, 채점은 계속)
 
@@ -89,35 +96,86 @@ def load_system_prompt():
     return text.split("## [System]", 1)[1].strip()
 
 
-def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
-    """사진들 → (전사 JSON, 사진별 전처리 정보, 호출 정보)."""
-    if not images:
-        raise ValueError("사진이 없습니다")
-    if len(images) > MAX_IMAGES:
-        raise ValueError(f"사진은 최대 {MAX_IMAGES}장입니다")
-    preps = preps or [prepare_image(x) for x in images]
+def _transcribe_chunk(preps, client, schema, validate) -> tuple[dict, dict]:
+    """사진 최대 CHUNK장 → 전사 1회 (page·block_id는 이 묶음 안에서 1부터)."""
     content = []
     for i, p in enumerate(preps, 1):
         content.append({"type": "text", "text": f"{i}쪽"})
         content.append(image_block(p["jpeg"]))
     content.append({"type": "text", "text": f"위 사진 {len(preps)}장을 규칙대로 전사하고 JSON만 출력하세요."})
-    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     # 사진 한 장 전사에 출력 약 5~6천 토큰 (10/27 실측) → 여유 있게 16000
-    tr, info = client.ask_json("transcription", load_system_prompt(), content, make_validator(SCHEMA),
-                               max_tokens=16000, schema=schema)
-
-    # 서버 품질 검사 결과를 합치고, bbox를 원본 사진 기준으로 바꾼다
-    flags = list(tr.get("quality_flags", []))
-    for p in preps:
-        for f in p["quality_flags"]:
-            if f not in flags:
-                flags.append(f)
-    tr["quality_flags"] = flags
+    tr, info = client.ask_json("transcription", load_system_prompt(), content, validate, max_tokens=16000, schema=schema)
     for it in tr["items"]:
         for b in it["student_blocks"]:
             page = b.get("page", 1)
             if b.get("bbox") and 1 <= page <= len(preps):
                 b["bbox"] = to_original_bbox(b["bbox"], preps[page - 1])
+    return tr, info
+
+
+def _renumber(tr, offset):
+    """묶음 안 쪽 번호 → 실제 쪽 번호."""
+    if not offset:
+        return
+    for it in tr["items"]:
+        for b in it["printed_blocks"] + it["student_blocks"]:
+            page = b.get("page", 1) + offset
+            b["page"] = page
+            b["block_id"] = re.sub(r"^p\d+-", f"p{page}-", b["block_id"])
+
+
+def merge_chunks(parts: list[dict]) -> dict:
+    """묶음별 전사 → 하나로. 이어지는 문항(번호 null로 시작)과 같은 번호 문항은 합친다."""
+    out = {"quality_flags": [], "items": []}
+    for k, tr in enumerate(parts):
+        for f in tr.get("quality_flags", []):
+            if f not in out["quality_flags"]:
+                out["quality_flags"].append(f)
+        for j, it in enumerate(tr["items"]):
+            label = it.get("item_label")
+            target = None
+            if k > 0 and j == 0 and label is None and out["items"]:
+                target = out["items"][-1]
+            elif label is not None:
+                target = next((x for x in out["items"] if x.get("item_label") == label), None)
+            if target is None:
+                out["items"].append(it)
+            else:
+                target["printed_blocks"] += it["printed_blocks"]
+                target["student_blocks"] += it["student_blocks"]
+    return out
+
+
+def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
+    """사진들 → (전사 JSON, 사진별 전처리 정보, 호출 정보). 5장 넘으면 나눠 부르고 합친다."""
+    if not images:
+        raise ValueError("사진이 없습니다")
+    if len(images) > MAX_IMAGES:
+        raise ValueError(f"사진(쪽)은 최대 {MAX_IMAGES}장입니다")
+    preps = preps or [prepare_image(x) for x in images]
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    validate = make_validator(SCHEMA)
+    parts, info = [], {"usage": {}, "calls": 0}
+    for start in range(0, len(preps), CHUNK):
+        tr_k, info_k = _transcribe_chunk(preps[start:start + CHUNK], client, schema, validate)
+        _renumber(tr_k, start)
+        parts.append(tr_k)
+        info["calls"] += 1
+        for k, v in info_k.get("usage", {}).items():
+            info["usage"][k] = info["usage"].get(k, 0) + v
+        for k, v in info_k.items():
+            if k != "usage":
+                info.setdefault(k, v)
+    tr = merge_chunks(parts)
+
+    # 서버 품질 검사 결과를 합친다
+    flags = tr["quality_flags"]
+    for p in preps:
+        for f in p["quality_flags"]:
+            if f not in flags:
+                flags.append(f)
+    for it in tr["items"]:
+        for b in it["student_blocks"]:
             # 빈 줄 정리 (전사가 줄 사이에 빈 줄을 넣는 경우가 있음 → 확인 화면 줄 번호가 어긋나지 않게)
             b["content"] = "\n".join(l for l in b["content"].split("\n") if l.strip())
             b.setdefault("role", "ATTEMPT")
@@ -125,5 +183,6 @@ def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
             if b["role"] == "SELF_MARK" and re.search(r"\[보기[^\]]*(체크|동그라미|표시|V)", b["content"]):
                 b["role"], b["role_evidence"] = "ATTEMPT", ""
             b.setdefault("role_evidence", "")
+    tr["page_count"] = len(preps)
     info["tokens_image_saved"] = sum(p["tokens_before"] - p["tokens_after"] for p in preps)
     return tr, [{k: v for k, v in p.items() if k != "jpeg"} for p in preps], info

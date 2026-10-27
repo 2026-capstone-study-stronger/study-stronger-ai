@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import os
 import csv
 import json
 import re
@@ -44,12 +45,15 @@ for p in (HERE, CODE / "line_check", CODE / "final_select", ROOT / "03_JSON_Sche
 from ai_client import AIClient, AIOutputInvalid, AICallFailed, make_validator  # noqa: E402
 from llm_to_api import convert, load_decisions, load_names  # noqa: E402
 
-EVAL_PROMPT = ROOT / "02_프롬프트" / "prompt_eval_v0.4.md"
+# 평가 프롬프트 버전: 기본 v0.4 (10/27 100건×2회 검증본). v0.5는 재실행 비교 후 기본값으로 바꾼다 → AI_EVAL_PROMPT=0.5
+EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.4")
+EVAL_PROMPT = ROOT / "02_프롬프트" / f"prompt_eval_v{EVAL_PROMPT_VERSION}.md"
 EVAL_SCHEMA = ROOT / "03_JSON_Schema" / "03_llm_eval_output.schema.json"
 CONCEPTS = ROOT / "04_개념사전" / "highschool_math_2022.csv"
 ELEMENTS = ROOT / "04_개념사전" / "평가요소표_미적분1_v0.json"
 MOCK_DIR = HERE / "mock"
-UNIT = "미적분Ⅰ"
+DEFAULT_UNIT = "MATH-2022-CAL1"   # 세션에 단원이 없을 때 (지금까지 시험한 과정)
+NO_ELEMENTS = "(이 과정의 평가 요소표는 아직 없습니다. 루브릭 정의와 특별 규칙으로 판단하고, element_checks에는 문제를 풀 때 꼭 필요한 단계를 요소로 적으세요.)"
 MAX_CHECK_ITEMS = 3            # 피그마 「읽은 내용 확인」: 최대 3개
 
 
@@ -105,15 +109,21 @@ def find_check_items(tr: dict) -> list[dict]:
 def to_api_transcription(tr, checks, selections, meta=None) -> dict:
     """내부 전사(snake_case) → 01 스키마 API 응답(camelCase)."""
     meta = meta or {}
-    pages = sorted({b.get("page", 1) for it in tr["items"] for b in it["printed_blocks"] + it["student_blocks"]} or {1})
-    file_ids = meta.get("fileIds") or [str(uuid.uuid4()) for _ in pages]
+    # pages: 서버 submission_pages 그대로 받는 것이 원칙 (meta["pages"] = [{page, fileId, pageInFile, mimeType}])
+    if meta.get("pages"):
+        pages = [{k: pg[k] for k in ("page", "fileId", "pageInFile", "mimeType")} for pg in meta["pages"]]
+    else:
+        used = {b.get("page", 1) for it in tr["items"] for b in it["printed_blocks"] + it["student_blocks"]}
+        n = max([tr.get("page_count", 1), *used])
+        file_ids = meta.get("fileIds") or [str(uuid.uuid4()) for _ in range(n)]
+        pages = [{"page": p, "fileId": file_ids[min(p - 1, len(file_ids) - 1)],
+                  "pageInFile": p if len(file_ids) == 1 and n > 1 else 1, "mimeType": "image/jpeg"} for p in range(1, n + 1)]
     api = {
         "submissionId": meta.get("submissionId") or str(uuid.uuid4()),
         "transcriptionId": meta.get("transcriptionId") or str(uuid.uuid4()),
         "transcriptionStatus": "COMPLETED", "version": meta.get("version", 1), "sourceKind": meta.get("sourceKind", "OCR"),
         "qualityFlags": tr.get("quality_flags", []),
-        "pages": [{"page": p, "fileId": file_ids[min(i, len(file_ids) - 1)], "pageInFile": 1, "mimeType": "image/jpeg"}
-                  for i, p in enumerate(pages)],
+        "pages": pages,
         "items": [{"itemLabel": it.get("item_label"),
                    "printedBlocks": [{"blockId": b["block_id"], "page": b.get("page", 1), "content": b["content"]} for b in it["printed_blocks"]],
                    "studentBlocks": [{k: v for k, v in {
@@ -132,7 +142,27 @@ def to_api_transcription(tr, checks, selections, meta=None) -> dict:
     return api
 
 
+def from_api_transcription(api: dict) -> dict:
+    """01 스키마(서버에 저장된 전사) → 내부 전사(snake_case). 확인 대기 뒤 평가할 때 서버 DB 값에서 다시 만든다."""
+    items = []
+    for it in api["items"]:
+        items.append({"item_label": it.get("itemLabel"),
+                      "printed_blocks": [{"block_id": b["blockId"], "page": b["page"], "content": b["content"]} for b in it["printedBlocks"]],
+                      "student_blocks": [{k: v for k, v in {
+                          "block_id": b["blockId"], "page": b["page"], "content": b["content"],
+                          "low_confidence": bool(b.get("lowConfidence")), "edited": bool(b.get("edited")),
+                          "role": b.get("role", "ATTEMPT"), "role_evidence": b.get("roleEvidence", ""), "bbox": b.get("bbox")}.items()
+                          if v is not None} for b in it["studentBlocks"]]})
+    return {"quality_flags": list(api.get("qualityFlags", [])), "items": items, "page_count": len(api.get("pages", [])) or 1}
+
+
+def needs_student_check(api: dict) -> bool:
+    """결정 D3: 확인할 줄이 있거나 최종 답을 물어볼 문항이 있으면 학생 확인 화면을 띄운다."""
+    return bool(api.get("checkItems")) or any(s.get("decision") == "ASK" for s in api.get("finalSelection", []))
+
+
 def transcribe_stage(images, client=None, meta=None) -> dict:
+    """images: 사진 경로/bytes 목록 (PDF는 preprocess.pdf_to_images로 먼저 바꿈). 최대 20장, 5장씩 나눠 전사."""
     import final_select as fs
     from transcribe import transcribe
     client = client or make_client()
@@ -179,29 +209,60 @@ def apply_student_edits(tr: dict, edits: list[dict]) -> dict:
 # ---------------------------------------------------------------------------
 # ③ 평가 단계
 # ---------------------------------------------------------------------------
-_FIXED = {}
+_FIXED: dict = {}
 
 
-def _fixed():
-    if not _FIXED:
+def course_of(unit_code: str | None) -> str:
+    """세션 단원 코드(MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF) → 과정 코드(MATH-2022-CAL1). 결정 D9."""
+    code = unit_code or DEFAULT_UNIT
+    parts = code.split("-")
+    if len(parts) < 3 or parts[0] != "MATH":
+        raise ValueError(f"알 수 없는 단원 코드: {code}")
+    return "-".join(parts[:3])
+
+
+def unit_info(unit_code: str | None) -> dict:
+    """과정 이름·대단원 이름 (개념사전 CSV: 과정, 대단원, 단원코드, 개념코드, 개념명)."""
+    course = course_of(unit_code)
+    rows = [r for r in csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")) if r["단원코드"].startswith(course + "-")]
+    if not rows:
+        raise ValueError(f"개념사전에 없는 과정: {course}")
+    course_name = rows[0]["과정"]
+    sub = next((r["대단원"] for r in rows if unit_code and r["단원코드"] == unit_code), None)
+    return {"course": course, "course_name": course_name, "unit_name": f"{course_name} · {sub}" if sub else course_name, "rows": rows}
+
+
+def _fixed(unit_code: str | None = None):
+    course = course_of(unit_code)
+    if course not in _FIXED:
+        info = unit_info(unit_code)
         text = EVAL_PROMPT.read_text(encoding="utf-8")
-        _FIXED["sys"] = text.split("## [System]", 1)[1].split("## [User]", 1)[0].strip()
-        _FIXED["user"] = text.split("## [User]", 1)[1].strip()
-        rows = [r for r in csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")) if "-CAL1-" in r["개념코드"]]
-        concepts = "\n".join(f"{r['개념코드']} | {r['개념명']}" for r in rows)
-        el = json.loads(ELEMENTS.read_text(encoding="utf-8"))["rows"]
+        sys_t = text.split("## [System]", 1)[1].split("## [User]", 1)[0].strip()
+        concepts = "\n".join(f"{r['개념코드']} | {r['개념명']}" for r in info["rows"])
+        el = [r for r in json.loads(ELEMENTS.read_text(encoding="utf-8"))["rows"] if r["concept_code"].startswith(course + "-")]
         elements = "\n".join(f"{r['concept_code']} | {r['concept_name']} | {' ｜ '.join(r['elements'])} | {r.get('allowed_omission', '—')} | "
-                             f"{r.get('outside_method', '—')} | {r.get('common_error', '—')}" for r in el)
-        _FIXED["system"] = _FIXED["sys"].replace("{{concept_list}}", concepts).replace("{{evaluation_elements}}", elements)
-        _FIXED["names"] = load_names(CONCEPTS)
-        _FIXED["validate"] = make_validator(EVAL_SCHEMA)
-        _FIXED["schema"] = json.loads(EVAL_SCHEMA.read_text(encoding="utf-8"))
-    return _FIXED
+                             f"{r.get('outside_method', '—')} | {r.get('common_error', '—')}" for r in el) or NO_ELEMENTS
+        system = (sys_t.replace("{{concept_list}}", concepts).replace("{{evaluation_elements}}", elements)
+                  .replace("{{course_name}}", info["course_name"]))
+        # v0.4는 '미적분Ⅰ'이 본문에 적혀 있음 → 다른 과정이면 바꿔 준다
+        if info["course_name"] != "미적분Ⅰ":
+            system = system.replace("미적분Ⅰ", info["course_name"])
+        left = re.findall(r"\{\{\w+\}\}", system)
+        if left:
+            raise ValueError(f"채우지 못한 자리표시자 {left}")
+        _FIXED[course] = {"system": system, "user": text.split("## [User]", 1)[1].strip(), "unit_name": info["unit_name"]}
+    if "_common" not in _FIXED:
+        _FIXED["_common"] = {"names": load_names(CONCEPTS), "validate": make_validator(EVAL_SCHEMA),
+                             "schema": json.loads(EVAL_SCHEMA.read_text(encoding="utf-8"))}
+    f = dict(_FIXED[course])
+    if unit_code and unit_code != course:              # 대단원 이름은 user 쪽에만 들어가므로 단원마다 다시 계산
+        f["unit_name"] = unit_info(unit_code)["unit_name"]
+    return {**f, **_FIXED["_common"]}
 
 
-def build_eval_user(item_tr, answer_key, sub_type):
-    f = _fixed()
-    u = (f["user"].replace("{{type}}", sub_type).replace("{{unit_name}}", UNIT)
+def build_eval_user(item_tr, answer_key, sub_type, unit_code=None):
+    f = _fixed(unit_code)
+    u = (f["user"].replace("{{type}}", sub_type).replace("{{unit_name}}", f["unit_name"])
          .replace("{{answer_key}}", answer_key or "없음")
          .replace("{{transcription_json}}", json.dumps(item_tr, ensure_ascii=False, indent=1)))
     left = re.findall(r"\{\{\w+\}\}", u)
@@ -210,15 +271,25 @@ def build_eval_user(item_tr, answer_key, sub_type):
     return u
 
 
+def failure_result(meta: dict, status: str, code: str, message: str, item_label=None) -> dict:
+    """02 스키마 실패 결과. status: REJECTED(채점 불가 — 다시 제출) / FAILED(일시 오류 — 다시 시도).
+    code는 02 스키마 error.errorCode 목록 안에서 (서버 W4와 같은 목록)."""
+    return {"submissionId": meta.get("submissionId") or str(uuid.uuid4()), "evaluationId": meta.get("evaluationId") or str(uuid.uuid4()),
+            "status": status, "completedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "error": {"errorCode": code, "message": message[:300]}, "evaluation": None}
+
+
 def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", student_confirmed=False,
-                   final_answers=None, client=None, meta=None) -> dict:
+                   final_answers=None, client=None, meta=None, unit_code=None) -> dict:
     """확인된 전사 → 문항별 평가 결과(02 스키마).
     student_confirmed: 최종 풀이 질문(ASK)에 학생이 답했으면 True → '확인 필요' 사유를 붙이지 않음
     final_answers: {item_label: 학생이 확인한 최종 답} (선택)
-    answer_key: 문자열(모든 문항 같음) 또는 {item_label: 정답}"""
+    answer_key: 문자열(모든 문항 같음) 또는 {item_label: 정답}
+    unit_code: 세션 단원 코드 (MATH-2022-CAL1 또는 MATH-2022-CAL1-DIFF). 없으면 미적분Ⅰ
+    meta: submissionId, transcriptionId, transcriptionVersion, evaluationIds({item_label: uuid}, 선택)"""
     import final_select as fs
     client = client or make_client()
-    f = _fixed()
+    f = _fixed(unit_code)
     d = load_decisions()
     meta = meta or {}
     sels = fs.select(tr)
@@ -232,34 +303,40 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
         it["needs_confirm"] = needs_confirm
         key = answer_key.get(label) if isinstance(answer_key, dict) else answer_key
         item_tr = {"quality_flags": ev_in.get("quality_flags", []), "items": [it]}
+        eid = (meta.get("evaluationIds") or {}).get(label) or str(uuid.uuid4())
+        fmeta = {"submissionId": meta.get("submissionId"), "evaluationId": eid}
         try:
-            o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type), f["validate"],
+            o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type, unit_code), f["validate"],
                                       max_tokens=8000, schema=f["schema"])
         except AIOutputInvalid as ex:
             for k, v in ex.usage.items():
                 usage[k] = usage.get(k, 0) + v
-            results.append({"itemLabel": label, "result": {"status": "FAILED", "evaluation": None,
-                            "error": {"errorCode": "LLM_OUTPUT_INVALID", "message": str(ex)[:300]}}, "rawOutput": None,
-                            "debugTries": ex.tries})        # 실패한 응답 원문(앞 2000자) — 원인 확인용
+            results.append({"itemLabel": label, "result": failure_result(fmeta, "FAILED", "LLM_OUTPUT_INVALID", str(ex)),
+                            "rawOutput": None, "debugTries": ex.tries})        # 실패한 응답 원문(앞 2000자) — 원인 확인용
+            continue
+        except AICallFailed as ex:                 # API 오류·시간 초과·한도 → 다시 시도할 수 있는 실패
+            results.append({"itemLabel": label, "result": failure_result(fmeta, "FAILED", "PROVIDER_ERROR", str(ex)),
+                            "rawOutput": None})
             continue
         for k, v in info.get("usage", {}).items():
             usage[k] = usage.get(k, 0) + v
-        m = {"submissionId": meta.get("submissionId") or str(uuid.uuid4()), "evaluationId": str(uuid.uuid4()),
+        m = {"submissionId": meta.get("submissionId") or str(uuid.uuid4()), "evaluationId": eid,
              "completedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "_tid": meta.get("transcriptionId") or str(uuid.uuid4()), "_model": client.model}
+             "_tid": meta.get("transcriptionId") or str(uuid.uuid4()), "_model": client.model,
+             "_tver": meta.get("transcriptionVersion", 1), "_item": label, "_evaluator": f"eval-v{EVAL_PROMPT_VERSION}"}
         api = convert(o, f["names"], m, d, needs_confirm)
         # result = 02 스키마 그대로 (화면용) · rawOutput = 모델 출력 (DB raw_output 저장용, 화면에는 안 씀)
         results.append({"itemLabel": label, "result": api, "rawOutput": o})
     return {"mode": client.mode, "evaluations": results, "usage": usage, "seconds": round(time.time() - t0, 1)}
 
 
-def grade_submission(images, answer_key=None, sub_type="PROBLEM_SOLVING", client=None, meta=None) -> dict:
+def grade_submission(images, answer_key=None, sub_type="PROBLEM_SOLVING", client=None, meta=None, unit_code=None) -> dict:
     """사진 → 전사 → (확인 없이) 평가. 데모·시험용."""
     client = client or make_client()
     st1 = transcribe_stage(images, client, meta)
     st2 = evaluate_stage(st1["transcription"], answer_key, sub_type, False, None, client,
                          {"submissionId": st1["transcriptionApi"]["submissionId"],
-                          "transcriptionId": st1["transcriptionApi"]["transcriptionId"]})
+                          "transcriptionId": st1["transcriptionApi"]["transcriptionId"]}, unit_code)
     return {**st1, **{"evaluations": st2["evaluations"]},
             "usage": {"transcription": st1["usage"], "evaluation": st2["usage"]},
             "seconds": {"transcription": st1["seconds"], "evaluation": st2["seconds"]}}
@@ -309,15 +386,21 @@ def print_summary(r):
 
 def main():
     ap = argparse.ArgumentParser(description="AI 채점 흐름 데모 (사진 → 전사 → 평가)")
-    ap.add_argument("images", nargs="+")
+    ap.add_argument("images", nargs="*")
     ap.add_argument("--answer", default=None, help="정답 (없으면 모델이 직접 풂)")
     ap.add_argument("--type", default="PROBLEM_SOLVING", choices=["PROBLEM_SOLVING", "CONCEPT_NOTE"])
+    ap.add_argument("--unit", default=None, help="단원 코드 (예: MATH-2022-CAL1-DIFF). 없으면 미적분Ⅰ")
+    ap.add_argument("--pdf", default=None, help="PDF 파일 (쪽마다 이미지로 바꿔 전사)")
     ap.add_argument("--mock", action="store_true", help="가짜 모드 (키 없이)")
     ap.add_argument("--out", default=None, help="결과 JSON 저장 위치")
     a = ap.parse_args()
     try:
         client = make_client(mock=True if a.mock else None)
-        r = grade_submission(a.images, a.answer, a.type, client)
+        images = list(a.images)
+        if a.pdf:
+            import preprocess as pp
+            images += pp.pdf_to_images(Path(a.pdf))
+        r = grade_submission(images, a.answer, a.type, client, unit_code=a.unit)
     except (AICallFailed, AIOutputInvalid, ValueError) as ex:
         sys.exit(f"[오류] {ex}")
     print_summary(r)
