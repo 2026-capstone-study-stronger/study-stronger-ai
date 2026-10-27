@@ -21,4 +21,4 @@ python3 12_코드/pipeline/pipeline.py 사진.jpg --answer 5 --mock    # 가짜 
 python3 12_코드/pipeline/pipeline.py --pdf 풀이.pdf --unit MATH-2022-CAL1-DIFF --mock   # PDF·단원
 export ANTHROPIC_API_KEY=... && python3 12_코드/pipeline/pipeline.py 사진.jpg --answer 5   # 실제
 ```
-설정: `ANTHROPIC_API_KEY`, `AI_MOCK=1`, `AI_MODEL`(기본 claude-sonnet-5-5), `AI_API_VERSION`(기본 2023-06-01), `AI_EVAL_PROMPT`(기본 0.4, 0.5 선택)
+설정: `ANTHROPIC_API_KEY`, `AI_MOCK=1`, `AI_MODEL`(기본 claude-sonnet-5-5), `AI_API_VERSION`(기본 2023-06-01), `AI_EVAL_PROMPT`(기본 0.5, 이전판 0.4)

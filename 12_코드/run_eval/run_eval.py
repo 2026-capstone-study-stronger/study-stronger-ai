@@ -201,7 +201,7 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.5, help="호출 사이 대기(초)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--dry-run", action="store_true", help="API 없이 프롬프트만 만들기")
-    ap.add_argument("--prompt", default="0.4", help="평가 프롬프트 버전 (0.4 기본, 0.5 = 10/27 실패 분석 반영본)")
+    ap.add_argument("--prompt", default="0.5", help="평가 프롬프트 버전 (0.5 기본 — 10/27 비교에서 채택, 0.4 = 이전 검증본)")
     args = ap.parse_args()
     global PROMPT
     PROMPT = ROOT / "02_프롬프트" / f"prompt_eval_v{args.prompt}.md"

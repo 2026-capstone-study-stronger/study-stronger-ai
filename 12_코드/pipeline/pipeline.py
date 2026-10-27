@@ -45,8 +45,8 @@ for p in (HERE, CODE / "line_check", CODE / "final_select", ROOT / "03_JSON_Sche
 from ai_client import AIClient, AIOutputInvalid, AICallFailed, make_validator  # noqa: E402
 from llm_to_api import convert, load_decisions, load_names  # noqa: E402
 
-# 평가 프롬프트 버전: 기본 v0.4 (10/27 100건×2회 검증본). v0.5는 재실행 비교 후 기본값으로 바꾼다 → AI_EVAL_PROMPT=0.5
-EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.4")
+# 평가 프롬프트 버전: 기본 v0.5 (10/27 밤 100건×2회 비교에서 v0.4보다 나아 채택 — docs/18 §5). 이전판: AI_EVAL_PROMPT=0.4
+EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.5")
 EVAL_PROMPT = ROOT / "02_프롬프트" / f"prompt_eval_v{EVAL_PROMPT_VERSION}.md"
 EVAL_SCHEMA = ROOT / "03_JSON_Schema" / "03_llm_eval_output.schema.json"
 CONCEPTS = ROOT / "04_개념사전" / "highschool_math_2022.csv"

@@ -252,6 +252,10 @@ def analyze(res_dir):
     if "run1" in loaded and "run2" in loaded:
         report["두 번 실행 일관성"] = consistency(loaded["run1"], loaded["run2"], d)
     Path(res_dir, "analysis.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:                                                   # 어떤 프롬프트로 돌렸는지 제목에 표시 (run_eval의 run_log.json)
+        report["프롬프트"] = json.loads(Path(res_dir, "run_log.json").read_text(encoding="utf-8")).get("prompt", "0.4")
+    except Exception:
+        report["프롬프트"] = "?"
     Path(res_dir, "analysis.md").write_text(to_md(report), encoding="utf-8")
     print(to_md(report))
     return report
@@ -262,7 +266,7 @@ def fmt(r):
 
 
 def to_md(rep):
-    L = ["# v0.4 평가 결과 분석", ""]
+    L = [f"# 평가 프롬프트 v{rep.get('프롬프트', '?')} 결과 분석", ""]
     for name, r in rep["실행"].items():
         a, v = r["기준 세트"], r["변형 시험"]
         L += [f"## {name} (출력 {r['출력 수']}건)", "", "### 기준 세트 14건", "",
