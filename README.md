@@ -41,8 +41,13 @@ app.include_router(ai_router)   # /ai/health · /ai/transcribe · /ai/evaluate �
 | `12_코드/preprocess/` | 사진 품질 검사·여백 자르기 |
 | `12_코드/config/decisions.json` | 팀 협의 결정값 (등급 규칙 스위치) |
 | `12_코드/grading/`, `variant_tests/`, `reference_set/`, `analysis/`, `run_eval/` | 등급 계산 시험, 변형 시험 86건, 기준 세트, 분석, 평가 일괄 실행기 |
-| `docs/` | 개발 설명(16), 연동 안내(17) |
+| `docs/` | 개발 설명(16), 연동 안내(17), 첫 실제 실행 결과(18) |
 
 
 ## 시험 (GitHub Actions, 키 없이 PR마다)
 스키마 예시 5/5 · 등급 계산 12/12 · 최종 풀이 판단 6/6 · 변형 시험 SymPy 정답 10/10 · 채점 흐름 5/5
+
+## 첫 실제 실행 (10/27, claude-sonnet-5-5, 100건 × 2회)
+
+별해 동일 등급 10/10 · 두 번 채점 등급 일치 97% · 기준 사례 14건 중 12건 일치(QWK 0.89) · 변형 시험 규칙 준수 81% / 76%.
+약점(핵심 근거 생략에 관대)과 실패 사례 분석: [`docs/18_평가실행결과(10.27).md`](docs/18_평가실행결과(10.27).md)
