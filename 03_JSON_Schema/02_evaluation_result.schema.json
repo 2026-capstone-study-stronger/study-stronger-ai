@@ -396,7 +396,7 @@
      "items": {
       "type": "string"
      },
-     "description": "서버가 적용한 규칙 (FINAL_ANSWER_CAP, METHOD_SCOPE_CAP, ANSWER_ONLY 등)"
+     "description": "서버가 적용한 규칙 (FINAL_ANSWER_CAP, METHOD_SCOPE_CAP, METHOD_SCOPE_REJECT, ANSWER_ONLY, NO_ANSWER_KEY=정답 미입력 → 최종 답은 AI 판단·상한 미적용)"
     },
     "reviewReasons": {
      "type": "array",

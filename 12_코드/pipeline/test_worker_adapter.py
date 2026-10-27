@@ -10,7 +10,7 @@
   4. PDF 7쪽 + 사진 1장 = 8쪽 → 5쪽씩 2번 전사 · 쪽 번호·블록 ID가 실제 쪽 · fileId/pageInFile 그대로
   5. 21쪽 · 깨진 PDF · 지원 안 하는 형식 → REJECTED UNREADABLE
   6. API 오류 → FAILED PROVIDER_ERROR · 출력 형식 오류 → FAILED LLM_OUTPUT_INVALID (전사·평가 모두)
-  7. 학생 글씨 없음 → REJECTED NO_HANDWRITING
+  7. 학생 글씨 없음 → REJECTED NO_HANDWRITING · 정답 미입력이면 최종 답 상한 미적용(D4)
   8. 과정·단원 코드 → 개념 목록·단원 이름이 바뀜 · 모르는 코드는 거부
   9. 평가 프롬프트 v0.5 → 자리표시자가 모두 채워짐
  10. (SERVER_REPO가 있을 때) 서버 prototype_contracts.validate 규칙으로 01·02·03 통과
@@ -28,6 +28,10 @@ from pathlib import Path
 os.environ["AI_MOCK"] = "1"
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+try:
+    import pymupdf  # noqa: F401
+except ImportError:
+    sys.exit("[준비] pymupdf가 없습니다: python3 -m pip install pymupdf   (PDF 시험 4·5에 필요)")
 import pipeline as pl  # noqa: E402
 import worker_adapter as wa  # noqa: E402
 from ai_client import AIClient  # noqa: E402
@@ -161,6 +165,17 @@ for it in blank["items"]:
     it["student_blocks"] = []
 f3 = wa.run_transcription([img_file()], ids(), client_with(transcription=blank))
 check("7. 학생 글씨 없음 → REJECTED NO_HANDWRITING", not f3["ok"] and f3["failure"]["error"]["errorCode"] == "NO_HANDWRITING")
+
+# 7b (결정 D4) -----------------------------------------------------------------
+allA = pl.mock_responder("evaluation")
+for cr in allA["criteria"]:
+    cr["level"] = "미충족" if cr["criterion_id"] == "FINAL_ANSWER" else "충족"
+cl = client_with(evaluation=allA)
+with_key = wa.run_evaluation(tr2, {"1": "5"}, client=cl)["results"][0]["evaluation"]["evaluation"]
+no_key = wa.run_evaluation(tr2, None, client=cl)["results"][0]["evaluation"]["evaluation"]
+check("7b. D4 정답 있음: 최종 답 오답이면 A→B 상한", with_key["grade"] == "B" and with_key["gradeCapped"] and "FINAL_ANSWER_CAP" in with_key["appliedRules"])
+check("7c. D4 정답 없음: 상한 없이 A · NO_ANSWER_KEY 표시", no_key["grade"] == "A" and not no_key["gradeCapped"]
+      and "NO_ANSWER_KEY" in no_key["appliedRules"] and "FINAL_ANSWER_CAP" not in no_key["appliedRules"])
 
 # 8 ---------------------------------------------------------------------------
 fx = pl._fixed("MATH-2022-PROB-STAT")

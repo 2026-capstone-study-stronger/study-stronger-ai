@@ -11,7 +11,7 @@
 | `worker_adapter.py` | **서버 워커용** `load_pages` · `run_transcription` · `apply_confirmation` · `run_evaluation` · `check_contract` (11/5 연동) |
 | `api_router.py` | 시연·시험용 FastAPI 라우터 (`/ai/...`). 운영 연동에는 `worker_adapter` |
 | `test_pipeline.py` | 키 없이 전체 시험 (5/5) |
-| `test_worker_adapter.py` | 연동 계약 시험 (23/23, `SERVER_REPO` 주면 서버 검사 규칙까지 24/24) |
+| `test_worker_adapter.py` | 연동 계약 시험 (25/25, `SERVER_REPO` 주면 서버 검사 규칙까지 26/26) |
 | `mock/` | 가짜 모드 응답 (극댓값 문제, `7+k` 오독 포함) |
 
 ```bash

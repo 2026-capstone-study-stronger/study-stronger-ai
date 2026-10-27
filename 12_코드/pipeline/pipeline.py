@@ -324,7 +324,11 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
              "completedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "_tid": meta.get("transcriptionId") or str(uuid.uuid4()), "_model": client.model,
              "_tver": meta.get("transcriptionVersion", 1), "_item": label, "_evaluator": f"eval-v{EVAL_PROMPT_VERSION}"}
-        api = convert(o, f["names"], m, d, needs_confirm)
+        # 결정 D4 (확정): 정답이 입력되지 않은 문항은 모델이 직접 푼 답으로 최종 답을 판정하되,
+        # 그 판정으로 등급을 낮추지 않는다 (최종 답 상한 FINAL_ANSWER_CAP 미적용) → appliedRules에 NO_ANSWER_KEY
+        api = convert(o, f["names"], m, d if key else {**d, "final_answer_mode": "off"}, needs_confirm)
+        if not key and api.get("evaluation"):
+            api["evaluation"]["appliedRules"].append("NO_ANSWER_KEY")
         # result = 02 스키마 그대로 (화면용) · rawOutput = 모델 출력 (DB raw_output 저장용, 화면에는 안 씀)
         results.append({"itemLabel": label, "result": api, "rawOutput": o})
     return {"mode": client.mode, "evaluations": results, "usage": usage, "seconds": round(time.time() - t0, 1)}

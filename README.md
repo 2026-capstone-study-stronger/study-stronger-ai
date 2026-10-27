@@ -61,8 +61,8 @@ else:
 
 
 ## 시험 (GitHub Actions, 키 없이 PR마다)
-스키마 예시 11/11 · 등급 계산 12/12 · 최종 풀이 판단 6/6 · 변형 시험 SymPy 정답 10/10 · 채점 흐름 5/5 · 서버 연동 어댑터 23/23
-(`SERVER_REPO=../study-stronger-server`를 주면 서버 `prototype_contracts.validate` 규칙으로도 검사 → 24/24)
+스키마 예시 11/11 · 등급 계산 12/12 · 최종 풀이 판단 6/6 · 변형 시험 SymPy 정답 10/10 · 채점 흐름 5/5 · 서버 연동 어댑터 25/25
+(`SERVER_REPO=../study-stronger-server`를 주면 서버 `prototype_contracts.validate` 규칙으로도 검사 → 26/26)
 
 ## 첫 실제 실행 (10/27, claude-sonnet-5-5, 100건 × 2회)
 
