@@ -113,7 +113,7 @@ def load_cases(which):
 # API 호출 · 응답 검사
 # ---------------------------------------------------------------------------
 def call_api(key, args, system, user):
-    body = {"model": args.model, "max_tokens": args.max_tokens, "temperature": 0,
+    body = {"model": args.model, "max_tokens": args.max_tokens,
             # 시스템 프롬프트(규칙·개념 목록·평가 요소표)는 100건 모두 같으므로 캐시 → 입력 비용 절감
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}]}

@@ -120,7 +120,7 @@ class AIClient:
 
     def call(self, system: str, content, max_tokens=4000):
         """한 번 호출 → (응답 글, usage, stop_reason). content는 문자열 또는 블록 목록(사진 포함)."""
-        body = {"model": self.model, "max_tokens": max_tokens, "temperature": 0,
+        body = {"model": self.model, "max_tokens": max_tokens,
                 "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 "messages": [{"role": "user", "content": content}]}
         resp = self._post(body)
