@@ -91,12 +91,23 @@ def compute(o, decisions=None, needs_confirm=False):
     total = sum(POINTS[levels[k]] for k in in_overall if k in levels)
     grade = grade_of(total)
     capped = False
-    if d["final_answer_mode"] == "cap" and levels.get("FINAL_ANSWER") == "미충족" and grade == "A":
-        grade, capped = "B", True
-        rules.append("FINAL_ANSWER_CAP")
-
     reasons = []
     unc = [set(u["block_ids"]) for u in o.get("uncertainty", []) if u.get("block_ids")]
+    # 최종 답 상한 (안건 ②, 10/28 재결정): 정답이 입력되지 않은 문항(answer_source=AI_SOLVED)도
+    # AI가 직접 푼 답으로 판정해 오답이면 A→B. 다만 AI 풀이가 틀렸을 수 있으므로 확인 필요로 표시하고,
+    # 최종 답 블록 자체가 판독 불확실이면 상한을 보류한다.
+    ai_solved = d.get("answer_source") == "AI_SOLVED"
+    if d["final_answer_mode"] == "cap" and levels.get("FINAL_ANSWER") == "미충족" and grade == "A":
+        fa = next((c for c in o["criteria"] if c["criterion_id"] == "FINAL_ANSWER"), {})
+        fa_blocks = set(fa.get("evidence_block_ids") or [])
+        if ai_solved and fa_blocks and any(fa_blocks & u for u in unc):
+            reasons.append("최종 답 판독이 불확실해 등급 상한을 보류함 (정답 미입력)")
+        else:
+            grade, capped = "B", True
+            rules.append("FINAL_ANSWER_CAP")
+            if ai_solved:
+                reasons.append("정답 미입력: AI가 직접 푼 답과 학생 답이 달라 A→B (최종 답 정오 확인 필요)")
+
     if any(e.get("evidence_block_ids") and any(set(e["evidence_block_ids"]) <= u for u in unc) for e in o.get("errors", [])):
         reasons.append("오류 근거가 전사 불확실 블록 안에 있음")
     if needs_confirm:

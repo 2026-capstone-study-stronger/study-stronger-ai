@@ -342,9 +342,10 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
              "completedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "_tid": meta.get("transcriptionId") or str(uuid.uuid4()), "_model": client.model,
              "_tver": meta.get("transcriptionVersion", 1), "_item": label, "_idx": idx, "_evaluator": f"eval-v{EVAL_PROMPT_VERSION}"}
-        # 결정 D4 (확정): 정답이 입력되지 않은 문항은 모델이 직접 푼 답으로 최종 답을 판정하되,
-        # 그 판정으로 등급을 낮추지 않는다 (최종 답 상한 FINAL_ANSWER_CAP 미적용) → appliedRules에 NO_ANSWER_KEY
-        api = convert(o, f["names"], m, d if key else {**d, "final_answer_mode": "off"}, needs_confirm)
+        # 결정 D4 (10/28 재결정): 정답이 입력되지 않은 문항은 모델이 직접 푼 답으로 최종 답을 판정하고,
+        # 오답이면 정답이 있을 때와 같이 A→B 상한(FINAL_ANSWER_CAP)을 적용한다. 대신 확인 필요(NEEDS_REVIEW)로 표시하고,
+        # 최종 답 블록이 판독 불확실이면 상한을 보류한다 (llm_to_api.compute). appliedRules에는 NO_ANSWER_KEY
+        api = convert(o, f["names"], m, d if key else {**d, "answer_source": "AI_SOLVED"}, needs_confirm)
         if not key and api.get("evaluation"):
             api["evaluation"]["appliedRules"].append("NO_ANSWER_KEY")
         if not unit_code and api.get("evaluation"):       # 과정을 모른 채 평가함 → 앱·통계에서 구분할 수 있게

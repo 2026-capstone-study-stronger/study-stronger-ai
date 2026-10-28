@@ -192,8 +192,20 @@ cl = client_with(evaluation=allA)
 with_key = wa.run_evaluation(tr2, {"1": "5"}, client=cl)["results"][0]["evaluation"]["evaluation"]
 no_key = wa.run_evaluation(tr2, None, client=cl)["results"][0]["evaluation"]["evaluation"]
 check("7b. D4 정답 있음: 최종 답 오답이면 A→B 상한", with_key["grade"] == "B" and with_key["gradeCapped"] and "FINAL_ANSWER_CAP" in with_key["appliedRules"])
-check("7c. D4 정답 없음: 상한 없이 A · NO_ANSWER_KEY 표시", no_key["grade"] == "A" and not no_key["gradeCapped"]
-      and "NO_ANSWER_KEY" in no_key["appliedRules"] and "FINAL_ANSWER_CAP" not in no_key["appliedRules"])
+check("7c. D4 정답 없음(10/28 재결정): AI 판정 오답이면 A→B 상한 · NO_ANSWER_KEY · 확인 필요",
+      no_key["grade"] == "B" and no_key["gradeCapped"] and no_key["score"] == 4
+      and "NO_ANSWER_KEY" in no_key["appliedRules"] and "FINAL_ANSWER_CAP" in no_key["appliedRules"]
+      and no_key["resultStatus"] == "NEEDS_REVIEW" and any("정답 미입력" in r for r in no_key["reviewReasons"]))
+check("7c-2. 정답 있음: 상한은 확인 필요를 붙이지 않음", with_key["resultStatus"] == "VALID")
+uncA = json.loads(json.dumps(allA))
+bid = next(b for c in uncA["criteria"] for b in c.get("evidence_block_ids", []))
+for cr in uncA["criteria"]:
+    if cr["criterion_id"] == "FINAL_ANSWER":
+        cr["evidence_block_ids"] = [bid]
+uncA["uncertainty"] = [{"block_ids": [bid], "note": "숫자 판독 불확실"}]
+unc_ev = wa.run_evaluation(tr2, None, client=client_with(evaluation=uncA))["results"][0]["evaluation"]["evaluation"]
+check("7d. 정답 없음 + 최종 답 판독 불확실: 상한 보류(A) · 확인 필요", unc_ev["grade"] == "A" and not unc_ev["gradeCapped"]
+      and "FINAL_ANSWER_CAP" not in unc_ev["appliedRules"] and unc_ev["resultStatus"] == "NEEDS_REVIEW")
 
 # 8 ---------------------------------------------------------------------------
 fx = pl._fixed("MATH-2022-PROB-STAT")
