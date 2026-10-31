@@ -111,6 +111,9 @@ def verify_line(tex: str):
         for a, b in zip(exprs, exprs[1:]):
             if a is None or b is None:
                 continue
+            # '1+a+b=0', 'k-27=10' 처럼 한쪽이 숫자이고 다른 쪽에 미지수가 있으면 '푸는 방정식'이지 항등식이 아님 → 비교 안 함
+            if bool(a.free_symbols) != bool(b.free_symbols):
+                continue
             compared += 1
             if not same_value(a, b):
                 ok = False
@@ -214,8 +217,8 @@ def _answer_patterns(ans: str):
     m = re.fullmatch(r"(-?)(\d+)/(\d+)", ans)
     if m:
         pats.append(re.escape(m.group(1)) + r"\\frac\{?" + m.group(2) + r"\}?\{?" + m.group(3) + r"\}?")
-    # '= 5', '은 5', '답 5' 처럼 값으로 쓰인 경우만 (5+k, 15 등은 제외)
-    return [re.compile(r"(?:=|은|는|이|답|:)\s*\$?\s*" + p + r"\s*\$?(?![\d.+\-*/^])") for p in pats]
+    # 뒤에 숫자·영문자·연산자·괄호가 오면 식의 일부('=3x^2', '=5+k')라서 정답 노출로 보지 않음. 한글('3개')은 노출로 봄
+    return [re.compile(r"(?:=|은|는|이|답|:)\s*\$?\s*" + p + r"\s*\$?(?![0-9A-Za-z.+\-*/^\\(_{])") for p in pats]
 
 
 GENERIC_HINT = "이 단계에서 쓴 식을 처음부터 한 줄씩 다시 확인해 보세요."

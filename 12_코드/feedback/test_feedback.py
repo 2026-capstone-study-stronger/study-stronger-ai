@@ -91,6 +91,8 @@ print("5. 고친 줄 검산")
 ok(checks.verify_line("$f(-1)=-1-3+9+k=5+k$") is True, "맞는 고친 줄 → True")
 ok(checks.verify_line("$f(-1)=-1-3+9+k=7+k$") is False, "틀린 고친 줄 → False")
 ok(checks.verify_line("$x=-1$에서 극대") is None, "비교할 식 없음 → None")
+ok(checks.verify_line("$1+a+b=0$") is None and checks.verify_line("$k-27=10$") is None, "조건 방정식(1+a+b=0, k-27=10)은 틀렸다고 하지 않음 (실제 실행 오탐 수정)")
+ok(checks.verify_line("$3x^2-6x-9=3(x-3)(x-1)$") is False, "틀린 인수분해는 여전히 잡음")
 
 print("6. 정확도 검사 (일부러 틀린 AI 응답)")
 item, ev, key = case("P01_V3")
@@ -160,6 +162,8 @@ bad["hints"][1] = "결국 k = 5 가 나와야 해요."
 res = run_with("P01_V3", bad)
 ok(res["hints"][1]["text"] == checks.GENERIC_HINT and not check(res, "C6_HINT_NO_ANSWER")["passed"], "C6: 힌트에 정답 → 바꿈")
 ok(checks._answer_patterns("5")[0].search("f(-1)=5+k") is None, "C6: '5+k' 같은 식은 정답 노출로 보지 않음")
+ok(checks._answer_patterns("3")[0].search("f'(x)=3x^2-3") is None, "C6: '=3x^2' 은 정답 3 노출 아님 (실제 실행 오탐 수정)")
+ok(checks._answer_patterns("3")[0].search("정수 k는 3개예요") is not None, "C6: '3개'는 정답 노출로 잡음")
 
 ok(mf and res["conceptCard"]["standardCode"] == "12미적Ⅰ-02-07" and res["conceptCard"]["studySteps"], "고칠 내용 카드: 오개념의 성취기준(12미적Ⅰ-02-07)·공부 순서 연결")
 client = AIClient(mock=True, mock_responder=lambda n: feedback.mock_output(a_item, a_ev, a_key))
