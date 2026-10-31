@@ -174,6 +174,13 @@ ref = data.concept_reference()
 ok(len(ref["concepts"]) == 17 and all(m["standardCode"] in {s["standardCode"] for c in ref["concepts"].values() for s in c["standards"]}
    for m in data.misconceptions().values()), "오개념 32개의 성취기준 코드가 모두 패키지 참고자료에 있음")
 
+o = {"hints": ["극한값이 3이 되려면 분자가 0으로 가야 해요.", "b", "c"]}
+ck = checks.Checker(); checks.check_hint_leak(o, "3", ck, "$\\lim_{x\\to1}\\frac{x^2+ax+b}{x-1}=3$일 때 a-b의 값")
+ok(ck.results[0]["passed"], "C6: 문제 조건의 값(극한값 3)을 인용한 힌트는 노출 아님 (P02_V4 오탐 수정)")
+o = {"hints": ["답은 3이에요", "b", "c"]}
+ck = checks.Checker(); checks.check_hint_leak(o, "3", ck, "$\\lim_{x\\to1}\\frac{x^2+ax+b}{x-1}=3$일 때 a-b의 값")
+ok(not ck.results[0]["passed"], "C6: 그래도 '답은 3'은 잡음")
+
 print("7. AI 실패 시")
 from ai_client import AIOutputInvalid  # noqa: E402
 client = AIClient(mock=True, mock_responder=lambda n: {"wrong": 1})

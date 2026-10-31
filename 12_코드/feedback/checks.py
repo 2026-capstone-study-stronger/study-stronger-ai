@@ -224,11 +224,15 @@ def _answer_patterns(ans: str):
 GENERIC_HINT = "이 단계에서 쓴 식을 처음부터 한 줄씩 다시 확인해 보세요."
 
 
-def check_hint_leak(out, answer_key, ck: Checker):
+def check_hint_leak(out, answer_key, ck: Checker, problem_text: str = ""):
     if not answer_key or not out["hints"]:
         ck.add("C6_HINT_NO_ANSWER", True, "정답 없음 또는 힌트 없음")
         return
     pats = _answer_patterns(answer_key)
+    # 문제 글에 같은 값이 조건으로 나오면('극한값이 3일 때') 힌트가 조건을 인용한 것일 수 있다 → '답은 3' 꼴만 검사
+    plain = re.sub(r"[$\\{}]", "", problem_text)
+    if any(p.search(plain) for p in pats):
+        pats = [re.compile(r"(?:정답|답|결과)\s*(?:은|는|이|:|=)?\s*\$?\s*" + re.escape(str(answer_key).strip()) + r"\s*\$?(?![0-9A-Za-z.])")]
     leaked = []
     for i, h in enumerate(out["hints"]):
         if any(p.search(h) for p in pats):
@@ -244,7 +248,8 @@ def run_all(out, item_tr, evaluation, answer_key):
     check_fixed_lines(out, ck)
     check_misconceptions(out, evaluation, ck)
     check_sources(out, ck)
-    check_hint_leak(out, answer_key, ck)
+    problem = " ".join(b["content"] for b in item_tr.get("printed_blocks", []))
+    check_hint_leak(out, answer_key, ck, problem)
     if out["hints"] and len(out["hints"]) != 3:
         ck.add("HINT_COUNT", False, f"힌트 {len(out['hints'])}개 (3개여야 함)")
     return ck
