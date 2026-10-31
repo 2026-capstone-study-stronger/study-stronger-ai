@@ -1,0 +1,247 @@
+"""첨삭 정확도 검사 6가지 (+ 불확실 줄 진단 금지). AI 출력을 고치거나 지우고, 결과를 기록한다.
+
+C1 근거 줄      진단·인용이 실제 학생 블록을 가리키고, 인용 글이 그 블록에 있다. low_confidence 블록은 진단하지 않는다
+C2 채점과 일치   등급 A에 오류 진단 없음 / 채점 오류 유형 안의 진단만 / 채점에 오류가 있으면 진단이 하나 이상
+C3 고친 줄 검산  등호로 이어진 변이 같은 값인지 SymPy로 확인 (틀리면 지움, 검산 못 하면 verified=null)
+C4 오개념 사전   ID가 사전에 있고 이 문항 개념 소속. 계산 실수는 오개념 없음. 반례 식이 참인지 확인
+C5 출처·수치     AI 글에 출처·정답률·등급·% 가 없다 (그 문장은 지움). 이 값은 DB에서만 붙인다
+C6 힌트 정답     힌트에 정답 값이 나오지 않는다 (나오면 그 힌트를 일반 문장으로 바꿈)
+하나라도 실패하면 needsReview=True (학생에게는 고친 결과를 보여 주고, 교사 검토 목록에 올림).
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "line_check"))
+from line_check import clean, is_name, parse_expr, same_value, split_top_level_eq  # noqa: E402
+
+import data
+
+ALLOWED_EXTRA = {"NOTATION", "OTHER"}          # 채점 오류에 없어도 허용
+SOURCE_RE = re.compile(r"정답률|오답률|\d+\s*%|퍼센트|[1-9]\s*등급|학년도|모의평가|모의고사|수능|평가원|교육청|기출")
+SENT_RE = re.compile(r"[^.!?。\n]*(?:[.!?。]|$)")
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s$\\{}]", "", s or "")
+
+
+def _blocks(item_tr):
+    return {b["block_id"]: b for b in item_tr.get("student_blocks", [])}
+
+
+class Checker:
+    def __init__(self):
+        self.results = []
+
+    def add(self, cid, passed, detail):
+        self.results.append({"id": cid, "passed": bool(passed), "detail": detail})
+
+    @property
+    def failed(self):
+        return any(not r["passed"] for r in self.results)
+
+
+# ---------------------------------------------------------------- C1
+def check_evidence(out, item_tr, ck: Checker):
+    blocks = _blocks(item_tr)
+    kept, problems = [], []
+    for d in out["diagnoses"]:
+        b = blocks.get(d["blockId"])
+        if b is None:
+            problems.append(f"없는 블록 {d['blockId']}")
+            continue
+        if b.get("low_confidence"):
+            problems.append(f"불확실 블록 {d['blockId']} 진단 제외")
+            continue
+        if _norm(d["studentQuote"]) not in _norm(b["content"]):
+            problems.append(f"{d['blockId']} 인용이 학생 글과 다름 → 블록 글로 바꿈")
+            d["studentQuote"] = b["content"].split("\n")[0][:120]
+        kept.append(d)
+    out["diagnoses"] = kept
+    mf = out.get("modelFeedback")
+    if mf:
+        b = blocks.get(mf["quoteBlockId"])
+        if b is None or b.get("low_confidence"):
+            problems.append(f"모범 피드백 인용 블록 {mf['quoteBlockId']} 사용 불가 → 모범 피드백 제외")
+            out["modelFeedback"] = None
+        elif _norm(mf["quote"]) not in _norm(b["content"]):
+            mf["quote"] = b["content"].split("\n")[0][:120]
+            problems.append("모범 피드백 인용을 학생 글로 바꿈")
+    ck.add("C1_EVIDENCE", not problems, "; ".join(problems) or "모든 진단이 학생 줄을 가리킴")
+
+
+# ---------------------------------------------------------------- C2
+def check_consistency(out, evaluation, ck: Checker):
+    grade = evaluation.get("grade")
+    etypes = {e["type"] for e in evaluation.get("errors", [])}
+    if evaluation.get("methodScope") == "OUT_OF_CURRICULUM":
+        etypes.add("METHOD_SCOPE")
+    levels = {c["criterionId"]: c["level"] for c in evaluation.get("criteria", [])}
+    problems, kept = [], []
+    for d in out["diagnoses"]:
+        t = d["errorType"]
+        if t not in etypes and t not in ALLOWED_EXTRA:
+            problems.append(f"채점에 없는 오류 유형 {t} 진단 제외")
+            continue
+        if t == "CONCEPT_ERROR" and levels.get("CONCEPT_UNDERSTANDING") == "충족":
+            problems.append("개념 충족인데 개념 오류 진단 → 제외")
+            continue
+        kept.append(d)
+    out["diagnoses"] = kept
+    if grade == "A" and not etypes and (out["diagnoses"] or out.get("modelFeedback")):
+        problems.append("A 등급·오류 없음인데 오류 첨삭 → 제외")
+        out["diagnoses"], out["modelFeedback"], out["hints"] = [], None, []
+    serious = etypes - ALLOWED_EXTRA
+    if serious and not any(d["errorType"] in serious for d in out["diagnoses"]):
+        problems.append(f"채점 오류 {sorted(serious)} 에 대한 진단이 없음")
+    ck.add("C2_CONSISTENT", not problems, "; ".join(problems) or "채점 결과와 일치")
+
+
+# ---------------------------------------------------------------- C3
+def verify_line(tex: str):
+    """True: 등호 양쪽 값이 모두 같음 / False: 다른 곳이 있음 / None: 비교할 수 있는 쌍이 없음."""
+    pieces = re.findall(r"\$(.+?)\$", tex, re.S) or [tex]
+    compared, ok = 0, True
+    for piece in pieces:
+        parts = [p.strip() for p in split_top_level_eq(clean(piece))]
+        exprs = [None if (i == 0 and is_name(p)) else parse_expr(p) for i, p in enumerate(parts)]
+        for a, b in zip(exprs, exprs[1:]):
+            if a is None or b is None:
+                continue
+            compared += 1
+            if not same_value(a, b):
+                ok = False
+    return None if compared == 0 else ok
+
+
+def check_fixed_lines(out, ck: Checker):
+    mf = out.get("modelFeedback")
+    if not mf:
+        ck.add("C3_FIXED_LINES", True, "고친 줄 없음")
+        return
+    kept, problems, n_ok, n_none = [], [], 0, 0
+    for fl in mf["fixedLines"]:
+        if _norm(fl["fixed"]) == _norm(fl["original"]):
+            problems.append("고친 줄이 원래 줄과 같음 → 제외")
+            continue
+        v = verify_line(fl["fixed"])
+        if v is False:
+            problems.append(f"검산 불일치 → 제외: {fl['fixed'][:60]}")
+            continue
+        fl["verified"] = v
+        n_ok += v is True
+        n_none += v is None
+        kept.append(fl)
+    mf["fixedLines"] = kept
+    ck.add("C3_FIXED_LINES", not problems,
+           "; ".join(problems) or f"검산 통과 {n_ok}줄, 검산 대상 아님 {n_none}줄")
+
+
+# ---------------------------------------------------------------- C4
+def check_misconceptions(out, evaluation, ck: Checker):
+    mcs = data.misconceptions()
+    concepts = {evaluation.get("mainConceptId")} | {w["conceptId"] for w in evaluation.get("weakConcepts", [])} \
+        | {e.get("conceptId") for e in evaluation.get("errors", [])}
+    problems = []
+
+    def fix(obj, etype):
+        mid = obj.get("misconceptionId")
+        if mid is None:
+            return
+        if etype == "CALCULATION_ERROR":
+            problems.append(f"계산 실수에 오개념 {mid} → 없앰")
+            obj["misconceptionId"] = None
+        elif mid not in mcs:
+            problems.append(f"사전에 없는 오개념 {mid} → 없앰")
+            obj["misconceptionId"] = None
+        elif mcs[mid]["conceptCode"] not in concepts:
+            problems.append(f"{mid} 는 이 문항 개념이 아님 → 없앰")
+            obj["misconceptionId"] = None
+        elif not data.verify_counterexample(mcs[mid]):
+            problems.append(f"{mid} 반례 검산 실패 → 반례 없이 표시")
+
+    for d in out["diagnoses"]:
+        fix(d, d["errorType"])
+    mf = out.get("modelFeedback")
+    if mf:
+        main_type = out["diagnoses"][0]["errorType"] if out["diagnoses"] else None
+        fix(mf, main_type)
+    ck.add("C4_MISCONCEPTION", not problems, "; ".join(problems) or "오개념 ID 모두 사전·개념과 일치")
+
+
+# ---------------------------------------------------------------- C5
+def _strip_sources(text):
+    if not text or not SOURCE_RE.search(text):
+        return text, False
+    sents = [s for s in SENT_RE.findall(text) if s.strip()]
+    keep = [s for s in sents if not SOURCE_RE.search(s)]
+    return "".join(keep).strip(), True
+
+
+def check_sources(out, ck: Checker):
+    hit = []
+
+    def scrub(obj, key, where):
+        new, bad = _strip_sources(obj.get(key))
+        if bad:
+            hit.append(where)
+            obj[key] = new
+
+    scrub(out["summary"], "headline", "요약")
+    scrub(out["summary"], "nextAction", "다음 행동")
+    scrub(out, "strengthNote", "잘한 점")
+    for i, d in enumerate(out["diagnoses"]):
+        scrub(d, "explanation", f"진단{i + 1}")
+    for i in range(len(out["hints"])):
+        holder = {"t": out["hints"][i]}
+        scrub(holder, "t", f"힌트{i + 1}")
+        out["hints"][i] = holder["t"]
+    mf = out.get("modelFeedback")
+    if mf:
+        scrub(mf, "explanation", "모범 피드백")
+        scrub(mf, "selfExplainPrompt", "자기 설명 질문")
+    ck.add("C5_NO_INVENTED_SOURCE", not hit,
+           ("출처·수치 문장 지움: " + ", ".join(hit)) if hit else "AI 글에 출처·정답률·등급 없음")
+
+
+# ---------------------------------------------------------------- C6
+def _answer_patterns(ans: str):
+    ans = str(ans).strip()
+    pats = [re.escape(ans)]
+    m = re.fullmatch(r"(-?)(\d+)/(\d+)", ans)
+    if m:
+        pats.append(re.escape(m.group(1)) + r"\\frac\{?" + m.group(2) + r"\}?\{?" + m.group(3) + r"\}?")
+    # '= 5', '은 5', '답 5' 처럼 값으로 쓰인 경우만 (5+k, 15 등은 제외)
+    return [re.compile(r"(?:=|은|는|이|답|:)\s*\$?\s*" + p + r"\s*\$?(?![\d.+\-*/^])") for p in pats]
+
+
+GENERIC_HINT = "이 단계에서 쓴 식을 처음부터 한 줄씩 다시 확인해 보세요."
+
+
+def check_hint_leak(out, answer_key, ck: Checker):
+    if not answer_key or not out["hints"]:
+        ck.add("C6_HINT_NO_ANSWER", True, "정답 없음 또는 힌트 없음")
+        return
+    pats = _answer_patterns(answer_key)
+    leaked = []
+    for i, h in enumerate(out["hints"]):
+        if any(p.search(h) for p in pats):
+            leaked.append(i + 1)
+            out["hints"][i] = GENERIC_HINT
+    ck.add("C6_HINT_NO_ANSWER", not leaked, f"힌트 {leaked} 에 정답 → 일반 문장으로 바꿈" if leaked else "힌트에 정답 없음")
+
+
+def run_all(out, item_tr, evaluation, answer_key):
+    ck = Checker()
+    check_evidence(out, item_tr, ck)
+    check_consistency(out, evaluation, ck)
+    check_fixed_lines(out, ck)
+    check_misconceptions(out, evaluation, ck)
+    check_sources(out, ck)
+    check_hint_leak(out, answer_key, ck)
+    if out["hints"] and len(out["hints"]) != 3:
+        ck.add("HINT_COUNT", False, f"힌트 {len(out['hints'])}개 (3개여야 함)")
+    return ck

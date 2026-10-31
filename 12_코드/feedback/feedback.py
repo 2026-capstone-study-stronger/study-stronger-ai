@@ -1,0 +1,210 @@
+"""첨삭 생성 (feedback-v0.1): 채점이 끝난 문항 하나 → 07_feedback_result.
+
+흐름
+  1. 프롬프트 채우기 (문제·학생 블록·채점 결과·정답·이 개념의 오개념 후보)
+  2. AI 호출 (ask_json, 08 스키마 검증, 실패 시 1회 재시도)
+  3. 정확도 검사 6가지 (checks.py) → AI 출력을 고치거나 지움
+  4. 사전·DB·SymPy로 보강: 반례·원리·습관 문장(오개념 사전), 그림(viz.py), 유사 기출·이전/다음 개념·등급 수준(link.py)
+  5. 07 스키마로 최종 검증
+
+AI가 실패하면(AICallFailed·AIOutputInvalid) 채점 결과만으로 만든 기본 첨삭을 돌려주고 needsReview=True.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import jsonschema
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "pipeline"))
+from ai_client import AICallFailed, AIClient, AIOutputInvalid, make_validator, to_strict_schema  # noqa: E402
+
+import checks  # noqa: E402
+import data  # noqa: E402
+import link  # noqa: E402
+import viz  # noqa: E402
+
+REPO = HERE.parents[1]
+PROMPT = REPO / "02_프롬프트" / "prompt_feedback_v0.1.md"
+LLM_SCHEMA = REPO / "03_JSON_Schema" / "08_llm_feedback_output.schema.json"
+RESULT_SCHEMA = REPO / "03_JSON_Schema" / "07_feedback_result.schema.json"
+CONTRACT = "FEEDBACK_20261101"
+VERSION = "feedback-v0.1"
+
+_validate_llm = make_validator(LLM_SCHEMA)
+_result_validator = jsonschema.Draft202012Validator(json.loads(RESULT_SCHEMA.read_text(encoding="utf-8")))
+
+
+def _prompt_parts():
+    text = PROMPT.read_text(encoding="utf-8")
+    system = text.split("## [System]", 1)[1].split("## [User]", 1)[0].strip()
+    user = text.split("## [User]", 1)[1].strip()
+    return system, user
+
+
+def _concepts_of(evaluation):
+    cs = [evaluation.get("mainConceptId")] + [e.get("conceptId") for e in evaluation.get("errors", [])] \
+        + [w["conceptId"] for w in evaluation.get("weakConcepts", [])]
+    out = []
+    for c in cs:
+        if c and c not in out:
+            out.append(c)
+    return out
+
+
+def build_user(item_tr, evaluation, answer_key):
+    _, tmpl = _prompt_parts()
+    problem = "\n".join(b["content"] for b in item_tr.get("printed_blocks", [])) or "(문제 글 없음)"
+    blocks = "\n".join(f"[{b['block_id']}]{' (불확실)' if b.get('low_confidence') else ''}\n{b['content']}"
+                       for b in item_tr.get("student_blocks", []))
+    ev = {k: evaluation.get(k) for k in ("grade", "score", "methodScope", "mainConceptId", "appliedRules")}
+    ev["criteria"] = [{k: c.get(k) for k in ("criterionId", "level", "rationale", "evidenceBlockIds")}
+                      for c in evaluation.get("criteria", [])]
+    ev["errors"] = evaluation.get("errors", [])
+    cands = []
+    for c in _concepts_of(evaluation):
+        for m in data.misconceptions_for(c):
+            cands.append(f"{m['id']} | {m['name']} | 학생이 믿는 규칙: {m['studentBelief']} | 단서: {', '.join(m['signals'])}")
+    return (tmpl.replace("{{problem}}", problem).replace("{{student_blocks}}", blocks)
+            .replace("{{evaluation}}", json.dumps(ev, ensure_ascii=False, indent=1))
+            .replace("{{answer_key}}", str(answer_key) if answer_key else "없음")
+            .replace("{{misconception_candidates}}", "\n".join(cands) or "(없음)"))
+
+
+# ---------------------------------------------------------------- 가짜 응답 (키 없이 연결 시험)
+def _expr_from_problem(item_tr):
+    text = " ".join(b["content"] for b in item_tr.get("printed_blocks", []))
+    m = re.search(r"f\(x\)\s*=\s*([^$,]+)\$", text)
+    return m.group(1).strip() if m else None
+
+
+def mock_output(item_tr, evaluation, answer_key=None):
+    """채점 결과에서 규칙으로 만드는 가짜 AI 출력. 형식·검사·연결을 시험하기 위한 것이지 품질 평가용이 아니다."""
+    blocks = [b for b in item_tr.get("student_blocks", []) if not b.get("low_confidence")]
+    errs = evaluation.get("errors", [])
+    scope = evaluation.get("methodScope")
+    concept = evaluation.get("mainConceptId")
+    first = blocks[0]["content"].split("\n")[0] if blocks else ""
+    out = {"summary": {"headline": "", "nextAction": ""}, "strengthNote": f"'{first[:40]}' 처럼 첫 단계를 바르게 세웠어요." if first else "",
+           "diagnoses": [], "hints": [], "modelFeedback": None, "visual": None}
+    expr = _expr_from_problem(item_tr)
+    if expr and concept and concept.endswith(("DIFF-006", "DIFF-007", "DIFF-008")):
+        out["visual"] = {"kind": "sign_table", "expr": expr, "variable": "x", "range": None}
+    if not errs and scope != "OUT_OF_CURRICULUM":
+        out["summary"] = {"headline": "근거와 계산이 모두 맞는 풀이예요.", "nextAction": "다음 개념의 발전 문제를 풀어 보세요."}
+        return out
+    if errs:
+        e = errs[0]
+        etype = e["type"]
+    else:
+        e, etype = {"evidenceBlockIds": []}, "METHOD_SCOPE"
+    bid = (e.get("evidenceBlockIds") or [blocks[-1]["block_id"] if blocks else "p1-b1"])[0]
+    blk = next((b for b in blocks if b["block_id"] == bid), blocks[-1] if blocks else {"content": ""})
+    quote = blk["content"].split("\n")[0]
+    mc = None
+    if etype in ("CONCEPT_ERROR", "REASONING_ERROR"):
+        cand = [m for m in data.misconceptions_for(concept) if m["errorType"] == etype]
+        mc = cand[0]["id"] if cand else None
+    explain = {
+        "CALCULATION_ERROR": "이 줄의 계산을 다시 해 보세요. 방법은 맞고 값만 달라졌어요.",
+        "CONCEPT_ERROR": "이 줄에서 쓴 규칙이 성립하지 않는 경우가 있어요.",
+        "REASONING_ERROR": "결론은 적었지만 그렇게 판단한 이유가 빠져 있어요.",
+        "METHOD_SCOPE": "결과는 맞아요. 다만 교과서에서 배우는 방법으로도 보일 수 있어야 해요.",
+    }.get(etype, "이 줄을 다시 확인해 보세요.")
+    out["diagnoses"] = [{"errorType": etype, "blockId": bid, "studentQuote": quote, "misconceptionId": mc, "explanation": explain}]
+    out["hints"] = [f"{bid} 블록을 다시 보세요.", "이 단계에서 어떤 성질을 써야 하는지 떠올려 보세요.",
+                    "그 성질이 성립하는 조건을 먼저 한 줄로 적어 보세요."]
+    out["summary"] = {"headline": explain, "nextAction": "힌트 1부터 보고 그 줄을 다시 써 보세요."}
+    out["modelFeedback"] = {"quoteBlockId": bid, "quote": quote, "misconceptionId": mc, "explanation": explain,
+                            "fixedLines": [], "selfExplainPrompt": "고친 줄이 왜 맞는지 자기 말로 설명해 보세요."}
+    return out
+
+
+# ---------------------------------------------------------------- 조립
+def _mc_obj(mid):
+    if not mid:
+        return None
+    m = data.misconceptions()[mid]
+    return {"id": mid, "name": m["name"], "studentBelief": m["studentBelief"]}
+
+
+def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok):
+    grade = evaluation.get("grade")
+    concept = evaluation.get("mainConceptId")
+    mc_ids = [d["misconceptionId"] for d in out["diagnoses"] if d.get("misconceptionId")]
+    mf = out.get("modelFeedback")
+    model = None
+    if mf:
+        m = data.misconceptions().get(mf.get("misconceptionId")) if mf.get("misconceptionId") else None
+        ref = None
+        if m:
+            ref = {"text": m["counterexample"]["text"], "verified": data.verify_counterexample(m)}
+            if not ref["verified"]:
+                ref = None
+        model = {"quoteBlockId": mf["quoteBlockId"], "quote": mf["quote"], "misconception": _mc_obj(mf.get("misconceptionId")),
+                 "explanation": mf["explanation"], "refutation": ref,
+                 "principle": m["principle"] if m else None, "fixedLines": mf["fixedLines"],
+                 "selfExplainPrompt": mf["selfExplainPrompt"], "habit": m["habit"] if m else None,
+                 "reviewPoint": m["reviewPoint"] if m else None}
+    visuals, viz_problems = viz.build(out.get("visual"))
+    flags = []
+    if viz_problems:
+        flags.append("VIZ_SKIPPED: " + "; ".join(viz_problems))
+    if not ai_ok:
+        flags.append("AI_FAILED_FALLBACK")
+    type_code = None
+    if source_key:
+        q = next((q for q in bank if q["sourceKey"] == source_key), None)
+        type_code = q["typeCode"] if q else None
+    sims = link.similar(bank, concept, mc_ids, type_code, grade, exclude=source_key) if concept else []
+    steps = link.next_steps(bank, concept, exclude={source_key} | {s["sourceKey"] for s in sims}) if concept else {"prereq": [], "next": []}
+    marks = []
+    for d in out["diagnoses"]:
+        kind = "ERROR" if d["errorType"] in ("CALCULATION_ERROR", "CONCEPT_ERROR") else "CHECK"
+        marks.append({"blockId": d["blockId"], "kind": kind, "label": data.ERROR_LABEL.get(d["errorType"], d["errorType"])})
+    result = {
+        "contractVersion": CONTRACT, "itemIndex": evaluation.get("itemIndex", 0), "grade": grade,
+        "summary": {"headline": out["summary"]["headline"], "strength": out.get("strengthNote") or None,
+                    "nextAction": out["summary"]["nextAction"],
+                    "levelEstimate": link.level_estimate(bank, source_key, grade)},
+        "marks": marks,
+        "diagnoses": [{"errorType": d["errorType"], "errorTypeLabel": data.ERROR_LABEL.get(d["errorType"], d["errorType"]),
+                       "blockId": d["blockId"], "studentQuote": d["studentQuote"],
+                       "misconception": _mc_obj(d.get("misconceptionId")), "explanation": d["explanation"]} for d in out["diagnoses"]],
+        "hints": [{"level": i + 1, "text": h, "collapsed": i > 0} for i, h in enumerate(out["hints"])],
+        "modelFeedback": model, "visuals": visuals, "similarQuestions": sims, "nextSteps": steps,
+        "checks": ck.results, "needsReview": ck.failed or not ai_ok, "flags": flags,
+    }
+    errs = list(_result_validator.iter_errors(result))
+    if errs:
+        raise ValueError(f"07 스키마 위반: {errs[0].message} @ {list(errs[0].path)}")
+    return result
+
+
+def _fallback(evaluation):
+    s = evaluation.get("feedbackSummary") or {}
+    return {"summary": {"headline": s.get("improvement") or evaluation.get("feedback") or "채점 결과를 확인해 주세요.",
+                        "nextAction": s.get("nextAction") or "선생님 확인 후 자세한 첨삭이 추가됩니다."},
+            "strengthNote": s.get("strength") or "", "diagnoses": [], "hints": [], "modelFeedback": None, "visual": None}
+
+
+def build_feedback(item_tr, evaluation, answer_key=None, client=None, bank=None, source_key=None):
+    """→ (07 결과, 정보{mode, tries, usage})"""
+    bank = data.load_bank() if bank is None else bank
+    if client is None:
+        client = AIClient(mock_responder=lambda name: mock_output(item_tr, evaluation, answer_key))
+    system, _ = _prompt_parts()
+    info = {"mode": client.mode, "version": VERSION}
+    try:
+        out, meta = client.ask_json("feedback", system, build_user(item_tr, evaluation, answer_key), _validate_llm,
+                                    max_tokens=3000, schema=to_strict_schema(json.loads(LLM_SCHEMA.read_text(encoding="utf-8"))))
+        info.update(meta)
+        ai_ok = True
+    except (AICallFailed, AIOutputInvalid) as ex:
+        out, ai_ok = _fallback(evaluation), False
+        info["error"] = str(ex)[:300]
+    ck = checks.run_all(out, item_tr, evaluation, answer_key)
+    return _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok), info

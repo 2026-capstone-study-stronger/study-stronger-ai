@@ -1,0 +1,42 @@
+# 첨삭 AI (feedback-v0.1, 11/01)
+
+채점이 끝난 문항 하나를 받아 첨삭 결과(`03_JSON_Schema/07_feedback_result.schema.json`)를 만든다. 결과는 위에 짧은 요약, 아래에 자세한 서술 순서다.
+
+```
+채점 결과 + 학생 블록 + 정답
+  → AI (prompt_feedback_v0.1): 진단·힌트 3단계·모범 피드백 말·그림 스펙
+  → checks.py  정확도 검사 6가지 (고치거나 지움, 실패 시 needsReview)
+  → 보강: 반례·원리·습관 문장(오개념 사전) / 증감표·그래프 값(viz.py, SymPy)
+          / 유사 기출·이전·다음 개념·약 ○등급(link.py, 기출 DB ACTIVE만)
+  → 07 스키마 검증
+```
+
+| 파일 | 하는 일 |
+|---|---|
+| feedback.py | 전체 흐름 `build_feedback(item_tr, evaluation, answer_key, client, bank, source_key)` |
+| checks.py | C1 근거 줄 · C2 채점과 일치 · C3 고친 줄 SymPy 검산 · C4 오개념 사전 · C5 출처·수치 금지 · C6 힌트에 정답 금지 (+ 불확실 줄 진단 금지) |
+| link.py | 유사 기출 2~3개, 이전·다음 개념 문제, 등급 수준 (AI 미사용) |
+| viz.py | sign_table(증감표), function_plot(그래프 점·극점). AI는 식만 주고 값은 코드가 계산 |
+| data.py | 사전·그래프·기출 읽기, 반례 검산 |
+| run_feedback.py | 변형 사례 42건 일괄 실행 |
+| test_feedback.py | 35개 시험 (일부러 틀린 AI 응답으로 검사 6가지 확인) |
+
+## 실행
+```bash
+cd 12_코드/feedback
+python test_feedback.py                    # 키 없이
+AI_MOCK=1 python run_feedback.py           # 키 없이 42건 (가짜 응답: 연결·검사 확인용)
+export ANTHROPIC_API_KEY=...               # 실제 AI. 키는 환경 변수로만 (코드·채팅·GitHub 금지)
+python run_feedback.py --out ~/fb_results  # 결과 json은 GitHub에 올리지 않음
+```
+
+## 앱(지환)용
+- 예시: `03_JSON_Schema/examples/07_feedback_result.example.json` (P01_V4 개념 오류, 극대·극소 뒤바꿈)
+- 표시 순서: summary(headline, strength, nextAction, levelEstimate) → marks(사진 위 표시, blockId의 bbox는 전사 결과에서) → diagnoses → hints(1번만 펼침, 2·3은 collapsed) → modelFeedback(인용 → 착각 → 반례 → 원리 → 고친 줄 → 자기 설명 질문 → 습관) → visuals → similarQuestions → nextSteps
+- `needsReview=true`면 "선생님 확인 중" 표시
+- `fixedLines[].verified`: true면 검산됨, null이면 검산 대상 아님(근거 문장 등). false인 줄은 이미 지워져 있다.
+
+## 한계 (v0.1)
+- 이 환경에는 API 키가 없어 42건 모두 **가짜 응답**으로 돌렸다. 형식·검사·연결은 확인했지만 첨삭 품질은 실제 AI로 돌려 봐야 안다.
+- 오개념 사전·개념 그래프는 대경 초안이고 승준 검토 전이다. 기출 예시의 정답률은 시험용 가짜 값이다.
+- 서버 연결(워커에서 평가 뒤 첨삭 호출, 결과 저장 테이블)은 승준과 정해야 한다.
