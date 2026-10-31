@@ -81,3 +81,26 @@ def verify_claim(expr: str) -> bool:
 def verify_counterexample(mc: dict) -> bool:
     claims = mc.get("counterexample", {}).get("claims", [])
     return bool(claims) and all(verify_claim(c) for c in claims)
+
+
+# --------------------------------------------------------------------------
+# 개념 참고자료 (승준 성취기준·학습가이드 패키지에서 build_concept_reference.py로 뽑은 것)
+# --------------------------------------------------------------------------
+CONCEPT_REF = DATA / "concept_reference_미적분1.json"
+
+
+@lru_cache
+def concept_reference() -> dict:
+    if not CONCEPT_REF.exists():
+        return {"concepts": {}, "units": {}, "datasetVersion": None}
+    return json.loads(CONCEPT_REF.read_text(encoding="utf-8"))
+
+
+def standard_info(concept_code: str, standard_code: str | None = None):
+    """→ (개념 정보, 성취기준 정보, 단원 안내) 또는 None."""
+    ref = concept_reference()
+    c = ref["concepts"].get(concept_code)
+    if not c or not c["standards"]:
+        return None
+    s = next((s for s in c["standards"] if s["standardCode"] == standard_code), c["standards"][0])
+    return c, s, ref["units"].get(c["unitCode"])

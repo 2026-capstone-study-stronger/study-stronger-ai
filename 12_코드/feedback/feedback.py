@@ -68,7 +68,12 @@ def build_user(item_tr, evaluation, answer_key):
     for c in _concepts_of(evaluation):
         for m in data.misconceptions_for(c):
             cands.append(f"{m['id']} | {m['name']} | 학생이 믿는 규칙: {m['studentBelief']} | 단서: {', '.join(m['signals'])}")
-    return (tmpl.replace("{{problem}}", problem).replace("{{student_blocks}}", blocks)
+    refs = []
+    for c in _concepts_of(evaluation):
+        info = data.concept_reference()["concepts"].get(c)
+        for s in (info or {}).get("standards", []):
+            refs.append(f"{c} ({info['name']}) · {s['standardCode']} {s['statement']}\n  해설: {s['explanation']}\n  대표 오류: {s['commonError']}")
+    return (tmpl.replace("{{reference}}", "\n".join(refs) or "(없음)").replace("{{problem}}", problem).replace("{{student_blocks}}", blocks)
             .replace("{{evaluation}}", json.dumps(ev, ensure_ascii=False, indent=1))
             .replace("{{answer_key}}", str(answer_key) if answer_key else "없음")
             .replace("{{misconception_candidates}}", "\n".join(cands) or "(없음)"))
@@ -131,6 +136,26 @@ def _mc_obj(mid):
     return {"id": mid, "name": m["name"], "studentBelief": m["studentBelief"]}
 
 
+def _concept_card(out, evaluation):
+    """고치려면 다시 볼 내용. 오류 진단이 있을 때만. 오개념이 있으면 그 성취기준, 없으면 주 개념의 첫 성취기준."""
+    if not out["diagnoses"]:
+        return None
+    mid = next((d["misconceptionId"] for d in out["diagnoses"] if d.get("misconceptionId")), None)
+    m = data.misconceptions().get(mid) if mid else None
+    concept = m["conceptCode"] if m else (out["diagnoses"][0].get("conceptId") or evaluation.get("mainConceptId"))
+    info = data.standard_info(concept, m.get("standardCode") if m else None)
+    if not info:
+        return None
+    c, s, u = info
+    ex = (u or {}).get("workedExamples") or []
+    ref = data.concept_reference()
+    return {"conceptCode": concept, "name": c["name"], "standardCode": s["standardCode"], "standardText": s["statement"],
+            "explanation": s["explanation"], "commonError": s["commonError"],
+            "studySteps": (u or {}).get("studySteps", []), "levelGoals": (u or {}).get("levelGoals", {"L1": "", "L2": "", "L3": ""}),
+            "checkArtifact": (u or {}).get("checkArtifact", ""), "workedExample": ex[0] if ex else None,
+            "source": {"datasetVersion": ref.get("datasetVersion") or "", "status": ref.get("status", "DRAFT")}}
+
+
 def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok):
     grade = evaluation.get("grade")
     concept = evaluation.get("mainConceptId")
@@ -175,7 +200,7 @@ def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok):
                        "blockId": d["blockId"], "studentQuote": d["studentQuote"],
                        "misconception": _mc_obj(d.get("misconceptionId")), "explanation": d["explanation"]} for d in out["diagnoses"]],
         "hints": [{"level": i + 1, "text": h, "collapsed": i > 0} for i, h in enumerate(out["hints"])],
-        "modelFeedback": model, "visuals": visuals, "similarQuestions": sims, "nextSteps": steps,
+        "modelFeedback": model, "conceptCard": _concept_card(out, evaluation), "visuals": visuals, "similarQuestions": sims, "nextSteps": steps,
         "checks": ck.results, "needsReview": ck.failed or not ai_ok, "flags": flags,
     }
     errs = list(_result_validator.iter_errors(result))

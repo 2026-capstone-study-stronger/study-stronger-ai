@@ -161,6 +161,15 @@ res = run_with("P01_V3", bad)
 ok(res["hints"][1]["text"] == checks.GENERIC_HINT and not check(res, "C6_HINT_NO_ANSWER")["passed"], "C6: 힌트에 정답 → 바꿈")
 ok(checks._answer_patterns("5")[0].search("f(-1)=5+k") is None, "C6: '5+k' 같은 식은 정답 노출로 보지 않음")
 
+ok(mf and res["conceptCard"]["standardCode"] == "12미적Ⅰ-02-07" and res["conceptCard"]["studySteps"], "고칠 내용 카드: 오개념의 성취기준(12미적Ⅰ-02-07)·공부 순서 연결")
+client = AIClient(mock=True, mock_responder=lambda n: feedback.mock_output(a_item, a_ev, a_key))
+ok(feedback.build_feedback(a_item, a_ev, answer_key=a_key, client=client)[0]["conceptCard"] is None, "A 등급은 고칠 내용 카드 없음")
+ok("성취기준 참고자료" in feedback.build_user(c_item, c_ev, c_key) and "도함수의 영점을 모두 극값으로 처리" in feedback.build_user(c_item, c_ev, c_key),
+   "AI 입력에 성취기준 해설·대표 오류가 참고자료로 들어감")
+ref = data.concept_reference()
+ok(len(ref["concepts"]) == 17 and all(m["standardCode"] in {s["standardCode"] for c in ref["concepts"].values() for s in c["standards"]}
+   for m in data.misconceptions().values()), "오개념 32개의 성취기준 코드가 모두 패키지 참고자료에 있음")
+
 print("7. AI 실패 시")
 from ai_client import AIOutputInvalid  # noqa: E402
 client = AIClient(mock=True, mock_responder=lambda n: {"wrong": 1})

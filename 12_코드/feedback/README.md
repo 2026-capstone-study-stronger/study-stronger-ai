@@ -6,7 +6,7 @@
 채점 결과 + 학생 블록 + 정답
   → AI (prompt_feedback_v0.1): 진단·힌트 3단계·모범 피드백 말·그림 스펙
   → checks.py  정확도 검사 6가지 (고치거나 지움, 실패 시 needsReview)
-  → 보강: 반례·원리·습관 문장(오개념 사전) / 증감표·그래프 값(viz.py, SymPy)
+  → 보강: 반례·원리·습관 문장(오개념 사전) / 고칠 내용 카드(성취기준 패키지) / 증감표·그래프 값(viz.py, SymPy)
           / 유사 기출·이전·다음 개념·약 ○등급(link.py, 기출 DB ACTIVE만)
   → 07 스키마 검증
 ```
@@ -19,7 +19,8 @@
 | viz.py | sign_table(증감표), function_plot(그래프 점·극점). AI는 식만 주고 값은 코드가 계산 |
 | data.py | 사전·그래프·기출 읽기, 반례 검산 |
 | run_feedback.py | 변형 사례 42건 일괄 실행 |
-| test_feedback.py | 35개 시험 (일부러 틀린 AI 응답으로 검사 6가지 확인) |
+| build_concept_reference.py | 승준 성취기준 패키지 → concept_reference_미적분1.json |
+| test_feedback.py | 39개 시험 (일부러 틀린 AI 응답으로 검사 6가지 확인) |
 
 ## 실행
 ```bash
@@ -32,11 +33,12 @@ python run_feedback.py --out ~/fb_results  # 결과 json은 GitHub에 올리지 
 
 ## 앱(지환)용
 - 예시: `03_JSON_Schema/examples/07_feedback_result.example.json` (P01_V4 개념 오류, 극대·극소 뒤바꿈)
-- 표시 순서: summary(headline, strength, nextAction, levelEstimate) → marks(사진 위 표시, blockId의 bbox는 전사 결과에서) → diagnoses → hints(1번만 펼침, 2·3은 collapsed) → modelFeedback(인용 → 착각 → 반례 → 원리 → 고친 줄 → 자기 설명 질문 → 습관) → visuals → similarQuestions → nextSteps
+- 표시 순서: summary(headline, strength, nextAction, levelEstimate) → marks(사진 위 표시, blockId의 bbox는 전사 결과에서) → diagnoses → hints(1번만 펼침, 2·3은 collapsed) → modelFeedback(인용 → 착각 → 반례 → 원리 → 고친 줄 → 자기 설명 질문 → 습관) → conceptCard(고치려면 볼 내용: 성취기준·해설·공부 순서·L1~L3·대표 예시) → visuals → similarQuestions → nextSteps
 - `needsReview=true`면 "선생님 확인 중" 표시
 - `fixedLines[].verified`: true면 검산됨, null이면 검산 대상 아님(근거 문장 등). false인 줄은 이미 지워져 있다.
 
 ## 한계 (v0.1)
 - 이 환경에는 API 키가 없어 42건 모두 **가짜 응답**으로 돌렸다. 형식·검사·연결은 확인했지만 첨삭 품질은 실제 AI로 돌려 봐야 안다.
+- conceptCard 내용(해설·L1~L3·공부 순서·예시)은 승준 패키지 초안이다. L1~L3는 앱 A/B/C와 대응시키지 않는다.
 - 오개념 사전·개념 그래프는 대경 초안이고 승준 검토 전이다. 기출 예시의 정답률은 시험용 가짜 값이다.
 - 서버 연결(워커에서 평가 뒤 첨삭 호출, 결과 저장 테이블)은 승준과 정해야 한다.

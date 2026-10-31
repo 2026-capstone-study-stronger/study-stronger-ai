@@ -13,6 +13,7 @@
   "diagnoses",
   "hints",
   "modelFeedback",
+  "conceptCard",
   "visuals",
   "similarQuestions",
   "nextSteps",
@@ -440,6 +441,98 @@
    "type": "array",
    "items": {
     "type": "string"
+   }
+  },
+  "conceptCard": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "description": "고치려면 다시 볼 내용 (승준 성취기준·학습가이드 패키지). 오류가 있을 때만. 패키지 초안이라 status DRAFT",
+   "required": [
+    "conceptCode",
+    "name",
+    "standardCode",
+    "standardText",
+    "explanation",
+    "commonError",
+    "studySteps",
+    "levelGoals",
+    "checkArtifact",
+    "workedExample",
+    "source"
+   ],
+   "properties": {
+    "conceptCode": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "standardCode": {
+     "type": "string"
+    },
+    "standardText": {
+     "type": "string"
+    },
+    "explanation": {
+     "type": "string"
+    },
+    "commonError": {
+     "type": "string"
+    },
+    "studySteps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "levelGoals": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "L1",
+      "L2",
+      "L3"
+     ],
+     "properties": {
+      "L1": {
+       "type": "string"
+      },
+      "L2": {
+       "type": "string"
+      },
+      "L3": {
+       "type": "string"
+      }
+     }
+    },
+    "checkArtifact": {
+     "type": "string"
+    },
+    "workedExample": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "datasetVersion",
+      "status"
+     ],
+     "properties": {
+      "datasetVersion": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     }
+    }
    }
   }
  }
