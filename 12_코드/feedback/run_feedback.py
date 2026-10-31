@@ -62,12 +62,15 @@ def main():
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
     fails, rows = Counter(), []
-    for cid in a.cases or default_cases():
+    ids = a.cases or default_cases()
+    for i, cid in enumerate(ids, 1):
+        print(f"[{i}/{len(ids)}] {cid} …", end=" ", flush=True)
         item = json.loads((VT / "cases" / f"{cid}.json").read_text(encoding="utf-8"))["items"][0]
         exp = expected[cid]
         ev = evaluation_from_expected(exp, item, changed_block(cid) if not cid.endswith("V1") else None)
         res, info = feedback.build_feedback(item, ev, answer_key=exp["answer_key"])
         bad = [c["id"] for c in res["checks"] if not c["passed"]]
+        print(("검토 " + ",".join(bad)) if res["needsReview"] else "통과", f"({info.get('mode')}, 시도 {info.get('tries', '-')})", flush=True)
         fails.update(bad)
         rows.append((cid, ev["grade"], len(res["diagnoses"]), (res["diagnoses"][0]["misconception"] or {}).get("id") if res["diagnoses"] else "-",
                      len(res["similarQuestions"]), len(res["visuals"]), "검토" if res["needsReview"] else "통과", ",".join(bad)))
