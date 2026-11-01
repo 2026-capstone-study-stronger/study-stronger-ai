@@ -32,7 +32,7 @@ python run_feedback.py --out ~/fb_results  # 결과 json은 GitHub에 올리지 
 ```
 
 ## 앱(지환)용
-- 예시: `03_JSON_Schema/examples/07_feedback_result.example.json` (P01_V4 개념 오류, 극대·극소 뒤바꿈)
+- 예시: `03_JSON_Schema/examples/07_feedback_result.live_example.json` (실제 AI 출력, P01_V4 개념 오류 극대·극소 뒤바꿈, 11/1 실행) · `07_feedback_result.example.json` (손으로 쓴 AI 출력)
 - 표시 순서: summary(headline, strength, nextAction, levelEstimate) → marks(사진 위 표시, blockId의 bbox는 전사 결과에서) → diagnoses → hints(1번만 펼침, 2·3은 collapsed) → modelFeedback(인용 → 착각 → 반례 → 원리 → 고친 줄 → 자기 설명 질문 → 습관) → conceptCard(고치려면 볼 내용: 성취기준·해설·공부 순서·L1~L3·대표 예시) → visuals → similarQuestions → nextSteps
 - `needsReview=true`면 "선생님 확인 중" 표시
 - `fixedLines[].verified`: true면 검산됨, null이면 검산 대상 아님(근거 문장 등). false인 줄은 이미 지워져 있다.
