@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "line_check"))
-from line_check import clean, is_name, parse_expr, same_value, split_top_level_eq  # noqa: E402
+from line_check import clean, is_name, parse_expr, same_value, split_top_level_comma, split_top_level_eq  # noqa: E402
 
 import data
 
@@ -104,6 +104,8 @@ def check_consistency(out, evaluation, ck: Checker):
 def verify_line(tex: str):
     """True: 등호 양쪽 값이 모두 같음 / False: 다른 곳이 있음 / None: 비교할 수 있는 쌍이 없음."""
     pieces = re.findall(r"\$(.+?)\$", tex, re.S) or [tex]
+    # 'x=0, x=2' 처럼 쉼표로 나열한 것은 따로 본다 (P03_V2 실측 오탐)
+    pieces = [q for p in pieces for q in split_top_level_comma(re.sub(r"\\[,;! ]", " ", p))]
     compared, ok = 0, True
     for piece in pieces:
         parts = [p.strip() for p in split_top_level_eq(clean(piece))]

@@ -634,6 +634,30 @@
    "status": "DRAFT"
   },
   {
+   "id": "MC-DIF-18",
+   "conceptCode": "MATH-2022-CAL1-DIFF-006",
+   "standardCode": "12미적Ⅰ-02-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "극값 조건에서 f(a)=0으로 놓음",
+   "studentBelief": "x=a에서 극값을 가지면 f(a)=0이다 (f'(a)=0과 혼동)",
+   "counterexample": {
+    "text": "f(x)=x³-3x 는 x=1에서 극소이고 f'(1)=0 이지만 극솟값 f(1)은 -2 다.",
+    "claims": [
+     "Eq(diff(x**3-3*x, x).subs(x, 1), 0)",
+     "Eq((x**3-3*x).subs(x, 1), -2)"
+    ]
+   },
+   "principle": "x=a에서 극값이면 f'(a)=0 이고, 극값 자체는 f(a)의 값이다. 두 조건은 다른 식이다.",
+   "habit": "'극값 조건'을 쓸 때 f'(a)=0 과 f(a)=(극값) 두 줄을 따로 쓴다.",
+   "reviewPoint": "함수의 증감과 극값",
+   "signals": [
+    "f(1)=0",
+    "f(a)=0"
+   ],
+   "source": "대경 (실제 AI 실행 P07_V4에서 사전에 없던 착각으로 확인)",
+   "status": "DRAFT"
+  },
+  {
    "id": "MC-INT-01",
    "conceptCode": "MATH-2022-CAL1-INT-001",
    "standardCode": "12미적Ⅰ-03-01",

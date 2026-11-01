@@ -93,6 +93,8 @@ ok(checks.verify_line("$f(-1)=-1-3+9+k=7+k$") is False, "틀린 고친 줄 → F
 ok(checks.verify_line("$x=-1$에서 극대") is None, "비교할 식 없음 → None")
 ok(checks.verify_line("$1+a+b=0$") is None and checks.verify_line("$k-27=10$") is None, "조건 방정식(1+a+b=0, k-27=10)은 틀렸다고 하지 않음 (실제 실행 오탐 수정)")
 ok(checks.verify_line("$3x^2-6x-9=3(x-3)(x-1)$") is False, "틀린 인수분해는 여전히 잡음")
+ok(checks.verify_line(r"$x=0,\ x=2$ 이고 $0<x<2 \text{ 에서 } x(x-2)<0$") is None, "쉼표 나열(x=0, x=2)·부등식은 틀렸다고 하지 않음 (P03_V2 오탐 수정)")
+ok(checks.verify_line("$x=0$, $f(0)=1-3=-1$") is False, "나열 속 틀린 계산은 잡음")
 
 print("6. 정확도 검사 (일부러 틀린 AI 응답)")
 item, ev, key = case("P01_V3")
@@ -172,7 +174,7 @@ ok("성취기준 참고자료" in feedback.build_user(c_item, c_ev, c_key) and "
    "AI 입력에 성취기준 해설·대표 오류가 참고자료로 들어감")
 ref = data.concept_reference()
 ok(len(ref["concepts"]) == 17 and all(m["standardCode"] in {s["standardCode"] for c in ref["concepts"].values() for s in c["standards"]}
-   for m in data.misconceptions().values()), "오개념 32개의 성취기준 코드가 모두 패키지 참고자료에 있음")
+   for m in data.misconceptions().values()), "오개념 33개의 성취기준 코드가 모두 패키지 참고자료에 있음")
 
 o = {"hints": ["극한값이 3이 되려면 분자가 0으로 가야 해요.", "b", "c"]}
 ck = checks.Checker(); checks.check_hint_leak(o, "3", ck, "$\\lim_{x\\to1}\\frac{x^2+ax+b}{x-1}=3$일 때 a-b의 값")
