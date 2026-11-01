@@ -98,7 +98,7 @@ def mock_output(item_tr, evaluation, answer_key=None):
     expr = _expr_from_problem(item_tr)
     if expr and concept and concept.endswith(("DIFF-006", "DIFF-007", "DIFF-008")):
         out["visual"] = {"kind": "sign_table", "expr": expr, "variable": "x", "range": None}
-    if not errs and scope != "OUT_OF_CURRICULUM":
+    if not errs and scope not in checks.PARTIAL_SCOPES:
         out["summary"] = {"headline": "근거와 계산이 모두 맞는 풀이예요.", "nextAction": "다음 개념의 발전 문제를 풀어 보세요."}
         return out
     if errs:

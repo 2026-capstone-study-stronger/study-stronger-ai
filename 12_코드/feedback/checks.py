@@ -19,7 +19,9 @@ from line_check import clean, is_name, parse_expr, same_value, split_top_level_c
 
 import data
 
-ALLOWED_EXTRA = {"NOTATION", "OTHER"}          # 채점 오류에 없어도 허용
+ALLOWED_EXTRA = {"NOTATION", "OTHER"}
+# 결과는 인정하되 근거를 부분충족으로 보는 방법 범위 (교과서 밖 방법, 넓이 공식). PRIOR_COURSE는 그대로 인정이라 제외
+PARTIAL_SCOPES = {"OUT_OF_CURRICULUM", "AREA_FORMULA"}          # 채점 오류에 없어도 허용
 SOURCE_RE = re.compile(r"정답률|오답률|\d+\s*%|퍼센트|[1-9]\s*등급|학년도|모의평가|모의고사|수능|평가원|교육청|기출")
 SENT_RE = re.compile(r"[^.!?。\n]*(?:[.!?。]|$)")
 
@@ -77,7 +79,7 @@ def check_evidence(out, item_tr, ck: Checker):
 def check_consistency(out, evaluation, ck: Checker):
     grade = evaluation.get("grade")
     etypes = {e["type"] for e in evaluation.get("errors", [])}
-    if evaluation.get("methodScope") == "OUT_OF_CURRICULUM":
+    if evaluation.get("methodScope") in PARTIAL_SCOPES:
         etypes.add("METHOD_SCOPE")
     levels = {c["criterionId"]: c["level"] for c in evaluation.get("criteria", [])}
     problems, kept = [], []

@@ -183,6 +183,15 @@ o = {"hints": ["답은 3이에요", "b", "c"]}
 ck = checks.Checker(); checks.check_hint_leak(o, "3", ck, "$\\lim_{x\\to1}\\frac{x^2+ax+b}{x-1}=3$일 때 a-b의 값")
 ok(not ck.results[0]["passed"], "C6: 그래도 '답은 3'은 잡음")
 
+v7_item, v7_ev, v7_key = case("P08_V7")
+v7 = {"summary": {"headline": "결과는 맞아요. 넓이 공식 대신 교과서 방법도 써 보세요.", "nextAction": "t=1부터 3까지 적분을 직접 계산해 보세요."},
+      "strengthNote": "", "diagnoses": [{"errorType": "METHOD_SCOPE", "blockId": v7_item["student_blocks"][1]["block_id"],
+      "studentQuote": "거리", "misconceptionId": None, "explanation": "1/6 공식은 교과서 밖이에요."}],
+      "hints": ["a", "b", "c"], "modelFeedback": None, "visual": None}
+client = AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(v7))
+res = feedback.build_feedback(v7_item, v7_ev, answer_key=v7_key, client=client)[0]
+ok(res["diagnoses"] and check(res, "C2_CONSISTENT")["passed"], "C2: 넓이 공식(AREA_FORMULA) 풀이의 METHOD_SCOPE 진단 허용 (P08_V7 오탐 수정)")
+
 print("7. AI 실패 시")
 from ai_client import AIOutputInvalid  # noqa: E402
 client = AIClient(mock=True, mock_responder=lambda n: {"wrong": 1})

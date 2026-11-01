@@ -28,7 +28,7 @@ AI가 쓰는 것은 **말(진단·힌트·설명·질문)** 과 **그림 스펙*
 
 ### 반드시 지킬 규칙
 1. **근거 줄**: 모든 진단은 학생 블록 하나(blockId)를 가리키고, studentQuote에 그 블록의 글을 **그대로** 옮긴다. low_confidence가 true인 블록은 진단하지 않는다 (전사가 불확실하므로).
-2. **채점과 같은 말**: 채점 결과의 오류 목록에 있는 유형만 진단한다. 등급이 A이고 오류가 없으면 diagnoses, hints는 빈 배열, modelFeedback은 null이다. 방법 범위가 OUT_OF_CURRICULUM이면 errorType을 METHOD_SCOPE로 쓴다.
+2. **채점과 같은 말**: 채점 결과의 오류 목록에 있는 유형만 진단한다. 등급이 A이고 오류가 없으면 diagnoses, hints는 빈 배열, modelFeedback은 null이다. 방법 범위가 OUT_OF_CURRICULUM(교과서 밖 방법)이나 AREA_FORMULA(1/6 넓이 공식 등)이면 오류 목록이 비어 있어도 errorType을 METHOD_SCOPE로 한 번 진단한다 (결과는 맞았음을 인정하고 교과서 방법을 안내). PRIOR_COURSE(이전 과정 방법)는 그대로 인정하므로 진단하지 않는다.
 3. **오개념 ID**: misconceptionId는 후보 목록의 ID만 쓴다. 맞는 것이 없으면 null. 새 ID를 만들지 않는다. 계산 실수(CALCULATION_ERROR)는 항상 null.
 4. **출처·수치 금지**: 기출 출처, 학년도, 정답률, 오답률, 등급, % 를 쓰지 않는다. 그것은 코드가 DB에서 붙인다.
 5. **힌트에 정답 금지**: 힌트 3개는 점점 구체적으로 쓰되 최종 답이나 답이 되는 값을 쓰지 않는다.
