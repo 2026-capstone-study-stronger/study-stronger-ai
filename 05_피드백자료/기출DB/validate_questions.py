@@ -78,6 +78,7 @@ def validate(items, images_dir=None):
     types = load_types()
     mcs = load_misconceptions()
     seen = set()
+    notype = []
 
     if not isinstance(items, list):
         return ["파일 최상위는 문항 배열이어야 합니다"], []
@@ -130,7 +131,7 @@ def validate(items, images_dir=None):
 
         if q["typeCode"] is None:
             if not q.get("typeNameRaw"):
-                warn("typeCode·typeNameRaw 둘 다 비어 있음 (수집 원문 유형명이라도 남겨 두기)")
+                notype.append(key)      # 유형 합의 전에는 흔하므로 문항마다 경고하지 않고 끝에 개수만 알림
         elif unit in types:
             if q["typeCode"] not in types[unit]:
                 err(f"typeCode {q['typeCode']} 가 {unit} 유형 목록에 없음")
@@ -180,6 +181,8 @@ def validate(items, images_dir=None):
                 if h != a["sha256"]:
                     err(f"sha256 불일치: {a['file']}")
 
+    if notype:
+        warnings.append(f"[알림] 유형(typeCode·typeNameRaw)이 비어 있는 문항 {len(notype)}개 (유형 합의 후 채우기)")
     return errors, warnings
 
 
