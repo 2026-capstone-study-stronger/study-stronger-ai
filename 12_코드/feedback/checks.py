@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "line_check"))
-from line_check import clean, is_name, parse_expr, same_value, split_top_level_comma, split_top_level_eq  # noqa: E402
+from line_check import FUNC_VALUE_RE, clean, is_name, parse_expr, same_value, split_top_level_comma, split_top_level_eq  # noqa: E402
 
 import data
 
@@ -111,7 +111,9 @@ def verify_line(tex: str):
     compared, ok = 0, True
     for piece in pieces:
         parts = [p.strip() for p in split_top_level_eq(clean(piece))]
-        exprs = [None if (i == 0 and is_name(p)) else parse_expr(p) for i, p in enumerate(parts)]
+        # 함숫값 f(3)·절댓값 |…|은 비교하지 않음: f의 정의를 모르고, 절댓값은 구간 조건에 따라 달라짐 (P05_V4·P03_V2 실측 오탐)
+        exprs = [None if (i == 0 and is_name(p)) or FUNC_VALUE_RE.search(p) or "|" in p else parse_expr(p)
+                 for i, p in enumerate(parts)]
         for a, b in zip(exprs, exprs[1:]):
             if a is None or b is None:
                 continue

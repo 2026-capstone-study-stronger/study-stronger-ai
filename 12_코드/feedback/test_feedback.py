@@ -95,6 +95,9 @@ ok(checks.verify_line("$1+a+b=0$") is None and checks.verify_line("$k-27=10$") i
 ok(checks.verify_line("$3x^2-6x-9=3(x-3)(x-1)$") is False, "틀린 인수분해는 여전히 잡음")
 ok(checks.verify_line(r"$x=0,\ x=2$ 이고 $0<x<2 \text{ 에서 } x(x-2)<0$") is None, "쉼표 나열(x=0, x=2)·부등식은 틀렸다고 하지 않음 (P03_V2 오탐 수정)")
 ok(checks.verify_line("$x=0$, $f(0)=1-3=-1$") is False, "나열 속 틀린 계산은 잡음")
+ok(checks.verify_line("$M=f(3)=27-9=18$") is True, "함숫값 f(3)을 거친 계산(27-9=18)은 맞음 (P05_V4 오탐 수정)")
+ok(checks.verify_line("$0<x<2$일 때 $x^2-2x<0$이므로 $|x^2-2x|=-(x^2-2x)$") is None, "구간 조건이 붙은 절댓값 식은 틀렸다고 하지 않음 (P03_V2 오탐 수정)")
+ok(checks.verify_line("$M=f(3)=27-9=17$") is False, "함숫값 뒤 틀린 계산은 잡음")
 
 print("6. 정확도 검사 (일부러 틀린 AI 응답)")
 item, ev, key = case("P01_V3")
