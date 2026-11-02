@@ -95,3 +95,30 @@ def level_estimate(bank_all, source_key, grade):
     if r is None or not src:
         return None
     return {"band": band_of(r), "correctRate": r, "rateSource": src, "sourceKey": source_key}
+
+
+# --------------------------------------------------------------------------
+# 승준 자동연결 시스템과 연결: 사람이 승인한 문항–개념만 추천에 쓴다
+# --------------------------------------------------------------------------
+def confirmed_from_mapper(db_path) -> dict:
+    """mapped_questions.sqlite → {sourceKey: [승인된 개념 코드]}.
+    조건: 최신 문항 버전 · 원본 ACTIVE · 문항–개념 CONFIRMED (시스템의 find(concept=…) 기본 조건과 같음)."""
+    import sqlite3
+    c = sqlite3.connect(str(db_path))
+    rows = c.execute(
+        "SELECT q.source_key, qc.concept_code, qc.role FROM qm_questions q "
+        "JOIN qm_jobs j ON j.source_key=q.source_key AND j.version=q.version "
+        "JOIN qm_question_concepts qc ON qc.job_id=j.id "
+        "WHERE q.version=(SELECT max(q2.version) FROM qm_questions q2 WHERE q2.source_key=q.source_key) "
+        "AND q.source_status='ACTIVE' AND qc.status='CONFIRMED' "
+        "ORDER BY q.source_key, qc.role DESC").fetchall()
+    out = {}
+    for key, code, role in rows:
+        out.setdefault(key, [])
+        (out[key].insert(0, code) if role == "PRIMARY" else out[key].append(code))
+    return out
+
+
+def apply_confirmed(bank, confirmed: dict) -> list:
+    """추천 후보를 승인된 문항으로 줄이고, 개념 코드를 승인된 것으로 바꾼다 (수집 태그는 쓰지 않음)."""
+    return [{**q, "conceptCodes": confirmed[q["sourceKey"]]} for q in bank if q["sourceKey"] in confirmed]

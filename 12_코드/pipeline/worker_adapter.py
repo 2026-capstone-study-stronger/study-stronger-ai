@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 import uuid
 from pathlib import Path
@@ -283,6 +284,45 @@ def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBL
         out.append({"itemIndex": e["itemIndex"], "itemLabel": e["itemLabel"], "attemptNo": meta.get("attempt", 1),
                     "status": r["status"], "evaluation": r, "rawOutput": e.get("rawOutput")})
     return {"results": out, "usage": st["usage"], "seconds": st["seconds"], "contractVersion": CONTRACT_VERSION}
+
+
+def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None, client=None,
+                 bank_path: str | None = None, mapping_db: str | None = None) -> dict:
+    """평가가 끝난 뒤 문항별 첨삭 (feedback-v0.1, 11/02 추가). 평가 저장 다음 단계에서 부른다.
+    transcription: run_evaluation에 넣은 것과 같은 01
+    evaluation_results: run_evaluation()["results"] (각 원소의 evaluation=02, rawOutput=03)
+    answer_keys: 운영에서는 None → AI가 푼 답(03 solved_steps.answer)을 힌트 정답 노출 검사에만 쓴다
+    bank_path: 기출 JSON (검수 ACTIVE만 추천), mapping_db: 승준 자동연결 시스템 sqlite (승인된 문항–개념만 추천)
+    → {"results": [{"itemIndex", "itemLabel", "evaluationId", "status": COMPLETED|SKIPPED, "feedback": 07 또는 None,
+                    "needsReview", "mode"}], "contractVersion": "FEEDBACK_20261101"}
+    첨삭이 실패해도 평가 결과에는 영향이 없다 (AI 실패 시 기본 첨삭 + needsReview)."""
+    fb_dir = str(Path(__file__).resolve().parents[1] / "feedback")
+    if fb_dir not in sys.path:
+        sys.path.insert(0, fb_dir)
+    import data as fb_data
+    import feedback as fb
+    tr = pl.from_api_transcription(transcription)
+    amap = _answer_map(answer_keys)
+    bank = fb_data.load_bank(bank_path, mapping_db)
+    client = client or pl.make_client()
+    out = []
+    for r in evaluation_results:
+        ev02 = r.get("evaluation", r)
+        ev = ev02.get("evaluation") if isinstance(ev02, dict) else None
+        if ev02.get("status") not in ("COMPLETED", "NEEDS_REVIEW") or not ev:
+            out.append({"itemIndex": r.get("itemIndex"), "itemLabel": r.get("itemLabel"), "evaluationId": ev02.get("evaluationId"),
+                        "status": "SKIPPED", "feedback": None, "needsReview": False, "mode": None})
+            continue
+        idx = ev.get("itemIndex", r.get("itemIndex", 0))
+        item = tr["items"][idx]
+        label = item.get("item_label")
+        key = amap.get(label) if isinstance(amap, dict) else amap
+        if key is None:
+            key = ((r.get("rawOutput") or {}).get("solved_steps") or {}).get("answer")
+        res, info = fb.build_feedback(item, ev, answer_key=key, client=client, bank=bank)
+        out.append({"itemIndex": idx, "itemLabel": label, "evaluationId": ev02.get("evaluationId"), "status": "COMPLETED",
+                    "feedback": res, "needsReview": res["needsReview"], "mode": info.get("mode")})
+    return {"results": out, "contractVersion": fb.CONTRACT}
 
 
 if __name__ == "__main__":                       # AI_MOCK=1 python3 worker_adapter.py 사진.jpg

@@ -20,7 +20,9 @@
 | data.py | 사전·그래프·기출 읽기, 반례 검산 |
 | run_feedback.py | 변형 사례 42건 일괄 실행 |
 | build_concept_reference.py | 승준 성취기준 패키지 → concept_reference_미적분1.json |
-| test_feedback.py | 51개 시험 (일부러 틀린 AI 응답으로 검사 6가지 확인) |
+| quality_sheet.py | 첨삭 품질 사람 채점 시트(기준 6개 0~2점) 만들기·집계 |
+| server_proposal.sql | 첨삭 결과 저장 표 제안 (승준 검토용) |
+| test_feedback.py | 53개 시험 (일부러 틀린 AI 응답으로 검사 6가지 확인) |
 
 ## 실행
 ```bash
@@ -30,6 +32,10 @@ AI_MOCK=1 python run_feedback.py           # 키 없이 42건 (가짜 응답: �
 export ANTHROPIC_API_KEY=...               # 실제 AI. 키는 환경 변수로만 (코드·채팅·GitHub 금지)
 python run_feedback.py --out ~/fb_results  # 결과 json은 GitHub에 올리지 않음
 ```
+
+## 서버(승준)용
+- 워커: 평가 저장 직후 `12_코드/pipeline/worker_adapter.run_feedback(transcription, run_evaluation()["results"], bank_path=…, mapping_db=…)` → 문항별 07. 저장 표 제안 `server_proposal.sql`
+- `mapping_db`(자동연결 시스템 sqlite)를 주면 사람이 승인한 문항–개념(ACTIVE·CONFIRMED)만 추천에 쓴다 (`link.confirmed_from_mapper`)
 
 ## 앱(지환)용
 - 예시: `03_JSON_Schema/examples/07_feedback_result.live_example.json` (실제 AI 출력, P01_V4 개념 오류 극대·극소 뒤바꿈, 11/1 실행) · `07_feedback_result.example.json` (손으로 쓴 AI 출력)

@@ -49,11 +49,16 @@ def graph() -> dict:
     return json.loads(GRAPH.read_text(encoding="utf-8"))["nodes"]
 
 
-def load_bank(path=None) -> list:
-    """검사기(validate_questions.py)를 통과한 기출 파일. 추천에는 ACTIVE(검수 완료)만 쓴다."""
+def load_bank(path=None, mapping_db=None) -> list:
+    """검사기(validate_questions.py)를 통과한 기출 파일. 추천에는 ACTIVE(검수 완료)만 쓴다.
+    mapping_db(승준 자동연결 시스템 sqlite)를 주면 사람이 승인한 문항–개념만 쓴다 (link.apply_confirmed)."""
     p = Path(path) if path else EXAMPLE_BANK
     items = json.loads(p.read_text(encoding="utf-8"))
-    return [q for q in items if q.get("status") == "ACTIVE"]
+    bank = [q for q in items if q.get("status") == "ACTIVE"]
+    if mapping_db:
+        import link
+        bank = link.apply_confirmed(bank, link.confirmed_from_mapper(mapping_db))
+    return bank
 
 
 # --------------------------------------------------------------------------

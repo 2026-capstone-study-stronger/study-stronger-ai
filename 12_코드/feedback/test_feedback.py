@@ -87,6 +87,20 @@ ok(link.level_estimate(bank, "TEAM-2026-11-CAL-2", "A")["band"] == "약 5등급 
 ok(link.level_estimate(bank, None, "A") is None, "앱 밖 문제(출처 없음)는 등급 수준 없음")
 ok(link.band_of(0.03) == "약 1등급" and link.band_of(0.2) == "약 3등급", "정답률 → 등급 구간")
 
+import sqlite3, tempfile  # noqa: E402
+_db = Path(tempfile.mkdtemp()) / "m.sqlite"
+_c = sqlite3.connect(_db)
+_c.executescript("""CREATE TABLE qm_questions(source_key,version,source_status);CREATE TABLE qm_jobs(id,source_key,version);
+CREATE TABLE qm_question_concepts(job_id,concept_code,role,status);
+INSERT INTO qm_questions VALUES('TEAM-2026-11-CAL-3',1,'ACTIVE'),('TEAM-2026-11-CAL-2',1,'ACTIVE'),('TEAM-2026-11-CAL-5',1,'DRAFT');
+INSERT INTO qm_jobs VALUES('j3','TEAM-2026-11-CAL-3',1),('j2','TEAM-2026-11-CAL-2',1),('j5','TEAM-2026-11-CAL-5',1);
+INSERT INTO qm_question_concepts VALUES('j3','MATH-2022-CAL1-DIFF-007','PRIMARY','CONFIRMED'),('j2','MATH-2022-CAL1-DIFF-006','PRIMARY','CANDIDATE'),
+('j5','MATH-2022-CAL1-DIFF-008','PRIMARY','CONFIRMED');""")
+_c.commit()
+mb = data.load_bank(mapping_db=_db)
+ok([(q["sourceKey"], q["conceptCodes"]) for q in mb] == [("TEAM-2026-11-CAL-3", ["MATH-2022-CAL1-DIFF-007"])],
+   "자동연결 시스템 연결: 승인(CONFIRMED)·ACTIVE 문항만, 승인된 개념 코드로 추천")
+
 print("5. 고친 줄 검산")
 ok(checks.verify_line("$f(-1)=-1-3+9+k=5+k$") is True, "맞는 고친 줄 → True")
 ok(checks.verify_line("$f(-1)=-1-3+9+k=7+k$") is False, "틀린 고친 줄 → False")
@@ -204,6 +218,23 @@ ok("AI_FAILED_FALLBACK" in res["flags"] and res["needsReview"], "형식 틀린 �
 print("8. 42건 일괄 (가짜 응답)")
 r = subprocess.run([sys.executable, str(HERE / "run_feedback.py")], capture_output=True, text=True, env={**__import__("os").environ, "AI_MOCK": "1"})
 ok("42건 · 검사 전부 통과 42건" in r.stdout, "변형 42건 모두 07 스키마·검사 통과")
+
+print("9. 서버 워커 연결 (worker_adapter.run_feedback)")
+import worker_adapter as wa  # noqa: E402
+import pipeline as pl  # noqa: E402
+SCH = HERE.parents[1] / "03_JSON_Schema" / "examples"
+tr01 = json.loads((SCH / "01_transcription.confirmed_v2.example.json").read_text(encoding="utf-8"))
+ev02 = json.loads((SCH / "02_evaluation_result.completed.example.json").read_text(encoding="utf-8"))
+ev02["evaluation"]["itemIndex"] = 0
+_bid = tr01["items"][0]["studentBlocks"][0]["blockId"]
+for _c in ev02["evaluation"]["criteria"] + ev02["evaluation"]["errors"]:
+    _c["evidenceBlockIds"] = [_bid]
+_item = pl.from_api_transcription(tr01)["items"][0]
+_cl = AIClient(mock=True, mock_responder=lambda n: feedback.mock_output(_item, ev02["evaluation"], None))
+_r = wa.run_feedback(tr01, [{"itemIndex": 0, "evaluation": ev02, "rawOutput": {"solved_steps": {"answer": "5"}}},
+                            {"itemIndex": 1, "evaluation": {"status": "FAILED", "evaluation": None}}], client=_cl)
+ok(_r["results"][0]["status"] == "COMPLETED" and _r["results"][0]["feedback"]["contractVersion"] == "FEEDBACK_20261101"
+   and _r["results"][1]["status"] == "SKIPPED", "서버 01·02 형식 그대로 넣으면 첨삭 07, 실패한 평가는 건너뜀")
 
 print(f"\n{passed}개 통과, {failed}개 실패")
 sys.exit(1 if failed else 0)
