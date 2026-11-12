@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import copy
 import importlib
+import csv
 import json
 import os
 import sys
@@ -210,8 +211,13 @@ check("7d. 정답 없음 + 최종 답 판독 불확실: 상한 보류(A) · 확�
 # 8 ---------------------------------------------------------------------------
 fx = pl._fixed("MATH-2022-PROB-STAT")
 u = pl.build_eval_user({"items": []}, None, "PROBLEM_SOLVING", "MATH-2022-PROB-STAT")
-check("8. 확률과 통계 → 그 과정 개념 목록·요소표 안내·단원 이름", "MATH-2022-PROB-STAT-" in fx["system"] and "MATH-2022-CAL1-" not in fx["system"]
-      and pl.NO_ELEMENTS in fx["system"] and "확률과 통계 · 통계" in u and "미적분Ⅰ" not in fx["system"])
+check("8. 확률과 통계 → 그 과정 개념 목록·평가 요소표·단원 이름", "MATH-2022-PROB-STAT-" in fx["system"] and "MATH-2022-CAL1-" not in fx["system"]
+      and pl.NO_ELEMENTS not in fx["system"] and "MATH-2022-PROB-STAT-001" in fx["system"].split("{{evaluation_elements}}")[-1]
+      and "확률과 통계 · 통계" in u and "미적분Ⅰ" not in fx["system"])
+rows = pl.element_rows()
+codes = [r["개념코드"] for r in csv.DictReader(open(pl.CONCEPTS, encoding="utf-8-sig"))]
+check("8e. 전 과목 평가 요소표: 120개 개념 모두 · 개념사전 순서 · 중복 없음",
+      [r["concept_code"] for r in rows] == codes and len(codes) == 120)
 cal = pl._fixed("MATH-2022-CAL1")
 check("8b. 미적분Ⅰ → 요소표 있음", "MATH-2022-CAL1-DIFF-006" in cal["system"] and pl.NO_ELEMENTS not in cal["system"])
 anyc = pl._fixed(None)

@@ -190,8 +190,15 @@ ok(feedback.build_feedback(a_item, a_ev, answer_key=a_key, client=client)[0]["co
 ok("성취기준 참고자료" in feedback.build_user(c_item, c_ev, c_key) and "도함수의 영점을 모두 극값으로 처리" in feedback.build_user(c_item, c_ev, c_key),
    "AI 입력에 성취기준 해설·대표 오류가 참고자료로 들어감")
 ref = data.concept_reference()
-ok(len(ref["concepts"]) == 17 and all(m["standardCode"] in {s["standardCode"] for c in ref["concepts"].values() for s in c["standards"]}
-   for m in data.misconceptions().values()), "오개념 33개의 성취기준 코드가 모두 패키지 참고자료에 있음")
+ok(len(ref["concepts"]) == len(names) == 120 and all(m["standardCode"] in {s["standardCode"] for s in ref["concepts"][m["conceptCode"]]["standards"]}
+   for m in data.misconceptions().values()), f"전 과목 개념 120개 참고자료 · 오개념 {len(data.misconceptions())}개의 성취기준이 그 개념의 성취기준과 일치")
+by_course = {}
+for m in data.misconceptions().values():
+    by_course.setdefault(m["conceptCode"].split("-")[2], set()).add(m["conceptCode"])
+ok(sorted(by_course) == ["ALG", "CAL1", "CAL2", "CM1", "CM2", "GEO", "PROB"] and len(set().union(*by_course.values())) >= 115,
+   f"7과목 모두 오개념 사전 있음 ({', '.join(f'{k} {len(v)}개념' for k, v in sorted(by_course.items()))})")
+ok(len([m for m in data.misconceptions().values() if m["conceptCode"].startswith("MATH-2022-CAL1-")]) == 33
+   and len([c for c in ref["concepts"] if c.startswith("MATH-2022-CAL1-")]) == 17, "미적분Ⅰ: 오개념 33개 · 참고자료 개념 17개 그대로")
 
 o = {"hints": ["극한값이 3이 되려면 분자가 0으로 가야 해요.", "b", "c"]}
 ck = checks.Checker(); checks.check_hint_leak(o, "3", ck, "$\\lim_{x\\to1}\\frac{x^2+ax+b}{x-1}=3$일 때 a-b의 값")

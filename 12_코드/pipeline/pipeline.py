@@ -50,7 +50,8 @@ EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.5")
 EVAL_PROMPT = ROOT / "02_프롬프트" / f"prompt_eval_v{EVAL_PROMPT_VERSION}.md"
 EVAL_SCHEMA = ROOT / "03_JSON_Schema" / "03_llm_eval_output.schema.json"
 CONCEPTS = ROOT / "04_개념사전" / "highschool_math_2022.csv"
-ELEMENTS = ROOT / "04_개념사전" / "평가요소표_미적분1_v0.json"
+ELEMENTS = ROOT / "04_개념사전" / "평가요소표_미적분1_v0.json"   # 미적분Ⅰ (실험·평가 스크립트가 이 파일을 직접 씀)
+ELEMENT_FILES = "평가요소표_*_v0.json"   # 11/12 전 과목: 공통수학1·2, 대수, 미적분Ⅰ·Ⅱ, 확률과 통계, 기하
 MOCK_DIR = HERE / "mock"
 ALL_COURSES = "ALL"   # 단원 미지정: 특정 과정을 가정하지 않고 고등 수학 전체 개념 목록으로 평가 (10/27 팀 리뷰 반영)
 NO_ELEMENTS = "(이 과정의 평가 요소표는 아직 없습니다. 루브릭 정의와 특별 규칙으로 판단하고, element_checks에는 문제를 풀 때 꼭 필요한 단계를 요소로 적으세요.)"
@@ -239,6 +240,15 @@ def unit_info(unit_code: str | None) -> dict:
     return {"course": course, "course_name": course_name, "unit_name": f"{course_name} · {sub}" if sub else course_name, "rows": rows}
 
 
+def element_rows() -> list:
+    """모든 과목의 평가 요소표 행을 개념사전 CSV 순서대로. 과정별로 거르면 그 과정 파일의 행 순서 그대로다."""
+    order = {r["개념코드"]: i for i, r in enumerate(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))}
+    rows = []
+    for f in sorted((ROOT / "04_개념사전").glob(ELEMENT_FILES)):
+        rows += json.loads(f.read_text(encoding="utf-8"))["rows"]
+    return sorted(rows, key=lambda r: order.get(r["concept_code"], len(order)))
+
+
 def _fixed(unit_code: str | None = None):
     course = course_of(unit_code)
     if course not in _FIXED:
@@ -246,7 +256,7 @@ def _fixed(unit_code: str | None = None):
         text = EVAL_PROMPT.read_text(encoding="utf-8")
         sys_t = text.split("## [System]", 1)[1].split("## [User]", 1)[0].strip()
         concepts = "\n".join(f"{r['개념코드']} | {r['개념명']}" for r in info["rows"])
-        el = [r for r in json.loads(ELEMENTS.read_text(encoding="utf-8"))["rows"] if course == ALL_COURSES or r["concept_code"].startswith(course + "-")]
+        el = [r for r in element_rows() if course == ALL_COURSES or r["concept_code"].startswith(course + "-")]
         elements = "\n".join(f"{r['concept_code']} | {r['concept_name']} | {' ｜ '.join(r['elements'])} | {r.get('allowed_omission', '—')} | "
                              f"{r.get('outside_method', '—')} | {r.get('common_error', '—')}" for r in el) or NO_ELEMENTS
         system = (sys_t.replace("{{concept_list}}", concepts).replace("{{evaluation_elements}}", elements)
