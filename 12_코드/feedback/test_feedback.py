@@ -57,6 +57,7 @@ print("1. 자료")
 ok(all(data.verify_counterexample(m) for m in data.misconceptions().values()), f"오개념 사전 반례 {len(data.misconceptions())}개 SymPy 검산")
 names = data.concept_names()
 ok(all(c in names for n in data.graph().values() for c in n["prereq"] + n["next"]), "개념 그래프 코드가 모두 개념 사전에 있음")
+ok(set(data.graph()) == set(names), f"개념 연결 그래프: 전 과목 {len(data.graph())}개 개념 모두 있음")
 ok(all(m["conceptCode"] in names for m in data.misconceptions().values()), "오개념 개념 코드가 모두 개념 사전에 있음")
 
 print("2. 기출 검사기")

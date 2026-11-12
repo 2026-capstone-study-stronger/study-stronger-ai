@@ -16,7 +16,8 @@ DATA = REPO / "05_피드백자료"
 CONCEPT_CSV = REPO / "04_개념사전" / "highschool_math_2022.csv"
 MISCONCEPTIONS = DATA / "misconceptions_미적분1_v0.json"   # 미적분Ⅰ (11/12부터 과목별 파일을 모두 읽는다: misconceptions_*_v0.json)
 MISCONCEPTION_FILES = "misconceptions_*_v0.json"
-GRAPH = DATA / "concept_graph_미적분1_v0.json"   # 개념 연결 그래프는 아직 미적분Ⅰ만 (다른 과목은 다음 단계 추천 없음)
+GRAPH = DATA / "concept_graph_미적분1_v0.json"   # 미적분Ⅰ (11/12부터 과목별 파일을 모두 합친다: concept_graph_*_v0.json)
+GRAPH_FILES = "concept_graph_*_v0.json"
 EXAMPLE_BANK = DATA / "기출DB" / "example_questions.json"
 
 ERROR_LABEL = {
@@ -52,7 +53,10 @@ def misconceptions_for(concept_code: str) -> list:
 
 @lru_cache
 def graph() -> dict:
-    return json.loads(GRAPH.read_text(encoding="utf-8"))["nodes"]
+    out = {}
+    for f in sorted(DATA.glob(GRAPH_FILES)):
+        out.update(json.loads(f.read_text(encoding="utf-8"))["nodes"])
+    return out
 
 
 def load_bank(path=None, mapping_db=None) -> list:
