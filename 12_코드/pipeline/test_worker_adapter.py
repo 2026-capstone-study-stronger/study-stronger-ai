@@ -198,6 +198,33 @@ check("7c. D4 정답 없음(10/28 재결정): AI 판정 오답이면 A→B 상�
       and "NO_ANSWER_KEY" in no_key["appliedRules"] and "FINAL_ANSWER_CAP" in no_key["appliedRules"]
       and no_key["resultStatus"] == "NEEDS_REVIEW" and any("정답 미입력" in r for r in no_key["reviewReasons"]))
 check("7c-2. 정답 있음: 상한은 확인 필요를 붙이지 않음", with_key["resultStatus"] == "VALID")
+
+# 7g (11/13 1,000건 검증) -------------------------------------------------------
+# 모델이 프롬프트대로 낸 '채점 불가' 출력(배열 비움·null)이 스키마에 막혀 FAILED(LLM_OUTPUT_INVALID)가 되던 문제
+unread = {"gradable": False, "reject_code": "UNREADABLE", "solved_steps": None, "student_final_answer": None,
+          "main_concept_code": None, "element_checks": [], "method_scope": None, "answer_only": False, "criteria": [],
+          "errors": [], "concepts": [], "feedback": {"strengths": [], "error_causes": [], "concepts": [], "next_questions": []},
+          "feedback_summary": {"strength": "", "improvement": "", "next_action": ""}, "uncertainty": []}
+r7d = wa.run_evaluation(tr2, None, client=client_with(evaluation=unread))["results"][0]
+check("7g. 채점 불가 출력 → FAILED가 아니라 REJECTED UNREADABLE (다시 찍기 안내)",
+      r7d["status"] == "REJECTED" and r7d["evaluation"]["error"]["errorCode"] == "UNREADABLE", r7d["status"])
+half = dict(unread, gradable=True, reject_code=None)
+r7e = wa.run_evaluation(tr2, None, client=client_with(evaluation=half))["results"][0]
+check("7h. 채점 가능인데 평가 요소가 비면 여전히 형식 오류 (조건은 그대로)", r7e["status"] == "FAILED", r7e["status"])
+import ai_client as _ac
+_s = _ac.to_strict_schema(json.loads(pl.EVAL_SCHEMA.read_text(encoding="utf-8")), require_all=True)
+def _opt(o):
+    n = 0
+    if isinstance(o, dict):
+        if "properties" in o:
+            n += len(set(o["properties"]) - set(o.get("required", [])))
+        n += sum(_opt(v) for v in o.values())
+    elif isinstance(o, list):
+        n += sum(_opt(v) for v in o)
+    return n
+_s0 = _ac.to_strict_schema(json.loads(pl.EVAL_SCHEMA.read_text(encoding="utf-8")))
+check("7i. 구조화 출력용 채점 스키마: 선택 키 0개 (공식 한도 24개, 문법 크기 줄이기) · 조건부 규칙은 보내지 않음",
+      _opt(_s) == 0 and "if" not in _s and _opt(_s0) > 0, f"선택 키 {_opt(_s0)} → {_opt(_s)}")
 uncA = json.loads(json.dumps(allA))
 bid = next(b for c in uncA["criteria"] for b in c.get("evidence_block_ids", []))
 for cr in uncA["criteria"]:

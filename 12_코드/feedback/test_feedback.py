@@ -244,5 +244,47 @@ _r = wa.run_feedback(tr01, [{"itemIndex": 0, "evaluation": ev02, "rawOutput": {"
 ok(_r["results"][0]["status"] == "COMPLETED" and _r["results"][0]["feedback"]["contractVersion"] == "FEEDBACK_20261101"
    and _r["results"][1]["status"] == "SKIPPED", "서버 01·02 형식 그대로 넣으면 첨삭 07, 실패한 평가는 건너뜀")
 
+print("\n9. 학생 화면 점검에서 나온 문제 (11/13, 1,000건 검증)")
+import student_text as stx  # noqa: E402
+ok(stx.contains_answer("최종 답: 정답은 9x³+7y³인데 9x³+8y³으로 적었다.", "9x^3+7y^3"), "위첨자·LaTeX 표기가 달라도 식 정답을 찾음")
+ok(not stx.contains_answer("극한값이 5가 되도록 a를 정한다", "5") and stx.contains_answer("따라서 답은 5입니다", "5"),
+   "숫자 정답은 '답은 5' 꼴만 노출로 봄 (조건 속 5는 아님)")
+_t, _h = stx.hide_answer("전개는 맞습니다. 정답은 $9x^3+7y^3$인데 다르게 적었다.", "9x³+7y³")
+ok(_h and "7y" not in _t and _t.startswith("전개는 맞습니다."), "정답이 든 문장만 바꾸고 나머지는 둠")
+_t, _h = stx.drop_internal("직접 푼 결과와 같습니다. answer_key는 없으므로 직접 푼 답을 기준으로 했습니다.")
+ok(_h and _t == "직접 푼 결과와 같습니다.", "개발용 말(answer_key)이 든 문장을 지움")
+_nm = stx.block_namer(["p1-b2", "p1-b3"], ["p1-b1"])
+ok(stx.replace_block_ids("p1-b3에서 부호를 보세요. 쓴 줄(p1-b2)은 맞아요. p1-b1 조건", _nm)
+   == "두 번째 줄에서 부호를 보세요. 쓴 줄(첫 번째)은 맞아요. 문제 조건", "블록 번호 → '두 번째 줄'·'문제'")
+_ev = {"criteria": [{"criterionId": "FINAL_ANSWER", "level": "미충족", "rationale": "정답은 9x³+7y³인데 9x³+8y³으로 적었다."}],
+       "errors": [], "feedback": "p1-b3을 보세요.", "feedbackSummary": {"strength": "", "improvement": None, "nextAction": "p1-b3 계수 확인"},
+       "feedbackDetail": {"strengths": [], "errorCauses": [], "concepts": [], "nextQuestions": []}, "nextDirection": "", "uncertainty": []}
+_notes = stx.clean_evaluation(_ev, "9x^3+7y^3", True, _nm)
+ok("7y" not in _ev["criteria"][0]["rationale"] and _ev["feedback"] == "두 번째 줄을 보세요." and _notes,
+   "채점 결과: 틀린 답이면 평가 요소 설명의 정답을 가리고 블록 번호를 바꿈 (S0035)")
+_ev2 = {"criteria": [{"criterionId": "FINAL_ANSWER", "level": "충족", "rationale": "직접 푼 결과 13x²+7xy−19y²와 같습니다."}], "errors": []}
+stx.clean_evaluation(_ev2, "13x^2+7xy-19y^2", False, _nm)
+ok("13x" in _ev2["criteria"][0]["rationale"], "맞은 답이면 정답을 가리지 않음 (자기 답)")
+
+_p = viz.function_plot("-x^2+140x+27500", "x", [68, 72])
+ok(_p["range"][0] < 0 and _p["range"][1] > 250 and _p["marks"] == [],
+   "그래프: AI가 꼭짓점 주변만(68~72) 주면 x절편까지 넓힘 · 극값 점은 찍지 않음 (S0225)")
+ok(viz.function_plot("x^2", "x", [-1, 1])["range"] == [-1.0, 1.0], "그래프: AI 범위가 충분히 넓으면 그대로")
+
+_card_ev = {"grade": "C", "mainConceptId": "MATH-2022-CM1-POLY-005", "criteria": [], "errors": []}
+_card = feedback._concept_card({"diagnoses": []}, _card_ev)
+ok(_card is not None and _card["name"] == "인수분해", "끝까지 못 푼 풀이(진단 없음·C)에도 개념 카드 (S0225)")
+ok(_card["workedExample"] is None, "인수분해 카드에 나머지정리 예제를 붙이지 않음 (S0105)")
+ok(feedback._concept_card({"diagnoses": []}, {**_card_ev, "grade": "A"}) is None, "A 등급·진단 없음이면 개념 카드 없음 (기존 그대로)")
+
+_item, _ev, _key = case("P01_V4")
+_raw = feedback.mock_output(_item, _ev, _key)
+_raw["diagnoses"] = _raw["diagnoses"] + copy.deepcopy(_raw["diagnoses"])
+_res = run_with("P01_V4", _raw)
+ok(len(_res["marks"]) == len({(m["blockId"], m["kind"], m["label"]) for m in _res["marks"]}) and _res["marks"],
+   "같은 줄·같은 유형 표시는 하나만 (S0105)")
+ok(not any(stx.BLOCK_RE.search(h["text"]) for h in _res["hints"]) and not stx.BLOCK_RE.search(_res["summary"]["headline"])
+   and all(d["blockId"].startswith("p") for d in _res["diagnoses"]), "첨삭 문장에 블록 번호가 남지 않음 (blockId 칸은 그대로)")
+
 print(f"\n{passed}개 통과, {failed}개 실패")
 sys.exit(1 if failed else 0)

@@ -5,7 +5,8 @@ C2 채점과 일치   등급 A에 오류 진단 없음 / 채점 오류 유형 �
 C3 고친 줄 검산  등호로 이어진 변이 같은 값인지 SymPy로 확인 (틀리면 지움, 검산 못 하면 verified=null)
 C4 오개념 사전   ID가 사전에 있고 이 문항 개념 소속. 계산 실수는 오개념 없음. 반례 식이 참인지 확인
 C5 출처·수치     AI 글에 출처·정답률·등급·% 가 없다 (그 문장은 지움). 이 값은 DB에서만 붙인다
-C6 힌트 정답     힌트에 정답 값이 나오지 않는다 (나오면 그 힌트를 일반 문장으로 바꿈)
+C6 힌트 정답     힌트에 정답 값이 나오지 않는다 (나오면 그 힌트를 일반 문장으로 바꿈).
+                 학생 답이 틀렸으면 요약·잘한 점·진단 문장도 본다 (11/13). 모범 수정은 힌트 뒤에 보는 곳이라 제외
 하나라도 실패하면 needsReview=True (학생에게는 고친 결과를 보여 주고, 교사 검토 목록에 올림).
 """
 from __future__ import annotations
@@ -15,9 +16,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "line_check"))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from line_check import FUNC_VALUE_RE, clean, is_name, parse_expr, same_value, split_top_level_comma, split_top_level_eq  # noqa: E402
 
 import data
+import student_text as st  # noqa: E402  (12_코드/pipeline, feedback.py가 경로를 넣음)
 
 ALLOWED_EXTRA = {"NOTATION", "OTHER"}
 # 결과는 인정하되 근거를 부분충족으로 보는 방법 범위 (교과서 밖 방법, 넓이 공식). PRIOR_COURSE는 그대로 인정이라 제외
@@ -230,8 +233,8 @@ def _answer_patterns(ans: str):
 GENERIC_HINT = "이 단계에서 쓴 식을 처음부터 한 줄씩 다시 확인해 보세요."
 
 
-def check_hint_leak(out, answer_key, ck: Checker, problem_text: str = ""):
-    if not answer_key or not out["hints"]:
+def check_hint_leak(out, answer_key, ck: Checker, problem_text: str = "", student_wrong: bool = False):
+    if not answer_key or (not out["hints"] and not student_wrong):
         ck.add("C6_HINT_NO_ANSWER", True, "정답 없음 또는 힌트 없음")
         return
     pats = _answer_patterns(answer_key)
@@ -239,12 +242,28 @@ def check_hint_leak(out, answer_key, ck: Checker, problem_text: str = ""):
     plain = re.sub(r"[$\\{}]", "", problem_text)
     if any(p.search(plain) for p in pats):
         pats = [re.compile(r"(?:정답|답|결과)\s*(?:은|는|이|:|=)?\s*\$?\s*" + re.escape(str(answer_key).strip()) + r"\s*\$?(?![0-9A-Za-z.])")]
+    in_problem = st.contains_answer(problem_text, answer_key)
     leaked = []
     for i, h in enumerate(out["hints"]):
-        if any(p.search(h) for p in pats):
+        # 식 정답(9x³+7y³ 등)은 표기가 달라도(위첨자·LaTeX) 잡는다 (11/13 S0035)
+        if any(p.search(h) for p in pats) or (not in_problem and st.contains_answer(h, answer_key)):
             leaked.append(i + 1)
             out["hints"][i] = GENERIC_HINT
-    ck.add("C6_HINT_NO_ANSWER", not leaked, f"힌트 {leaked} 에 정답 → 일반 문장으로 바꿈" if leaked else "힌트에 정답 없음")
+    # 요약·잘한 점·진단 문장도 본다 (힌트를 숨겨도 같은 화면에 답이 보이면 소용없음). 모범 수정은 힌트 뒤에 보는 곳이라 제외
+    others = []
+    if student_wrong and not in_problem:
+        for obj, key, where in [(out["summary"], "headline", "요약"), (out["summary"], "nextAction", "다음 행동"),
+                                (out, "strengthNote", "잘한 점")] + [(d, "explanation", f"진단{i + 1}") for i, d in enumerate(out["diagnoses"])]:
+            new, hit = st.hide_answer(obj.get(key), answer_key, replacement=None if key == "strengthNote" else st.ANSWER_HIDDEN)
+            if hit:
+                obj[key] = new
+                others.append(where)
+    detail = []
+    if leaked:
+        detail.append(f"힌트 {leaked} 에 정답 → 일반 문장으로 바꿈")
+    if others:
+        detail.append("정답이 든 문장 가림: " + ", ".join(others))
+    ck.add("C6_HINT_NO_ANSWER", not detail, "; ".join(detail) or "힌트·요약·진단에 정답 없음")
 
 
 def run_all(out, item_tr, evaluation, answer_key):
@@ -255,7 +274,8 @@ def run_all(out, item_tr, evaluation, answer_key):
     check_misconceptions(out, evaluation, ck)
     check_sources(out, ck)
     problem = " ".join(b["content"] for b in item_tr.get("printed_blocks", []))
-    check_hint_leak(out, answer_key, ck, problem)
+    fa = next((c for c in evaluation.get("criteria", []) if c.get("criterionId") == "FINAL_ANSWER"), None)
+    check_hint_leak(out, answer_key, ck, problem, student_wrong=bool(fa and fa.get("level") != "충족"))
     if out["hints"] and len(out["hints"]) != 3:
         ck.add("HINT_COUNT", False, f"힌트 {len(out['hints'])}개 (3개여야 함)")
     return ck

@@ -71,15 +71,23 @@ def make_validator(schema_path: Path):
 
 # 구조화 출력(output_config.format)이 받지 않는 키워드 → 보낼 때만 빼고, 받은 뒤 원래 스키마로 다시 검증한다
 _STRICT_DROP = {"$schema", "$id", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf",
-                "minLength", "maxLength", "maxItems", "format", "pattern", "description", "title"}
+                "minLength", "maxLength", "maxItems", "format", "pattern", "description", "title",
+                "if", "then", "else", "not", "const"}   # 조건부 규칙(채점 불가 출력 허용 등)은 받은 뒤 원래 스키마로 검사
 # pattern·description도 뺀다: 10/27 실측에서 전사 스키마가 "compiled grammar is too large"로 거부됨.
 # (형식 검사는 받은 뒤 원래 스키마로 그대로 한다)
 
 
-def to_strict_schema(schema):
-    """우리 JSON Schema → 구조화 출력용 스키마 (모든 object에 additionalProperties=false, 지원 안 되는 제약 제거)."""
+# 모든 키를 required로 보내는 스키마 이름. 선택 키 하나마다 문법 상태 공간이 대략 두 배가 된다(공식 문서: 선택 키 합계 24개 제한,
+# 'Make parameters required where possible'). 채점 스키마는 선택 키 16개 + 중첩이라 "compiled grammar is too large"(11/13 실측)
+# → 모두 required로 보내고 모델이 기본값(빈 배열·null)을 직접 쓰게 한다. 검증은 받은 뒤 원래 스키마로 한다
+REQUIRE_ALL = set(filter(None, os.environ.get("AI_STRICT_REQUIRE_ALL", "evaluation").split(",")))
+
+
+def to_strict_schema(schema, require_all=False):
+    """우리 JSON Schema → 구조화 출력용 스키마 (모든 object에 additionalProperties=false, 지원 안 되는 제약 제거).
+    require_all: 모든 object의 properties를 required로 (문법 크기 줄이기)."""
     if isinstance(schema, list):
-        return [to_strict_schema(x) for x in schema]
+        return [to_strict_schema(x, require_all) for x in schema]
     if not isinstance(schema, dict):
         return schema
     out = {}
@@ -93,12 +101,14 @@ def to_strict_schema(schema):
                 out[k] = 1
             continue
         if k in ("properties", "$defs", "definitions"):
-            out[k] = {name: to_strict_schema(sub) for name, sub in v.items()}
+            out[k] = {name: to_strict_schema(sub, require_all) for name, sub in v.items()}
         else:
-            out[k] = to_strict_schema(v)
+            out[k] = to_strict_schema(v, require_all)
     t = out.get("type")
     if t == "object" or (isinstance(t, list) and "object" in t) or "properties" in out:
         out["additionalProperties"] = False
+        if require_all and "properties" in out:
+            out["required"] = list(out["properties"])
     return out
 
 
@@ -162,7 +172,7 @@ class AIClient:
                 "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 "messages": [{"role": "user", "content": content}]}
         if schema is not None and self.structured and name not in self._no_structured:
-            body["output_config"] = {"format": {"type": "json_schema", "schema": to_strict_schema(schema)}}
+            body["output_config"] = {"format": {"type": "json_schema", "schema": to_strict_schema(schema, name in REQUIRE_ALL)}}
         try:
             resp = self._post(body)
         except AICallFailed as ex:
@@ -188,8 +198,14 @@ class AIClient:
                 raise AIOutputInvalid(name, [{"errors": errs}])
             return o, {"tries": 1, "usage": {}, "mode": "mock"}
         tries, usage = [], {}
-        for _ in range(2):
-            text, us, stop = self.call(system, content, max_tokens, schema, name)
+        for attempt in range(2):
+            ask = content
+            if attempt and tries[-1]["errors"]:
+                # 다시 물을 때 무엇이 틀렸는지 알려 준다 (같은 질문을 그대로 다시 보내면 같은 틀린 답이 나오기 쉬움, 11/13)
+                note = ("[형식 검사 실패] 직전 응답이 아래 이유로 형식 검사를 통과하지 못했습니다. 내용 판단은 그대로 두고, "
+                        "필수 키를 모두 채운 JSON만 다시 출력하세요.\n- " + "\n- ".join(str(e)[:200] for e in tries[-1]["errors"][:8]))
+                ask = (content + "\n\n" + note) if isinstance(content, str) else list(content) + [{"type": "text", "text": note}]
+            text, us, stop = self.call(system, ask, max_tokens, schema, name)
             for k, v in us.items():
                 if isinstance(v, int):
                     usage[k] = usage.get(k, 0) + v

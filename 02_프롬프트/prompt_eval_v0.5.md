@@ -102,6 +102,7 @@ gradable=false, reject_code는 아래 중 하나, 나머지 배열은 빈 배열
 
 ### 피드백 쓰는 법
 - feedback_summary는 결과 화면 첫 부분이다. 각 한 문장, 친근한 존댓말.
+- 학생이 읽는 글(criteria의 rationale, feedback, feedback_summary)의 표기: 수식은 $...$로 감싸고, 블록 번호(p1-b3)는 쓰지 않고 "두 번째 줄"처럼 쓴다. answer_key·solved_steps 같은 키 이름을 쓰지 않는다. 최종 답이 미충족이면 rationale에 정답 값을 쓰지 말고 "직접 푼 답과 다르다"고만 쓴다 (정답은 solved_steps에만).
   - strength: 잘한 점 1개 (구체적으로: "부호 변화를 표로 확인한 점이 좋아요")
   - improvement: 고칠 점 1개. **좋은 풀이(모두 충족, 오류 없음)면 null.** 억지로 만들지 않는다.
   - next_action: 다음에 할 일 하나 (예: "x=−1 앞뒤에서 f'(x)의 부호를 직접 확인해 보세요")

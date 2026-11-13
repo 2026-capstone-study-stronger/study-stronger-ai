@@ -44,6 +44,7 @@ for p in (HERE, CODE / "line_check", CODE / "final_select", ROOT / "03_JSON_Sche
 
 from ai_client import AIClient, AIOutputInvalid, AICallFailed, make_validator  # noqa: E402
 from llm_to_api import convert, load_decisions, load_names  # noqa: E402
+import student_text as st  # noqa: E402
 
 # 평가 프롬프트 버전: 기본 v0.5 (10/27 밤 100건×2회 비교에서 v0.4보다 나아 채택 — docs/18 §5). 이전판: AI_EVAL_PROMPT=0.4
 EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.5")
@@ -360,6 +361,14 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
             api["evaluation"]["appliedRules"].append("NO_ANSWER_KEY")
         if not unit_code and api.get("evaluation"):       # 과정을 모른 채 평가함 → 앱·통계에서 구분할 수 있게
             api["evaluation"]["appliedRules"].append("UNIT_NOT_SPECIFIED")
+        if api.get("evaluation"):                         # 학생용 문장 정리: 틀린 답일 때 정답 가림·블록 번호→'n번째 줄'·내부 용어 (11/13)
+            ev = api["evaluation"]
+            fa = next((c for c in ev.get("criteria", []) if c.get("criterionId") == "FINAL_ANSWER"), None)
+            wrong = bool(fa and fa.get("level") != "충족")
+            solved = (o.get("solved_steps") or {}).get("answer") if not key else (key if isinstance(key, str) else None)
+            name = st.block_namer([b["block_id"] for b in it.get("student_blocks", [])],
+                                  [b["block_id"] for b in it.get("printed_blocks", [])])
+            st.clean_evaluation(ev, solved, wrong, name)
         # result = 02 스키마 그대로 (화면용) · rawOutput = 모델 출력 (DB raw_output 저장용, 화면에는 안 씀)
         results.append({"itemIndex": idx, "itemLabel": label, "result": api, "rawOutput": o})
     return {"mode": client.mode, "evaluations": results, "usage": usage, "seconds": round(time.time() - t0, 1)}

@@ -91,12 +91,25 @@ def function_plot(expr_tex: str, var: str = "x", rng=None) -> dict:
         raise VizError("상수가 남은 식은 그래프를 그리지 않음 (값을 넣은 식이 필요)")
     d = sp.diff(f, v)
     roots = _real_roots(d, v) if d.free_symbols else []
+    # 볼거리(극값 위치·x절편)가 다 들어오는 범위. AI가 준 범위가 이보다 훨씬 좁으면(꼭짓점 주변만 확대, 11/13 S0225:
+    # 68≤x≤72, y축 32396~32400) 의미 없는 그림이 되므로 이 범위로 바꾼다
+    pois = [r[0] for r in roots]
+    try:
+        pois += [z[0] for z in _real_roots(f, v)] if f.free_symbols else []
+    except Exception:
+        pass
+    if pois:
+        a, b = min(pois), max(pois)
+        pad = max(2.0, (b - a) * 0.15)
+        span = (a - pad, b + pad)
+    else:
+        span = (-3.0, 3.0)
     if rng and len(rng) == 2 and rng[0] < rng[1]:
         lo, hi = float(rng[0]), float(rng[1])
-    elif roots:
-        lo, hi = roots[0][0] - 2, roots[-1][0] + 2
+        if pois and (hi - lo) < 0.25 * (span[1] - span[0]):
+            lo, hi = min(lo, span[0]), max(hi, span[1])
     else:
-        lo, hi = -3.0, 3.0
+        lo, hi = span
     fn = sp.lambdify(v, f, "math")
     pts = []
     for i in range(MAX_POINTS):
@@ -106,12 +119,9 @@ def function_plot(expr_tex: str, var: str = "x", rng=None) -> dict:
         except (ValueError, ZeroDivisionError, OverflowError):
             continue
         pts.append([round(xv, 4), round(yv, 4)])
+    # 극값 점은 찍지 않는다: 최대·최소를 묻는 문제에서 점 좌표가 곧 답이 된다 (11/13 S0225: x=70에 점 → 가격 180원).
+    # 모양으로 '어디서 최대인지'를 스스로 찾게 하고, 정확한 값은 부호표(sign_table)나 모범 수정에서 본다
     marks = []
-    if roots:
-        st = sign_table(expr_tex, var)
-        for c in st["criticalPoints"]:
-            if lo <= c["xValue"] <= hi:
-                marks.append({"x": c["xValue"], "y": float(f.subs(v, sp.nsimplify(c["xValue"]))), "label": c["type"]})
     return {"kind": "function_plot", "variable": var, "expr": sp.latex(sp.expand(f)), "range": [lo, hi],
             "points": pts, "marks": marks, "computedBy": "sympy"}
 

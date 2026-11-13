@@ -24,6 +24,7 @@ from ai_client import AICallFailed, AIClient, AIOutputInvalid, make_validator, t
 
 import checks  # noqa: E402
 import data  # noqa: E402
+import student_text as st  # noqa: E402
 import link  # noqa: E402
 import viz  # noqa: E402
 
@@ -137,24 +138,62 @@ def _mc_obj(mid):
     return {"id": mid, "name": m["name"], "studentBelief": m["studentBelief"]}
 
 
+_GENERIC_WORDS = {"성질", "관계", "활용", "개념", "뜻", "계산", "연산", "의미", "그래프", "기본", "풀이"}
+
+
+def _example_fits(example, concept_name):
+    """개념 이름의 핵심 낱말(2자 이상, 일반 낱말 제외)이 예제 글에 나오는가."""
+    text = " ".join([example.get("task", ""), " ".join(example.get("steps", [])), example.get("check", "")])
+    words = [w for w in re.split(r"[\s·,()의과와및]+", concept_name or "") if len(w) >= 2 and w not in _GENERIC_WORDS]
+    return any(w in text for w in words)
+
+
 def _concept_card(out, evaluation):
-    """고치려면 다시 볼 내용. 오류 진단이 있을 때만. 오개념이 있으면 그 성취기준, 없으면 주 개념의 첫 성취기준."""
-    if not out["diagnoses"]:
+    """고치려면 다시 볼 내용. 오류 진단이 있을 때, 또는 진단은 없지만 A가 아닐 때(끝까지 못 푼 풀이: 틀린 줄이 없어
+    진단이 비지만 오히려 개념 정리가 필요함, 11/13 S0225). 오개념이 있으면 그 성취기준, 없으면 주 개념의 첫 성취기준."""
+    if not out["diagnoses"] and evaluation.get("grade") in (None, "A"):
         return None
     mid = next((d["misconceptionId"] for d in out["diagnoses"] if d.get("misconceptionId")), None)
     m = data.misconceptions().get(mid) if mid else None
-    concept = m["conceptCode"] if m else (out["diagnoses"][0].get("conceptId") or evaluation.get("mainConceptId"))
+    concept = m["conceptCode"] if m else ((out["diagnoses"][0].get("conceptId") if out["diagnoses"] else None)
+                                          or evaluation.get("mainConceptId"))
+    if not concept:
+        return None
     info = data.standard_info(concept, m.get("standardCode") if m else None)
     if not info:
         return None
     c, s, u = info
-    ex = (u or {}).get("workedExamples") or []
+    # 예제는 단원 단위라 개념과 안 맞을 수 있다(인수분해 카드에 나머지정리 예제, 11/13 S0105) → 개념 이름이 예제에 나올 때만
+    ex = [e for e in (u or {}).get("workedExamples") or [] if _example_fits(e, c["name"])]
     ref = data.concept_reference()
     return {"conceptCode": concept, "name": c["name"], "standardCode": s["standardCode"], "standardText": s["statement"],
             "explanation": s["explanation"], "commonError": s["commonError"],
             "studySteps": (u or {}).get("studySteps", []), "levelGoals": (u or {}).get("levelGoals", {"L1": "", "L2": "", "L3": ""}),
             "checkArtifact": (u or {}).get("checkArtifact", ""), "workedExample": ex[0] if ex else None,
             "source": {"datasetVersion": ref.get("datasetVersion") or "", "status": ref.get("status", "DRAFT")}}
+
+
+def _student_words(result, item_tr):
+    """학생이 읽는 문장의 'p1-b3' → '두 번째 줄', 개발용 말 문장 지우기. blockId 필드는 그대로 (앱 강조 표시용)."""
+    name = st.block_namer([b["block_id"] for b in item_tr.get("student_blocks", [])],
+                          [b["block_id"] for b in item_tr.get("printed_blocks", [])])
+
+    def fix(s):
+        s2, _ = st.drop_internal(s)
+        s2 = st.replace_block_ids(s2, name)
+        return s2, s2 != s
+    st.clean_fields(result["summary"], ["headline", "strength", "nextAction"], fix)
+    for d in result["diagnoses"]:
+        st.clean_fields(d, ["explanation"], fix)
+    for h in result["hints"]:
+        st.clean_fields(h, ["text"], fix)
+    if result.get("modelFeedback"):
+        st.clean_fields(result["modelFeedback"], ["explanation", "selfExplainPrompt"], fix)
+    # 지우고 나서 빈 문자열이 되면 필수 문장 자리에는 기본 문장
+    if not result["summary"]["headline"]:
+        result["summary"]["headline"] = "채점 결과와 힌트를 차례로 확인해 보세요."
+    if not result["summary"]["nextAction"]:
+        result["summary"]["nextAction"] = "힌트 1부터 보고 표시된 줄을 다시 써 보세요."
 
 
 def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx=None):
@@ -190,7 +229,9 @@ def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx
     marks = []
     for d in out["diagnoses"]:
         kind = "ERROR" if d["errorType"] in ("CALCULATION_ERROR", "CONCEPT_ERROR") else "CHECK"
-        marks.append({"blockId": d["blockId"], "kind": kind, "label": data.ERROR_LABEL.get(d["errorType"], d["errorType"])})
+        mk = {"blockId": d["blockId"], "kind": kind, "label": data.ERROR_LABEL.get(d["errorType"], d["errorType"])}
+        if mk not in marks:                                # 같은 줄·같은 유형 진단이 둘이면 표시는 하나 (11/13 S0105)
+            marks.append(mk)
     result = {
         "contractVersion": CONTRACT, "itemIndex": evaluation.get("itemIndex", 0), "grade": grade,
         "summary": {"headline": out["summary"]["headline"], "strength": out.get("strengthNote") or None,
@@ -204,6 +245,7 @@ def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx
         "modelFeedback": model, "conceptCard": _concept_card(out, evaluation), "visuals": visuals, "similarQuestions": sims, "nextSteps": steps,
         "checks": ck.results, "needsReview": ck.failed or not ai_ok, "flags": flags,
     }
+    _student_words(result, item_tr)
     errs = list(_result_validator.iter_errors(result))
     if errs:
         raise ValueError(f"07 스키마 위반: {errs[0].message} @ {list(errs[0].path)}")
