@@ -534,6 +534,13 @@
      }
     }
    }
+  },
+  "personalization": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "학생 모델 맥락 (learner-v0.2, 선택). 화면 분기용이며 숙달·관찰 수 같은 수치는 학생에게 보여 주지 않는다. 키: version, conceptCode, mastery, observations, confidence(ENOUGH/LOW), priorSource(DEFAULT/SELF_REPORT/DIAGNOSTIC), verbosity(BRIEF/NORMAL/DETAILED), repeatedMisconceptions, strategy, allowedStrategies, mentionHistory, visualMissing"
   }
  }
 }

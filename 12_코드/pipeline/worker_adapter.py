@@ -287,12 +287,15 @@ def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBL
 
 
 def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None, client=None,
-                 bank_path: str | None = None, mapping_db: str | None = None) -> dict:
+                 bank_path: str | None = None, mapping_db: str | None = None,
+                 learner_store=None, learner_id: str | None = None) -> dict:
     """평가가 끝난 뒤 문항별 첨삭 (feedback-v0.1, 11/02 추가). 평가 저장 다음 단계에서 부른다.
     transcription: run_evaluation에 넣은 것과 같은 01
     evaluation_results: run_evaluation()["results"] (각 원소의 evaluation=02, rawOutput=03)
     answer_keys: 운영에서는 None → AI가 푼 답(03 solved_steps.answer)을 힌트 정답 노출 검사에만 쓴다
     bank_path: 기출 JSON (검수 ACTIVE만 추천), mapping_db: 승준 자동연결 시스템 sqlite (승인된 문항–개념만 추천)
+    learner_store·learner_id: 학생 모델 (12_코드/learner, 선택). 둘 다 주면 평가로 숙달 갱신 → 첨삭 길이·설명 방식 지시
+      → 첨삭 → 이력 문장 검사(C7·C8) → 오개념 이력 기록 → 저장. 빼면 지금과 똑같다 (personalization 없음)
     → {"results": [{"itemIndex", "itemLabel", "evaluationId", "status": COMPLETED|SKIPPED, "feedback": 07 또는 None,
                     "needsReview", "mode"}], "contractVersion": "FEEDBACK_20261101"}
     첨삭이 실패해도 평가 결과에는 영향이 없다 (AI 실패 시 기본 첨삭 + needsReview)."""
@@ -319,10 +322,78 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
         key = amap.get(label) if isinstance(amap, dict) else amap
         if key is None:
             key = ((r.get("rawOutput") or {}).get("solved_steps") or {}).get("answer")
-        res, info = fb.build_feedback(item, ev, answer_key=key, client=client, bank=bank)
+        ctx = state = None
+        if learner_store is not None and learner_id:
+            bkt = _bkt()
+            state = learner_store.get(learner_id)
+            bkt.observe_evaluation(state, ev02)
+            cands = [m["id"] for m in fb_data.misconceptions_for(ev.get("mainConceptId"))]
+            ctx = bkt.feedback_context(state, ev02, cands)
+        res, info = fb.build_feedback(item, ev, answer_key=key, client=client, bank=bank, learner_ctx=ctx)
+        if ctx is not None:
+            bkt.record_feedback(state, res, ctx)
+            learner_store.save(state)
         out.append({"itemIndex": idx, "itemLabel": label, "evaluationId": ev02.get("evaluationId"), "status": "COMPLETED",
                     "feedback": res, "needsReview": res["needsReview"], "mode": info.get("mode")})
     return {"results": out, "contractVersion": fb.CONTRACT}
+
+
+# ---------------------------------------------------------------------------
+# ⑧ 학생 모델 초기값 (앱 등급 입력칸·초기 진단 시험: 구현 예정. AI 호출 없음)
+# ---------------------------------------------------------------------------
+def _bkt():
+    lr_dir = str(Path(__file__).resolve().parents[1] / "learner")
+    if lr_dir not in sys.path:
+        sys.path.insert(0, lr_dir)
+    import bkt
+    return bkt
+
+
+def learner_set_prior(learner_store, learner_id: str, course: str, grade: int, scale: str = "MOCK_9",
+                      learned_units: list | None = None) -> dict:
+    """등급 입력칸: 학생이 넣은 등급으로 그 과정 개념들의 처음 숙달을 정한다 (이미 채점 반영된 개념은 그대로).
+    course: MATH-2022-CAL1 처럼 과정 코드 / scale: MOCK_9(모의고사 1~9) | SCHOOL_5(내신 1~5)
+    learned_units: 배운 단원 코드 목록 (예: ["MATH-2022-CAL1-LIMIT"]) — 그 밖 단원은 낮게 둔다. None이면 모두 배운 것으로 본다
+    → {"course", "grade", "scale", "conceptsSet"}"""
+    bkt = _bkt()
+    state = learner_store.get(learner_id)
+    k = bkt.set_prior(state, course, grade, scale, "SELF_REPORT", learned_units)
+    learner_store.save(state)
+    return {"course": course, "grade": grade, "scale": scale, "conceptsSet": k}
+
+
+def learner_observe_diagnostic(learner_store, learner_id: str, course: str, responses: list,
+                               learned_units: list | None = None) -> dict:
+    """초기 진단 시험: 서버가 정답 비교로 채점한 응답을 반영한다.
+    responses: [{"conceptCode", "correct": bool, "correctRate": 0~1 또는 None, "itemId"(선택)}]
+      correctRate(그 문항의 실제 정답률)가 있는 문항으로 과목 수준을 추정해 응답하지 않은 개념의 처음 값도 정한다
+    → {"updated": [개념 코드], "estimate": {"theta", "se", "grade", "n"} 또는 None, "priorSet": 개수}"""
+    bkt = _bkt()
+    state = learner_store.get(learner_id)
+    out = bkt.observe_diagnostic(state, course, responses, learned_units=learned_units)
+    learner_store.save(state)
+    return out
+
+
+def learner_set_profile(learner_store, learner_id: str, profile: dict, courses: list | None = None,
+                        learned_units: list | None = None) -> dict:
+    """API 0.10 가입·PATCH /me의 등급(mathGrade, mathGradeScale, mathExamType, mathExamDate)을 그대로 넘긴다.
+    등급은 수학 전체 하나라 7과목에 함께 적용, mathGrade=null이면 처음 값을 지운다. 관찰이 있는 개념은 그대로."""
+    bkt = _bkt()
+    state = learner_store.get(learner_id)
+    out = bkt.set_prior_from_profile(state, profile, courses, learned_units)
+    learner_store.save(state)
+    return out
+
+
+def learner_observe_practice(learner_store, learner_id: str, responses: list) -> dict:
+    """문제은행 풀이(question-runs 답안, 서버 정답 비교 채점) 반영.
+    responses: [{"correct", "primaryConcept", "requiredConceptSets"(선택), "completeness"(COMPLETE|PARTIAL|UNKNOWN, 선택)}]"""
+    bkt = _bkt()
+    state = learner_store.get(learner_id)
+    done = bkt.observe_practice(state, responses)
+    learner_store.save(state)
+    return {"updated": done}
 
 
 if __name__ == "__main__":                       # AI_MOCK=1 python3 worker_adapter.py 사진.jpg

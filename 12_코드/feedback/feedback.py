@@ -55,7 +55,7 @@ def _concepts_of(evaluation):
     return out
 
 
-def build_user(item_tr, evaluation, answer_key):
+def build_user(item_tr, evaluation, answer_key, learner_text=None):
     _, tmpl = _prompt_parts()
     problem = "\n".join(b["content"] for b in item_tr.get("printed_blocks", [])) or "(문제 글 없음)"
     blocks = "\n".join(f"[{b['block_id']}]{' (불확실)' if b.get('low_confidence') else ''}\n{b['content']}"
@@ -73,6 +73,7 @@ def build_user(item_tr, evaluation, answer_key):
         info = data.concept_reference()["concepts"].get(c)
         for s in (info or {}).get("standards", []):
             refs.append(f"{c} ({info['name']}) · {s['standardCode']} {s['statement']}\n  해설: {s['explanation']}\n  대표 오류: {s['commonError']}")
+    tmpl = tmpl.replace("{{learner}}", learner_text or "(이력 없음: 이력을 언급하지 말고 이 풀이만 보고 쓴다)")
     return (tmpl.replace("{{reference}}", "\n".join(refs) or "(없음)").replace("{{problem}}", problem).replace("{{student_blocks}}", blocks)
             .replace("{{evaluation}}", json.dumps(ev, ensure_ascii=False, indent=1))
             .replace("{{answer_key}}", str(answer_key) if answer_key else "없음")
@@ -156,7 +157,7 @@ def _concept_card(out, evaluation):
             "source": {"datasetVersion": ref.get("datasetVersion") or "", "status": ref.get("status", "DRAFT")}}
 
 
-def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok):
+def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx=None):
     grade = evaluation.get("grade")
     concept = evaluation.get("mainConceptId")
     mc_ids = [d["misconceptionId"] for d in out["diagnoses"] if d.get("misconceptionId")]
@@ -216,15 +217,22 @@ def _fallback(evaluation):
             "strengthNote": s.get("strength") or "", "diagnoses": [], "hints": [], "modelFeedback": None, "visual": None}
 
 
-def build_feedback(item_tr, evaluation, answer_key=None, client=None, bank=None, source_key=None):
-    """→ (07 결과, 정보{mode, tries, usage})"""
+def build_feedback(item_tr, evaluation, answer_key=None, client=None, bank=None, source_key=None, learner_ctx=None):
+    """→ (07 결과, 정보{mode, tries, usage})
+    learner_ctx: 학생 모델 맥락 (12_코드/learner/bkt.feedback_context, 선택). 없으면 v0.1과 똑같이 동작한다."""
     bank = data.load_bank() if bank is None else bank
     if client is None:
         client = AIClient(mock_responder=lambda name: mock_output(item_tr, evaluation, answer_key))
     system, _ = _prompt_parts()
     info = {"mode": client.mode, "version": VERSION}
+    learner_text = None
+    if learner_ctx is not None:                       # 학생 모델 (12_코드/learner, 선택)
+        if str(HERE.parent / "learner") not in sys.path:
+            sys.path.insert(0, str(HERE.parent / "learner"))
+        import bkt
+        learner_text = bkt.context_text(learner_ctx)
     try:
-        out, meta = client.ask_json("feedback", system, build_user(item_tr, evaluation, answer_key), _validate_llm,
+        out, meta = client.ask_json("feedback", system, build_user(item_tr, evaluation, answer_key, learner_text), _validate_llm,
                                     max_tokens=3000, schema=to_strict_schema(json.loads(LLM_SCHEMA.read_text(encoding="utf-8"))))
         info.update(meta)
         ai_ok = True
@@ -232,4 +240,12 @@ def build_feedback(item_tr, evaluation, answer_key=None, client=None, bank=None,
         out, ai_ok = _fallback(evaluation), False
         info["error"] = str(ex)[:300]
     ck = checks.run_all(out, item_tr, evaluation, answer_key)
-    return _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok), info
+    result = _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx)
+    if learner_ctx is not None:                       # C7 이력 문장·C8 설명 방식 (학생 모델 검사)
+        # 자동으로 고친 결과라 checks(실패 → needsReview, 서버 계약)가 아니라 flags로 남긴다
+        result["flags"] += [f"{c['id']}: {c['detail']}" for c in bkt.enforce(result, learner_ctx) if not c["passed"]]
+        result["personalization"] = learner_ctx       # 학생 모델을 쓸 때만 키가 생긴다 (서버 07 사본과 호환)
+        errs = list(_result_validator.iter_errors(result))
+        if errs:
+            raise ValueError(f"07 스키마 위반: {errs[0].message} @ {list(errs[0].path)}")
+    return result, info
