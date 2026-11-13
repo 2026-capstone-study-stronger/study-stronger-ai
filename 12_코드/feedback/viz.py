@@ -53,7 +53,10 @@ def _real_roots(e, v):
 
 def _sign(e, v, at):
     val = e.subs(v, at)
-    val = float(val)
+    try:
+        val = float(val)
+    except TypeError:                                   # 정의역 밖(복소수 값) — 11/13 실측 3건
+        raise VizError("정의역 밖의 값이 있어 부호를 정할 수 없음")
     return "+" if val > 0 else "-" if val < 0 else "0"
 
 
@@ -125,3 +128,5 @@ def build(spec: dict | None):
         return [], [f"모르는 시각화 종류 {spec['kind']}"]
     except VizError as ex:
         return [], [str(ex)]
+    except Exception as ex:                             # 그림은 부가 기능: 어떤 계산 오류도 첨삭 전체를 멈추지 않게
+        return [], [f"그림 계산 실패 ({type(ex).__name__})"]
