@@ -6,6 +6,14 @@
   이전 개념        개념 그래프 prereq. 문항은 그 개념에서 정답률 0.8에 가장 가까운 것 (쉬운 문제)
   다음 개념        개념 그래프 next. 문항은 정답률 0.3에 가장 가까운 것 (발전 문제)
   등급 수준        앱에 있는 기출을 풀었고(sourceKey가 DB에 있음) 정답률이 있을 때만. 맞혔을 때(A)만 표시
+
+11/14 보완
+  정답률 없는 문항   추천 순서를 정할 때만 AI 난이도 추정(EASY/MEDIUM/HARD)의 대표 정답률을 쓴다.
+                     대표값은 기출 902문항에서 잰 'AI 추정별 실제 평균 정답률'. 화면의 정답률·등급 구간·등급 수준에는
+                     쓰지 않는다(실제 정답률만). AI 추정을 쓴 문항은 추천 이유에 'AI 추정 난이도'를 적는다.
+  다음 개념         같은 과목 안의 발전 개념만 (예: 공통수학1 → 대수로 넘어가지 않음). 이전 개념은 과목을 넘어도 됨
+  검수 전 후보       시험용(data.load_server_bank(use_candidates=True) 또는 AI_LINK_USE_CANDIDATES=1)일 때만.
+                     추천 이유 앞에 '[검수 전 후보]'를 붙인다. 운영에서는 쓰지 않는다.
 """
 from __future__ import annotations
 
@@ -14,6 +22,32 @@ import data
 TARGET_RATE = {"A": 0.25, "B": 0.4, "C": 0.6, None: 0.4}
 # 수능 누적 비율 (1등급 4%, 2등급 11%, 3등급 23%, 4등급 40%). 정답률이 이보다 낮을수록 어려운 문항. 항상 '약'으로 표시
 BANDS = [(0.04, "약 1등급"), (0.11, "약 2등급"), (0.23, "약 3등급"), (0.40, "약 4등급")]
+
+
+# AI 난이도 추정 → 대표 정답률 (11/14 기출 902문항 실측: EASY 557문항 평균 0.785 · MEDIUM 209문항 0.442 · HARD 136문항 0.183)
+AI_RATE = {"EASY": 0.785, "MEDIUM": 0.442, "HARD": 0.183}
+AI_LABEL = {"EASY": "쉬움", "MEDIUM": "보통", "HARD": "어려움"}
+
+
+def ai_level(q: dict):
+    d = q.get("aiDifficultyEstimate")
+    v = d.get("value") if isinstance(d, dict) else d
+    return v if v in AI_RATE else None
+
+
+def pick_rate(q: dict):
+    """추천 순서용 정답률 → (값, 근거). 실제 정답률 → 없으면 AI 난이도 대표값 → 없으면 (None, None)."""
+    r = q.get("correctRate")
+    if r is not None:
+        return r, "REAL"
+    lv = ai_level(q)
+    return (AI_RATE[lv], "AI_ESTIMATE") if lv else (None, None)
+
+
+def course_of(code: str):
+    """MATH-2022-CAL1-DIFF-006 → CAL1"""
+    parts = (code or "").split("-")
+    return parts[2] if len(parts) > 2 else None
 
 
 def band_of(rate):
@@ -29,19 +63,27 @@ def title_of(q: dict) -> str:
     s = q["sourceMetadata"]
     if s["org"] == "TEAM":
         return f"팀 예시 문항 {s['number']}번"
-    return f"{s['schoolYear']}학년도 {s['exam']} {s['section']} {s['number']}번"
+    exam = str(s.get("exam") or "")
+    year = f"{s['schoolYear']}학년도 "
+    return f"{'' if exam.startswith(year.strip()) else year}{exam} {s['section']} {s['number']}번"
 
 
 def as_ref(q: dict, reason: str) -> dict:
     r = q.get("correctRate")
+    if r is None and ai_level(q):
+        reason = f"{reason} · AI 추정 난이도: {AI_LABEL[ai_level(q)]}"
+    if q.get("_candidate"):
+        reason = "[검수 전 후보] " + reason
     return {"sourceKey": q["sourceKey"], "title": title_of(q), "typeCode": q["typeCode"],
             "band": band_of(r), "correctRate": r, "rateSource": q.get("correctRateSource"),
             "reason": reason}
 
 
 def _rate_gap(q, target):
-    r = q.get("correctRate")
-    return 0.5 if r is None else abs(r - target)
+    r, basis = pick_rate(q)
+    if r is None:
+        return 0.5
+    return abs(r - target) + (0.0 if basis == "REAL" else 0.01)   # 같은 거리면 실제 정답률이 있는 문항 먼저
 
 
 def similar(bank, concept, mc_ids=(), type_code=None, grade=None, exclude=None, k=3):
@@ -77,8 +119,11 @@ def next_steps(bank, concept, exclude=()):
     if not node:
         return {"prereq": [], "next": []}
     out = {"prereq": [], "next": []}
+    here = course_of(concept)
     for key, target, why in (("prereq", 0.8, "이전 개념 확인 (쉬운 문제)"), ("next", 0.3, "고치고 나면 풀 수 있는 발전 문제")):
         for c in node[key]:
+            if key == "next" and course_of(c) != here:          # 다음 개념은 같은 과목 안에서만 (11/14)
+                continue
             q = _pick(bank, c, target, exclude)
             out[key].append({"conceptCode": c, "name": names.get(c, c), "question": as_ref(q, why) if q else None})
     return out

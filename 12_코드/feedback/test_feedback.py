@@ -286,5 +286,42 @@ ok(len(_res["marks"]) == len({(m["blockId"], m["kind"], m["label"]) for m in _re
 ok(not any(stx.BLOCK_RE.search(h["text"]) for h in _res["hints"]) and not stx.BLOCK_RE.search(_res["summary"]["headline"])
    and all(d["blockId"].startswith("p") for d in _res["diagnoses"]), "첨삭 문장에 블록 번호가 남지 않음 (blockId 칸은 그대로)")
 
+print("10. 추천 보완 (11/14): AI 난이도 대체 · 다음 개념 같은 과목 · 서버 문제은행 · 검수 전 후보")
+import json as _json, tempfile as _tf  # noqa: E402
+_d = Path(_tf.mkdtemp())
+def _q(k, concept, rate=None, ai=None, status="DRAFT", ver=1):
+    return {"sourceKey": k, "version": ver, "status": status, "conceptCodes": [concept] if concept else [], "correctRate": rate,
+            "correctRateSource": "메가스터디" if rate is not None else None, "aiDifficultyEstimate": ai, "typeCode": None,
+            "sourceMetadata": {"org": "KICE", "schoolYear": 2025, "exam": "수능", "section": "COMMON", "number": 1}}
+_qs = [_q("R1", "MATH-2022-CAL1-DIFF-006", rate=0.62, status="ACTIVE"),
+       _q("A1", "MATH-2022-CAL1-DIFF-006", ai={"value": "EASY", "by": "m", "promptVersion": "p"}),
+       _q("A2", "MATH-2022-CAL1-DIFF-006", ai="HARD"),
+       _q("N0", None), _q("R1", "MATH-2022-CAL1-DIFF-006", rate=0.62, status="ACTIVE", ver=0)]
+(_d / "b.json").write_text(_json.dumps(_qs, ensure_ascii=False), encoding="utf-8")
+(_d / "c.jsonl").write_text("\n".join(_json.dumps(r, ensure_ascii=False) for r in [
+    {"sourceKey": "N0", "finalStatus": "READY_FOR_REVIEW", "primaryConcept": "MATH-2022-CAL1-DIFF-006", "supportingConcepts": [],
+     "aiDifficultyEstimate": {"value": "MEDIUM", "by": "m", "promptVersion": "p"}},
+    {"sourceKey": "A2", "finalStatus": "OUT_OF_SCOPE", "primaryConcept": None, "supportingConcepts": [], "aiDifficultyEstimate": None}]), encoding="utf-8")
+_prod = data.load_server_bank(_d / "b.json", _d / "c.jsonl")
+ok([q["sourceKey"] for q in _prod] == ["R1"], "서버 문제은행 운영: ACTIVE만, sourceKey마다 최신 버전 하나")
+_test = data.load_server_bank([_d / "b.json"], _d / "c.jsonl", use_candidates=True)
+ok({q["sourceKey"] for q in _test} == {"N0"} and _test[0]["_candidate"] and _test[0]["aiDifficultyEstimate"]["value"] == "MEDIUM",
+   "검수 전 후보 모드: AI 분류 후보만 추가, 분류 결과의 AI 난이도를 채움 · 범위 밖은 제외")
+_mix = [{**q, "conceptCodes": ["MATH-2022-CAL1-DIFF-006"]} for q in data.load_server_bank(_d / "b.json", _d / "c.jsonl")] + [
+    {**q, "conceptCodes": ["MATH-2022-CAL1-DIFF-006"], "typeCode": None, "misconceptionIds": []} for q in _qs[1:3]]
+ok(link.pick_rate(_mix[1]) == (0.785, "AI_ESTIMATE") and link.pick_rate(_mix[0]) == (0.62, "REAL") and link.pick_rate(_qs[3]) == (None, None),
+   "추천 순서용 정답률: 실제 → AI 난이도 대표값(EASY 0.785) → 없음")
+_s = link.similar(_mix, "MATH-2022-CAL1-DIFF-006", grade="C", k=3)
+ok(_s[0]["sourceKey"] == "R1" and _s[1]["sourceKey"] == "A1" and _s[1]["correctRate"] is None and _s[1]["band"] is None
+   and "AI 추정 난이도: 쉬움" in _s[1]["reason"], "C 등급(목표 0.6): 실제 0.62 → AI 쉬움 순. AI 추정 문항은 정답률·등급 구간을 비우고 이유에 표시")
+_cand = link.as_ref({**_qs[3], "_candidate": True, "aiDifficultyEstimate": "MEDIUM"}, "같은 개념")
+ok(_cand["reason"].startswith("[검수 전 후보] ") and "보통" in _cand["reason"], "검수 전 후보는 추천 이유 앞에 표시")
+_g = data.graph()
+_cross = next((c for c, n in _g.items() if any(link.course_of(x) != link.course_of(c) for x in n["next"])), None)
+_ns = link.next_steps([], _cross)
+ok(_cross is not None and all(link.course_of(x["conceptCode"]) == link.course_of(_cross) for x in _ns["next"]),
+   f"다음 개념은 같은 과목만 ({_cross}의 과목 밖 발전 개념 제외)")
+ok(link.level_estimate([{**_qs[1]}], "A1", "A") is None, "AI 난이도만 있는 문항은 '약 ○등급' 표시 안 함 (실제 정답률만)")
+
 print(f"\n{passed}개 통과, {failed}개 실패")
 sys.exit(1 if failed else 0)

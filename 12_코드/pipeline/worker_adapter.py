@@ -288,12 +288,15 @@ def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBL
 
 def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None, client=None,
                  bank_path: str | None = None, mapping_db: str | None = None,
-                 learner_store=None, learner_id: str | None = None) -> dict:
+                 learner_store=None, learner_id: str | None = None,
+                 bank_paths=None, classification: str | None = None, use_candidates=None) -> dict:
     """평가가 끝난 뒤 문항별 첨삭 (feedback-v0.1, 11/02 추가). 평가 저장 다음 단계에서 부른다.
     transcription: run_evaluation에 넣은 것과 같은 01
     evaluation_results: run_evaluation()["results"] (각 원소의 evaluation=02, rawOutput=03)
     answer_keys: 운영에서는 None → AI가 푼 답(03 solved_steps.answer)을 힌트 정답 노출 검사에만 쓴다
     bank_path: 기출 JSON (검수 ACTIVE만 추천), mapping_db: 승준 자동연결 시스템 sqlite (승인된 문항–개념만 추천)
+    bank_paths: 서버 문제은행 v0.3 JSON 파일(들) (11/14). 주면 data.load_server_bank로 읽는다
+      classification: 기출 분류 결과 jsonl (정답률 없는 문항의 AI 난이도), use_candidates: 시험용 검수 전 후보 사용
     learner_store·learner_id: 학생 모델 (12_코드/learner, 선택). 둘 다 주면 평가로 숙달 갱신 → 첨삭 길이·설명 방식 지시
       → 첨삭 → 이력 문장 검사(C7·C8) → 오개념 이력 기록 → 저장. 빼면 지금과 똑같다 (personalization 없음)
     → {"results": [{"itemIndex", "itemLabel", "evaluationId", "status": COMPLETED|SKIPPED, "feedback": 07 또는 None,
@@ -306,7 +309,10 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
     import feedback as fb
     tr = pl.from_api_transcription(transcription)
     amap = _answer_map(answer_keys)
-    bank = fb_data.load_bank(bank_path, mapping_db)
+    if bank_paths:
+        bank = fb_data.load_server_bank(bank_paths, classification, mapping_db, use_candidates)
+    else:
+        bank = fb_data.load_bank(bank_path, mapping_db)
     client = client or pl.make_client()
     out = []
     for r in evaluation_results:

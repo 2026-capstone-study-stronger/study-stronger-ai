@@ -71,6 +71,57 @@ def load_bank(path=None, mapping_db=None) -> list:
     return bank
 
 
+def _read_questions(path) -> list:
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return raw if isinstance(raw, list) else raw.get("questions", [])
+
+
+def load_server_bank(paths, classification=None, mapping_db=None, use_candidates=None) -> list:
+    """서버 문제은행(v0.3 문항 JSON, 예: question_bank_all_2167의 두 파일)을 추천용 목록으로 읽는다 (11/14).
+    paths: 문항 JSON 파일 하나 또는 여러 개. sourceKey마다 최신 version만.
+    classification: 기출 분류 결과(classify/out/classification_results.jsonl). 문항에 aiDifficultyEstimate가 없으면 채운다.
+    mapping_db: 승준 자동연결 sqlite. 주면 승인(CONFIRMED)된 문항–개념만 쓴다 (운영 기본).
+    use_candidates: 시험용. True(또는 환경 변수 AI_LINK_USE_CANDIDATES=1)면 검수 전 AI 분류 후보(READY_FOR_REVIEW)도
+      추천 후보로 쓰고, 그 문항의 추천 이유에 '[검수 전 후보]'가 붙는다. 승인된 연결이 있으면 그것이 우선.
+    운영(use_candidates 아님): status ACTIVE이면서 (mapping_db를 주면) 승인된 문항만."""
+    import os
+    import link
+    if use_candidates is None:
+        use_candidates = os.environ.get("AI_LINK_USE_CANDIDATES") == "1"
+    latest = {}
+    for p in ([paths] if isinstance(paths, (str, Path)) else paths):
+        for q in _read_questions(p):
+            k = q["sourceKey"]
+            if k not in latest or (q.get("version") or 0) > (latest[k].get("version") or 0):
+                latest[k] = q
+    cls = {}
+    if classification:
+        for line in Path(classification).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                cls[r["sourceKey"]] = r
+    bank = []
+    for q in latest.values():
+        q = {**q, "typeCode": q.get("typeCode"), "misconceptionIds": q.get("misconceptionIds") or [],
+             "conceptCodes": list(q.get("conceptCodes") or [])}
+        r = cls.get(q["sourceKey"])
+        if r and not q.get("aiDifficultyEstimate") and r.get("aiDifficultyEstimate"):
+            q["aiDifficultyEstimate"] = r["aiDifficultyEstimate"]
+        if use_candidates and r and r.get("finalStatus") == "READY_FOR_REVIEW" and r.get("primaryConcept"):
+            q["candidateConcepts"] = [r["primaryConcept"]] + list(r.get("supportingConcepts") or [])
+        bank.append(q)
+    confirmed = link.confirmed_from_mapper(mapping_db) if mapping_db else {}
+    out = []
+    for q in bank:
+        if q["sourceKey"] in confirmed:
+            out.append({**q, "conceptCodes": confirmed[q["sourceKey"]]})
+        elif use_candidates and q.get("candidateConcepts"):
+            out.append({**q, "conceptCodes": q["candidateConcepts"], "_candidate": True})
+        elif not mapping_db and not use_candidates and q.get("status") == "ACTIVE":
+            out.append(q)
+    return out
+
+
 # --------------------------------------------------------------------------
 # 반례 검증: 오개념 사전의 claims는 팀이 쓴 SymPy 식 (AI 출력은 여기로 오지 않는다)
 # --------------------------------------------------------------------------
