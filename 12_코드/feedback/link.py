@@ -3,7 +3,7 @@
 규칙 (AI를 쓰지 않는다. 출처·정답률·등급은 모두 기출 DB 값 그대로)
   유사 기출 2~3개  같은 오개념 +3, 같은 개념 +2, 같은 유형 +1 → 2점 이상만.
                    점수 순, 같으면 목표 정답률에 가까운 순 (C: 0.6, B: 0.4, A: 0.25 → 틀렸을수록 쉬운 문제부터)
-  이전 개념        개념 그래프 prereq. 문항은 그 개념에서 가장 쉬운 것(정답률 높은 것)
+  이전 개념        개념 그래프 prereq. 문항은 그 개념에서 정답률 0.8에 가장 가까운 것 (쉬운 문제)
   다음 개념        개념 그래프 next. 문항은 정답률 0.3에 가장 가까운 것 (발전 문제)
   등급 수준        앱에 있는 기출을 풀었고(sourceKey가 DB에 있음) 정답률이 있을 때만. 맞혔을 때(A)만 표시
 """
@@ -77,7 +77,7 @@ def next_steps(bank, concept, exclude=()):
     if not node:
         return {"prereq": [], "next": []}
     out = {"prereq": [], "next": []}
-    for key, target, why in (("prereq", 0.9, "이전 개념 확인 (쉬운 문제)"), ("next", 0.3, "고치고 나면 풀 수 있는 발전 문제")):
+    for key, target, why in (("prereq", 0.8, "이전 개념 확인 (쉬운 문제)"), ("next", 0.3, "고치고 나면 풀 수 있는 발전 문제")):
         for c in node[key]:
             q = _pick(bank, c, target, exclude)
             out[key].append({"conceptCode": c, "name": names.get(c, c), "question": as_ref(q, why) if q else None})
