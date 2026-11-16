@@ -62,13 +62,21 @@
       "acceptedAnswers": [
         "3"
       ],
-      "explanation": "정답은 '3'이다. 개념 근거: n≥2인 정수에 대해 실수 범위에서 x^n=a를 만족하는 x를 구분한다. 짝수 n에서 a>0이면 두 실근, a=0이면 0, a<0이면 실근이 없다. 홀수 n에서는 모든 실수 a에 실근이 하나 있다. a≥0일 때 √a는 비음수인 제곱근이다.",
+      "explanation": "정답: 3. 개념 근거: n≥2인 정수에 대해 실수 범위에서 x^n=a를 만족하는 x를 구분한다. 짝수 n에서 a>0이면 두 실근, a=0이면 0, a<0이면 실근이 없다. 홀수 n에서는 모든 실수 a에 실근이 하나 있다. a≥0일 때 √a는 비음수인 제곱근이다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "3",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -140,12 +148,23 @@
         }
       ],
       "correctAnswer": "1",
-      "explanation": "정답은 '3'이다. 개념 근거: n≥2인 정수에 대해 실수 범위에서 x^n=a를 만족하는 x를 구분한다. 짝수 n에서 a>0이면 두 실근, a=0이면 0, a<0이면 실근이 없다. 홀수 n에서는 모든 실수 a에 실근이 하나 있다. a≥0일 때 √a는 비음수인 제곱근이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 3. 개념 근거: n≥2인 정수에 대해 실수 범위에서 x^n=a를 만족하는 x를 구분한다. 짝수 n에서 a>0이면 두 실근, a=0이면 0, a<0이면 실근이 없다. 홀수 n에서는 모든 실수 a에 실근이 하나 있다. a≥0일 때 √a는 비음수인 제곱근이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "3",
+        "distractors": [
+          "4",
+          "2",
+          "-3"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -209,11 +228,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '3'이다. 개념 근거: n≥2인 정수에 대해 실수 범위에서 x^n=a를 만족하는 x를 구분한다. 짝수 n에서 a>0이면 두 실근, a=0이면 0, a<0이면 실근이 없다. 홀수 n에서는 모든 실수 a에 실근이 하나 있다. a≥0일 때 √a는 비음수인 제곱근이다.",
+      "explanation": "참이다. 정답: 3. 개념 근거: n≥2인 정수에 대해 실수 범위에서 x^n=a를 만족하는 x를 구분한다. 짝수 n에서 a>0이면 두 실근, a=0이면 0, a<0이면 실근이 없다. 홀수 n에서는 모든 실수 a에 실근이 하나 있다. a≥0일 때 √a는 비음수인 제곱근이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -288,8 +312,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -348,13 +383,21 @@
       "acceptedAnswers": [
         "1"
       ],
-      "explanation": "정답은 '1'이다. 개념 근거: a>0에서 a^(m/n)=n제곱근(a^m)으로 지수법칙이 이어지게 확장한다. 실수 지수는 유리수 근삿값과 연속적인 변화로 이해한다. 양의 밑 a에 대해 a^(r+s)=a^r a^s, (a^r)^s=a^(rs). a^0=1, a^-r=1/a^r이다.",
+      "explanation": "정답: 1. 개념 근거: a>0에서 a^(m/n)=n제곱근(a^m)으로 지수법칙이 이어지게 확장한다. 실수 지수는 유리수 근삿값과 연속적인 변화로 이해한다. 양의 밑 a에 대해 a^(r+s)=a^r a^s, (a^r)^s=a^(rs). a^0=1, a^-r=1/a^r이다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -428,12 +471,23 @@
         }
       ],
       "correctAnswer": "4",
-      "explanation": "정답은 '1'이다. 개념 근거: a>0에서 a^(m/n)=n제곱근(a^m)으로 지수법칙이 이어지게 확장한다. 실수 지수는 유리수 근삿값과 연속적인 변화로 이해한다. 양의 밑 a에 대해 a^(r+s)=a^r a^s, (a^r)^s=a^(rs). a^0=1, a^-r=1/a^r이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 1. 개념 근거: a>0에서 a^(m/n)=n제곱근(a^m)으로 지수법칙이 이어지게 확장한다. 실수 지수는 유리수 근삿값과 연속적인 변화로 이해한다. 양의 밑 a에 대해 a^(r+s)=a^r a^s, (a^r)^s=a^(rs). a^0=1, a^-r=1/a^r이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1",
+        "distractors": [
+          "2",
+          "0",
+          "-1"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -499,11 +553,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '1'이다. 개념 근거: a>0에서 a^(m/n)=n제곱근(a^m)으로 지수법칙이 이어지게 확장한다. 실수 지수는 유리수 근삿값과 연속적인 변화로 이해한다. 양의 밑 a에 대해 a^(r+s)=a^r a^s, (a^r)^s=a^(rs). a^0=1, a^-r=1/a^r이다.",
+      "explanation": "거짓이다. 정답: 1. 개념 근거: a>0에서 a^(m/n)=n제곱근(a^m)으로 지수법칙이 이어지게 확장한다. 실수 지수는 유리수 근삿값과 연속적인 변화로 이해한다. 양의 밑 a에 대해 a^(r+s)=a^r a^s, (a^r)^s=a^(rs). a^0=1, a^-r=1/a^r이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -580,8 +639,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -638,13 +708,21 @@
       "acceptedAnswers": [
         "3"
       ],
-      "explanation": "정답은 '3'이다. 개념 근거: a>0,a≠1,x>0에서 log_a x=y ⇔ a^y=x. 곱은 로그의 합, 거듭제곱은 계수로 바뀐다. log_a x=ln x/ln a.",
+      "explanation": "정답: 3. 개념 근거: a>0,a≠1,x>0에서 log_a x=y ⇔ a^y=x. 곱은 로그의 합, 거듭제곱은 계수로 바뀐다. log_a x=ln x/ln a.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "3",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -700,11 +778,11 @@
       "options": [
         {
           "id": "1",
-          "text": "2"
+          "text": "-3"
         },
         {
           "id": "2",
-          "text": "-3"
+          "text": "4"
         },
         {
           "id": "3",
@@ -712,16 +790,27 @@
         },
         {
           "id": "4",
-          "text": "4"
+          "text": "2"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "정답은 '3'이다. 개념 근거: a>0,a≠1,x>0에서 log_a x=y ⇔ a^y=x. 곱은 로그의 합, 거듭제곱은 계수로 바뀐다. log_a x=ln x/ln a. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 3. 개념 근거: a>0,a≠1,x>0에서 log_a x=y ⇔ a^y=x. 곱은 로그의 합, 거듭제곱은 계수로 바뀐다. log_a x=ln x/ln a. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "3",
+        "distractors": [
+          "2",
+          "-3",
+          "4"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -785,11 +874,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '3'이다. 개념 근거: a>0,a≠1,x>0에서 log_a x=y ⇔ a^y=x. 곱은 로그의 합, 거듭제곱은 계수로 바뀐다. log_a x=ln x/ln a.",
+      "explanation": "참이다. 정답: 3. 개념 근거: a>0,a≠1,x>0에서 log_a x=y ⇔ a^y=x. 곱은 로그의 합, 거듭제곱은 계수로 바뀐다. log_a x=ln x/ln a.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -864,8 +958,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -922,13 +1027,21 @@
       "acceptedAnswers": [
         "10"
       ],
-      "explanation": "정답은 '10'이다. 개념 근거: 상용로그는 밑이 10인 로그이다. 10^k≤N<10^(k+1)이면 log N의 정수 부분으로 자릿수를 판단할 수 있다. 상황의 단위를 유지한다.",
+      "explanation": "정답: 10. 개념 근거: 상용로그는 밑이 10인 로그이다. 10^k≤N<10^(k+1)이면 log N의 정수 부분으로 자릿수를 판단할 수 있다. 상황의 단위를 유지한다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "10",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -984,7 +1097,7 @@
       "options": [
         {
           "id": "1",
-          "text": "-10"
+          "text": "9"
         },
         {
           "id": "2",
@@ -992,20 +1105,31 @@
         },
         {
           "id": "3",
-          "text": "11"
+          "text": "-10"
         },
         {
           "id": "4",
-          "text": "9"
+          "text": "11"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "정답은 '10'이다. 개념 근거: 상용로그는 밑이 10인 로그이다. 10^k≤N<10^(k+1)이면 log N의 정수 부분으로 자릿수를 판단할 수 있다. 상황의 단위를 유지한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 10. 개념 근거: 상용로그는 밑이 10인 로그이다. 10^k≤N<10^(k+1)이면 log N의 정수 부분으로 자릿수를 판단할 수 있다. 상황의 단위를 유지한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "10",
+        "distractors": [
+          "-10",
+          "11",
+          "9"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -1057,7 +1181,7 @@
       },
       "id": "MATH-2022-ALG-EXPLOG-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「상용로그의 밑은?」의 정답은 '11'이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「상용로그의 밑은?」의 정답은 '-10'이다.",
       "options": [
         {
           "id": "O",
@@ -1069,11 +1193,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '10'이다. 개념 근거: 상용로그는 밑이 10인 로그이다. 10^k≤N<10^(k+1)이면 log N의 정수 부분으로 자릿수를 판단할 수 있다. 상황의 단위를 유지한다.",
+      "explanation": "거짓이다. 정답: 10. 개념 근거: 상용로그는 밑이 10인 로그이다. 10^k≤N<10^(k+1)이면 log N의 정수 부분으로 자릿수를 판단할 수 있다. 상황의 단위를 유지한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -1148,8 +1277,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -1208,13 +1348,21 @@
       "acceptedAnswers": [
         "y=0"
       ],
-      "explanation": "정답은 'y=0'이다. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
+      "explanation": "정답: y=0. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "y=0",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -1288,12 +1436,23 @@
         }
       ],
       "correctAnswer": "1",
-      "explanation": "정답은 'y=0'이다. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: y=0. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "y=0",
+        "distractors": [
+          "x=0",
+          "y=1",
+          "y=-1"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -1359,11 +1518,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 'y=0'이다. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
+      "explanation": "참이다. 정답: y=0. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -1440,8 +1604,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -1500,13 +1675,21 @@
       "acceptedAnswers": [
         "x>0"
       ],
-      "explanation": "정답은 'x>0'이다. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
+      "explanation": "정답: x>0. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "x>0",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -1580,12 +1763,23 @@
         }
       ],
       "correctAnswer": "4",
-      "explanation": "정답은 'x>0'이다. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: x>0. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "x>0",
+        "distractors": [
+          "x≥0",
+          "x<0",
+          "x≤0"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -1651,11 +1845,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 'x>0'이다. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
+      "explanation": "거짓이다. 정답: x>0. 개념 근거: a>0,a≠1에서 y=a^x의 정의역은 실수 전체, 치역은 양수이다. 역함수 y=log_a x는 정의역이 양수, 치역은 실수 전체이다. a>1에서는 증가, 0<a<1에서는 감소한다. 두 그래프는 y=x에 대칭이며, 평행이동된 그래프의 점근선과 정의역도 바뀐다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -1732,8 +1931,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -1790,13 +2000,21 @@
       "acceptedAnswers": [
         "4"
       ],
-      "explanation": "정답은 '4'이다. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
+      "explanation": "정답: 4. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "4",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -1852,11 +2070,11 @@
       "options": [
         {
           "id": "1",
-          "text": "3"
+          "text": "-4"
         },
         {
           "id": "2",
-          "text": "-4"
+          "text": "5"
         },
         {
           "id": "3",
@@ -1864,16 +2082,27 @@
         },
         {
           "id": "4",
-          "text": "5"
+          "text": "3"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "정답은 '4'이다. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 4. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "4",
+        "distractors": [
+          "3",
+          "-4",
+          "5"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -1937,11 +2166,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '4'이다. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
+      "explanation": "참이다. 정답: 4. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -2016,8 +2250,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -2074,13 +2319,21 @@
       "acceptedAnswers": [
         "5"
       ],
-      "explanation": "정답은 '5'이다. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
+      "explanation": "정답: 5. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -2136,7 +2389,7 @@
       "options": [
         {
           "id": "1",
-          "text": "-5"
+          "text": "4"
         },
         {
           "id": "2",
@@ -2144,20 +2397,31 @@
         },
         {
           "id": "3",
-          "text": "6"
+          "text": "-5"
         },
         {
           "id": "4",
-          "text": "4"
+          "text": "6"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "정답은 '5'이다. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 5. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "5",
+        "distractors": [
+          "-5",
+          "6",
+          "4"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -2209,7 +2473,7 @@
       },
       "id": "MATH-2022-ALG-EXPLOG-008-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「log₂(x-1)=2의 해는?」의 정답은 '6'이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「log₂(x-1)=2의 해는?」의 정답은 '-5'이다.",
       "options": [
         {
           "id": "O",
@@ -2221,11 +2485,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '5'이다. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
+      "explanation": "거짓이다. 정답: 5. 개념 근거: 같은 밑으로 바꾸거나 치환하고 단조성을 사용한다. 로그식은 진수·밑 조건을 먼저 구하고, 최종 해와 교집합을 취한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -2300,8 +2569,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -2358,13 +2638,21 @@
       "acceptedAnswers": [
         "π"
       ],
-      "explanation": "정답은 'π'이다. 개념 근거: 180°=π rad이다. r>0, 0≤θ≤2π인 부채꼴에서 θ를 rad로 나타내면 호의 길이는 rθ, 넓이는 r²θ/2이다. 일반각의 방향·회전수와 길이를 구분한다. θ와 θ+2kπ(k는 정수)는 동경이 같다.",
+      "explanation": "정답: π. 개념 근거: 180°=π rad이다. r>0, 0≤θ≤2π인 부채꼴에서 θ를 rad로 나타내면 호의 길이는 rθ, 넓이는 r²θ/2이다. 일반각의 방향·회전수와 길이를 구분한다. θ와 θ+2kπ(k는 정수)는 동경이 같다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "π",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -2436,12 +2724,23 @@
         }
       ],
       "correctAnswer": "1",
-      "explanation": "정답은 'π'이다. 개념 근거: 180°=π rad이다. r>0, 0≤θ≤2π인 부채꼴에서 θ를 rad로 나타내면 호의 길이는 rθ, 넓이는 r²θ/2이다. 일반각의 방향·회전수와 길이를 구분한다. θ와 θ+2kπ(k는 정수)는 동경이 같다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: π. 개념 근거: 180°=π rad이다. r>0, 0≤θ≤2π인 부채꼴에서 θ를 rad로 나타내면 호의 길이는 rθ, 넓이는 r²θ/2이다. 일반각의 방향·회전수와 길이를 구분한다. θ와 θ+2kπ(k는 정수)는 동경이 같다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "π",
+        "distractors": [
+          "π/2",
+          "2π",
+          "3π"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -2505,11 +2804,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 'π'이다. 개념 근거: 180°=π rad이다. r>0, 0≤θ≤2π인 부채꼴에서 θ를 rad로 나타내면 호의 길이는 rθ, 넓이는 r²θ/2이다. 일반각의 방향·회전수와 길이를 구분한다. θ와 θ+2kπ(k는 정수)는 동경이 같다.",
+      "explanation": "참이다. 정답: π. 개념 근거: 180°=π rad이다. r>0, 0≤θ≤2π인 부채꼴에서 θ를 rad로 나타내면 호의 길이는 rθ, 넓이는 r²θ/2이다. 일반각의 방향·회전수와 길이를 구분한다. θ와 θ+2kπ(k는 정수)는 동경이 같다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -2584,8 +2888,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -2642,13 +2957,21 @@
       "acceptedAnswers": [
         "1"
       ],
-      "explanation": "정답은 '1'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
+      "explanation": "정답: 1. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -2720,12 +3043,23 @@
         }
       ],
       "correctAnswer": "4",
-      "explanation": "정답은 '1'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 1. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1",
+        "distractors": [
+          "2",
+          "0",
+          "-1"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -2789,11 +3123,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '1'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
+      "explanation": "거짓이다. 정답: 1. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -2868,8 +3207,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -2926,13 +3276,21 @@
       "acceptedAnswers": [
         "π"
       ],
-      "explanation": "정답은 'π'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
+      "explanation": "정답: π. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "π",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -2988,11 +3346,11 @@
       "options": [
         {
           "id": "1",
-          "text": "2π"
+          "text": "3π"
         },
         {
           "id": "2",
-          "text": "3π"
+          "text": "π/2"
         },
         {
           "id": "3",
@@ -3000,16 +3358,27 @@
         },
         {
           "id": "4",
-          "text": "π/2"
+          "text": "2π"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "정답은 'π'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: π. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "π",
+        "distractors": [
+          "2π",
+          "3π",
+          "π/2"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -3073,11 +3442,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 'π'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
+      "explanation": "참이다. 정답: π. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -3152,8 +3526,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -3210,13 +3595,21 @@
       "acceptedAnswers": [
         "0,π"
       ],
-      "explanation": "정답은 '0,π'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
+      "explanation": "정답: 0,π. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0,π",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -3272,7 +3665,7 @@
       "options": [
         {
           "id": "1",
-          "text": "π만"
+          "text": "0,2π"
         },
         {
           "id": "2",
@@ -3280,20 +3673,31 @@
         },
         {
           "id": "3",
-          "text": "π/2,3π/2"
+          "text": "π만"
         },
         {
           "id": "4",
-          "text": "0,2π"
+          "text": "π/2,3π/2"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "정답은 '0,π'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 0,π. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0,π",
+        "distractors": [
+          "π만",
+          "π/2,3π/2",
+          "0,2π"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -3345,7 +3749,7 @@
       },
       "id": "MATH-2022-ALG-TRIG-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「0≤x<2π에서 sin x=0의 해는?」의 정답은 'π/2,3π/2'이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「0≤x<2π에서 sin x=0의 해는?」의 정답은 'π만'이다.",
       "options": [
         {
           "id": "O",
@@ -3357,11 +3761,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '0,π'이다. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
+      "explanation": "거짓이다. 정답: 0,π. 개념 근거: 단위원에서 cosθ=x,sinθ=y, tanθ=sinθ/cosθ. sin²θ+cos²θ=1. sin·cos의 기본 주기는 2π, tan은 π이고 tan은 cosθ=0에서 정의되지 않는다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -3436,8 +3845,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -3494,13 +3914,21 @@
       "acceptedAnswers": [
         "2R"
       ],
-      "explanation": "정답은 '2R'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
+      "explanation": "정답: 2R. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "2R",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -3572,12 +4000,23 @@
         }
       ],
       "correctAnswer": "1",
-      "explanation": "정답은 '2R'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 2R. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "2R",
+        "distractors": [
+          "R",
+          "R/2",
+          "4R"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -3641,11 +4080,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '2R'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
+      "explanation": "참이다. 정답: 2R. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -3720,8 +4164,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -3778,13 +4233,21 @@
       "acceptedAnswers": [
         "1"
       ],
-      "explanation": "정답은 '1'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
+      "explanation": "정답: 1. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -3856,12 +4319,23 @@
         }
       ],
       "correctAnswer": "4",
-      "explanation": "정답은 '1'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 1. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1",
+        "distractors": [
+          "2",
+          "0",
+          "-1"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -3925,11 +4399,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '1'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
+      "explanation": "거짓이다. 정답: 1. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -4004,8 +4483,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -4062,13 +4552,21 @@
       "acceptedAnswers": [
         "5"
       ],
-      "explanation": "정답은 '5'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
+      "explanation": "정답: 5. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -4124,11 +4622,11 @@
       "options": [
         {
           "id": "1",
-          "text": "4"
+          "text": "-5"
         },
         {
           "id": "2",
-          "text": "-5"
+          "text": "6"
         },
         {
           "id": "3",
@@ -4136,16 +4634,27 @@
         },
         {
           "id": "4",
-          "text": "6"
+          "text": "4"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "정답은 '5'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 5. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "5",
+        "distractors": [
+          "4",
+          "-5",
+          "6"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -4209,11 +4718,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '5'이다. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
+      "explanation": "참이다. 정답: 5. 개념 근거: a/sin A=b/sin B=c/sin C=2R, a²=b²+c²-2bc cos A, 넓이=bc sin A/2. 변과 맞은편 각을 정확히 대응시킨다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -4288,8 +4802,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -4348,13 +4873,21 @@
       "acceptedAnswers": [
         "9"
       ],
-      "explanation": "정답은 '9'이다. 개념 근거: 수열은 자연수 순서에 따라 배열된 수들의 열로 이해한다. a_n은 n번째 항의 값이며 n 자체와 다르다. a_n=a_1+(n-1)d, S_n=n(a_1+a_n)/2. 차이가 일정한 이유와 앞뒤 항을 짝짓는 합의 원리를 설명한다.",
+      "explanation": "정답: 9. 개념 근거: 수열은 자연수 순서에 따라 배열된 수들의 열로 이해한다. a_n은 n번째 항의 값이며 n 자체와 다르다. a_n=a_1+(n-1)d, S_n=n(a_1+a_n)/2. 차이가 일정한 이유와 앞뒤 항을 짝짓는 합의 원리를 설명한다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "9",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -4412,7 +4945,7 @@
       "options": [
         {
           "id": "1",
-          "text": "-9"
+          "text": "8"
         },
         {
           "id": "2",
@@ -4420,20 +4953,31 @@
         },
         {
           "id": "3",
-          "text": "10"
+          "text": "-9"
         },
         {
           "id": "4",
-          "text": "8"
+          "text": "10"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "정답은 '9'이다. 개념 근거: 수열은 자연수 순서에 따라 배열된 수들의 열로 이해한다. a_n은 n번째 항의 값이며 n 자체와 다르다. a_n=a_1+(n-1)d, S_n=n(a_1+a_n)/2. 차이가 일정한 이유와 앞뒤 항을 짝짓는 합의 원리를 설명한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 9. 개념 근거: 수열은 자연수 순서에 따라 배열된 수들의 열로 이해한다. a_n은 n번째 항의 값이며 n 자체와 다르다. a_n=a_1+(n-1)d, S_n=n(a_1+a_n)/2. 차이가 일정한 이유와 앞뒤 항을 짝짓는 합의 원리를 설명한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "9",
+        "distractors": [
+          "-9",
+          "10",
+          "8"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -4487,7 +5031,7 @@
       },
       "id": "MATH-2022-ALG-SEQ-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「첫째항 3, 공차 2인 등차수열의 제4항은?」의 정답은 '10'이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「첫째항 3, 공차 2인 등차수열의 제4항은?」의 정답은 '-9'이다.",
       "options": [
         {
           "id": "O",
@@ -4499,11 +5043,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '9'이다. 개념 근거: 수열은 자연수 순서에 따라 배열된 수들의 열로 이해한다. a_n은 n번째 항의 값이며 n 자체와 다르다. a_n=a_1+(n-1)d, S_n=n(a_1+a_n)/2. 차이가 일정한 이유와 앞뒤 항을 짝짓는 합의 원리를 설명한다.",
+      "explanation": "거짓이다. 정답: 9. 개념 근거: 수열은 자연수 순서에 따라 배열된 수들의 열로 이해한다. a_n은 n번째 항의 값이며 n 자체와 다르다. a_n=a_1+(n-1)d, S_n=n(a_1+a_n)/2. 차이가 일정한 이유와 앞뒤 항을 짝짓는 합의 원리를 설명한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -4580,8 +5129,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -4638,13 +5198,21 @@
       "acceptedAnswers": [
         "18"
       ],
-      "explanation": "정답은 '18'이다. 개념 근거: a_n=a_1 r^(n-1). r≠1일 때 S_n=a_1(1-r^n)/(1-r), r=1이면 n a_1이다. 합의 식에서 r=1을 따로 다룬다.",
+      "explanation": "정답: 18. 개념 근거: a_n=a_1 r^(n-1). r≠1일 때 S_n=a_1(1-r^n)/(1-r), r=1이면 n a_1이다. 합의 식에서 r=1을 따로 다룬다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "18",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -4716,12 +5284,23 @@
         }
       ],
       "correctAnswer": "1",
-      "explanation": "정답은 '18'이다. 개념 근거: a_n=a_1 r^(n-1). r≠1일 때 S_n=a_1(1-r^n)/(1-r), r=1이면 n a_1이다. 합의 식에서 r=1을 따로 다룬다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 18. 개념 근거: a_n=a_1 r^(n-1). r≠1일 때 S_n=a_1(1-r^n)/(1-r), r=1이면 n a_1이다. 합의 식에서 r=1을 따로 다룬다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "18",
+        "distractors": [
+          "19",
+          "17",
+          "-18"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -4785,11 +5364,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '18'이다. 개념 근거: a_n=a_1 r^(n-1). r≠1일 때 S_n=a_1(1-r^n)/(1-r), r=1이면 n a_1이다. 합의 식에서 r=1을 따로 다룬다.",
+      "explanation": "참이다. 정답: 18. 개념 근거: a_n=a_1 r^(n-1). r≠1일 때 S_n=a_1(1-r^n)/(1-r), r=1이면 n a_1이다. 합의 식에서 r=1을 따로 다룬다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -4864,8 +5448,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -4924,13 +5519,21 @@
       "acceptedAnswers": [
         "10"
       ],
-      "explanation": "정답은 '10'이다. 개념 근거: Σ(a_k+b_k)=Σa_k+Σb_k, Σc=n c이다. 합의 시작·끝 첨자와 항의 개수를 확인하고 전개해 검산한다. Σk=n(n+1)/2 등을 활용하고 차로 쪼개 중간 항이 소거되는 구조를 찾는다. S_n과 a_n의 관계는 n=1을 분리한다.",
+      "explanation": "정답: 10. 개념 근거: Σ(a_k+b_k)=Σa_k+Σb_k, Σc=n c이다. 합의 시작·끝 첨자와 항의 개수를 확인하고 전개해 검산한다. Σk=n(n+1)/2 등을 활용하고 차로 쪼개 중간 항이 소거되는 구조를 찾는다. S_n과 a_n의 관계는 n=1을 분리한다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "10",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -5004,12 +5607,23 @@
         }
       ],
       "correctAnswer": "4",
-      "explanation": "정답은 '10'이다. 개념 근거: Σ(a_k+b_k)=Σa_k+Σb_k, Σc=n c이다. 합의 시작·끝 첨자와 항의 개수를 확인하고 전개해 검산한다. Σk=n(n+1)/2 등을 활용하고 차로 쪼개 중간 항이 소거되는 구조를 찾는다. S_n과 a_n의 관계는 n=1을 분리한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 10. 개념 근거: Σ(a_k+b_k)=Σa_k+Σb_k, Σc=n c이다. 합의 시작·끝 첨자와 항의 개수를 확인하고 전개해 검산한다. Σk=n(n+1)/2 등을 활용하고 차로 쪼개 중간 항이 소거되는 구조를 찾는다. S_n과 a_n의 관계는 n=1을 분리한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "10",
+        "distractors": [
+          "11",
+          "9",
+          "-10"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -5075,11 +5689,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '10'이다. 개념 근거: Σ(a_k+b_k)=Σa_k+Σb_k, Σc=n c이다. 합의 시작·끝 첨자와 항의 개수를 확인하고 전개해 검산한다. Σk=n(n+1)/2 등을 활용하고 차로 쪼개 중간 항이 소거되는 구조를 찾는다. S_n과 a_n의 관계는 n=1을 분리한다.",
+      "explanation": "거짓이다. 정답: 10. 개념 근거: Σ(a_k+b_k)=Σa_k+Σb_k, Σc=n c이다. 합의 시작·끝 첨자와 항의 개수를 확인하고 전개해 검산한다. Σk=n(n+1)/2 등을 활용하고 차로 쪼개 중간 항이 소거되는 구조를 찾는다. S_n과 a_n의 관계는 n=1을 분리한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -5156,8 +5775,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -5214,13 +5844,21 @@
       "acceptedAnswers": [
         "5"
       ],
-      "explanation": "정답은 '5'이다. 개념 근거: 첫 항 등 초기조건과 앞뒤 항의 관계를 함께 주어 수열을 정의한다. 초기조건 없이 점화식만으로 수열이 유일하다고 볼 수 없다.",
+      "explanation": "정답: 5. 개념 근거: 첫 항 등 초기조건과 앞뒤 항의 관계를 함께 주어 수열을 정의한다. 초기조건 없이 점화식만으로 수열이 유일하다고 볼 수 없다.",
       "grading": {
         "method": "INTEGER_EXACT",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -5276,11 +5914,11 @@
       "options": [
         {
           "id": "1",
-          "text": "4"
+          "text": "-5"
         },
         {
           "id": "2",
-          "text": "-5"
+          "text": "6"
         },
         {
           "id": "3",
@@ -5288,16 +5926,27 @@
         },
         {
           "id": "4",
-          "text": "6"
+          "text": "4"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "정답은 '5'이다. 개념 근거: 첫 항 등 초기조건과 앞뒤 항의 관계를 함께 주어 수열을 정의한다. 초기조건 없이 점화식만으로 수열이 유일하다고 볼 수 없다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 5. 개념 근거: 첫 항 등 초기조건과 앞뒤 항의 관계를 함께 주어 수열을 정의한다. 초기조건 없이 점화식만으로 수열이 유일하다고 볼 수 없다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "5",
+        "distractors": [
+          "4",
+          "-5",
+          "6"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -5361,11 +6010,16 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "참이다. 정답은 '5'이다. 개념 근거: 첫 항 등 초기조건과 앞뒤 항의 관계를 함께 주어 수열을 정의한다. 초기조건 없이 점화식만으로 수열이 유일하다고 볼 수 없다.",
+      "explanation": "참이다. 정답: 5. 개념 근거: 첫 항 등 초기조건과 앞뒤 항의 관계를 함께 주어 수열을 정의한다. 초기조건 없이 점화식만으로 수열이 유일하다고 볼 수 없다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -5440,8 +6094,19 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     },
     {
@@ -5498,13 +6163,21 @@
       "acceptedAnswers": [
         "시작 명제"
       ],
-      "explanation": "정답은 '시작 명제'이다. 개념 근거: 시작 자연수에서 성립함을 보이고, n=k에서 참이라는 가정으로 n=k+1을 도출한다. 몇 개의 수치 확인만으로 일반 명제가 증명되지는 않는다.",
+      "explanation": "정답: 시작 명제. 개념 근거: 시작 자연수에서 성립함을 보이고, n=k에서 참이라는 가정으로 n=k+1을 도출한다. 몇 개의 수치 확인만으로 일반 명제가 증명되지는 않는다.",
       "grading": {
         "method": "NORMALIZED_TEXT_OR_MANUAL",
         "fullScore": 1,
         "partialScore": 0,
         "normalization": "UNICODE_NFKC_AND_WHITESPACE",
         "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "시작 명제",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
       }
     },
     {
@@ -5560,7 +6233,7 @@
       "options": [
         {
           "id": "1",
-          "text": "반례"
+          "text": "귀납단계"
         },
         {
           "id": "2",
@@ -5568,20 +6241,31 @@
         },
         {
           "id": "3",
-          "text": "귀납가정"
+          "text": "반례"
         },
         {
           "id": "4",
-          "text": "귀납단계"
+          "text": "귀납가정"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "정답은 '시작 명제'이다. 개념 근거: 시작 자연수에서 성립함을 보이고, n=k에서 참이라는 가정으로 n=k+1을 도출한다. 몇 개의 수치 확인만으로 일반 명제가 증명되지는 않는다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
+      "explanation": "정답: 시작 명제. 개념 근거: 시작 자연수에서 성립함을 보이고, n=k에서 참이라는 가정으로 n=k+1을 도출한다. 몇 개의 수치 확인만으로 일반 명제가 증명되지는 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0,
         "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "시작 명제",
+        "distractors": [
+          "반례",
+          "귀납가정",
+          "귀납단계"
+        ],
+        "needsTeacherReview": true
       }
     },
     {
@@ -5633,7 +6317,7 @@
       },
       "id": "MATH-2022-ALG-SEQ-005-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「수학적 귀납법에서 첫 단계는 어떤 명제의 성립을 확인하는가?」의 정답은 '귀납가정'이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「수학적 귀납법에서 첫 단계는 어떤 명제의 성립을 확인하는가?」의 정답은 '반례'이다.",
       "options": [
         {
           "id": "O",
@@ -5645,11 +6329,16 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "거짓이다. 정답은 '시작 명제'이다. 개념 근거: 시작 자연수에서 성립함을 보이고, n=k에서 참이라는 가정으로 n=k+1을 도출한다. 몇 개의 수치 확인만으로 일반 명제가 증명되지는 않는다.",
+      "explanation": "거짓이다. 정답: 시작 명제. 개념 근거: 시작 자연수에서 성립함을 보이고, n=k에서 참이라는 가정으로 n=k+1을 도출한다. 몇 개의 수치 확인만으로 일반 명제가 증명되지는 않는다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
         "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
       }
     },
     {
@@ -5724,10 +6413,29 @@
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
-        "partialScore": "가중 루브릭 기반, 의미 단위 부분충족 시 부여",
-        "autoGradeWithoutAI": false
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
       }
     }
   ],
-  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved."
+  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved.",
+  "mathAudit": {
+    "date": "2026-11-16",
+    "scope": "120 short-answer independent mathematical keys; 120 4-option exact answers; 120 O/X assertions; 120 essay model/criteria topic reviews",
+    "reviewer": "ChatGPT automated + manual math inspection",
+    "humanExpertReviewed": false,
+    "reportedIssues": [],
+    "limitations": "강사/수학교육 전문가 검수 미실시; 외부 NCIC/EBS/KICE 개별 문항 직접 대조 아님; 의미형 동치·서술형 오개념 채점 정확도는 실측 전."
+  }
 }
