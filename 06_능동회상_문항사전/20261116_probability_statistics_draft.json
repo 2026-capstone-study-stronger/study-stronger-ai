@@ -4133,26 +4133,26 @@
       },
       "id": "MATH-2022-PROB-STAT-006-ES-01",
       "type": "ESSAY",
-      "prompt": "'표본평균과 모평균'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 표본의 표준편차와 표본평균의 표준오차 혼동",
-      "correctAnswer": "독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다. (대표 오류: 표본의 표준편차와 표본평균의 표준오차 혼동)",
+      "prompt": "'표본평균과 모평균'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산",
+      "correctAnswer": "동일한 모평균 μ, 모표준편차 σ인 모집단에서 크기 n의 독립 동일분포 표본을 뽑으면 표본평균 X̄의 기댓값은 μ, 표준편차는 σ/√n이다. 표본평균의 표준오차는 개별 관측값의 표준편차와 다르다. 대표 오개념: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산",
       "expectedPoints": [
         {
           "key": "CONCEPT",
           "weight": 0.3,
-          "description": "핵심 개념을 올바르게 제시: 표본평균의 분포, 표본비율의 분포, 표준오차"
+          "description": "표본평균과 모평균의 정확한 수학적 정의·개념을 밝힘"
         },
         {
           "key": "REASON",
           "weight": 0.5,
-          "description": "조건과 수학적 관계를 정확하게 서술: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다."
+          "description": "동일한 모평균 μ, 모표준편차 σ인 모집단에서 크기 n의 독립 동일분포 표본을 뽑으면 표본평균 X̄의 기댓값은 μ, 표준편차는 σ/√n이다. 표본평균의 표준오차는 개별 관측값의 표준편차와 다르다."
         },
         {
           "key": "MISCONCEPTION",
           "weight": 0.2,
-          "description": "다음 오개념을 명시적으로 교정: 표본의 표준편차와 표본평균의 표준오차 혼동"
+          "description": "오류를 정확히 구분·수정: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산"
         }
       ],
-      "explanation": "모범 설명: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.\n주의할 오개념: 표본의 표준편차와 표본평균의 표준오차 혼동",
+      "explanation": "모범 해설: 동일한 모평균 μ, 모표준편차 σ인 모집단에서 크기 n의 독립 동일분포 표본을 뽑으면 표본평균 X̄의 기댓값은 μ, 표준편차는 σ/√n이다. 표본평균의 표준오차는 개별 관측값의 표준편차와 다르다.\n오개념 주의: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산",
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
@@ -4168,7 +4168,7 @@
         "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
         "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
         "needsTeacherReview": true,
-        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+        "notes": "수학적 정의·조건·대표 오개념을 개념 단위에 맞게 별도 대조하고 개정함. 교사 검수 전."
       }
     },
     {
@@ -4452,26 +4452,26 @@
       },
       "id": "MATH-2022-PROB-STAT-007-ES-01",
       "type": "ESSAY",
-      "prompt": "'표본비율과 모비율'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 표본의 표준편차와 표본평균의 표준오차 혼동",
-      "correctAnswer": "독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다. (대표 오류: 표본의 표준편차와 표본평균의 표준오차 혼동)",
+      "prompt": "'표본비율과 모비율'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동",
+      "correctAnswer": "성공확률 p인 독립 베르누이 시행 n회의 성공비율 p̂는 E(p̂)=p, SD(p̂)=√(p(1−p)/n)을 만족한다. 비율과 성공 횟수를 구분하고 0≤p≤1 조건을 확인한다. 대표 오개념: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동",
       "expectedPoints": [
         {
           "key": "CONCEPT",
           "weight": 0.3,
-          "description": "핵심 개념을 올바르게 제시: 표본평균의 분포, 표본비율의 분포, 표준오차"
+          "description": "표본비율과 모비율의 정확한 수학적 정의·개념을 밝힘"
         },
         {
           "key": "REASON",
           "weight": 0.5,
-          "description": "조건과 수학적 관계를 정확하게 서술: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다."
+          "description": "성공확률 p인 독립 베르누이 시행 n회의 성공비율 p̂는 E(p̂)=p, SD(p̂)=√(p(1−p)/n)을 만족한다. 비율과 성공 횟수를 구분하고 0≤p≤1 조건을 확인한다."
         },
         {
           "key": "MISCONCEPTION",
           "weight": 0.2,
-          "description": "다음 오개념을 명시적으로 교정: 표본의 표준편차와 표본평균의 표준오차 혼동"
+          "description": "오류를 정확히 구분·수정: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동"
         }
       ],
-      "explanation": "모범 설명: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.\n주의할 오개념: 표본의 표준편차와 표본평균의 표준오차 혼동",
+      "explanation": "모범 해설: 성공확률 p인 독립 베르누이 시행 n회의 성공비율 p̂는 E(p̂)=p, SD(p̂)=√(p(1−p)/n)을 만족한다. 비율과 성공 횟수를 구분하고 0≤p≤1 조건을 확인한다.\n오개념 주의: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동",
       "grading": {
         "method": "SEMANTIC_AI_OR_TEACHER",
         "fullScore": 4,
@@ -4487,7 +4487,7 @@
         "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
         "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
         "needsTeacherReview": true,
-        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+        "notes": "수학적 정의·조건·대표 오개념을 개념 단위에 맞게 별도 대조하고 개정함. 교사 검수 전."
       }
     },
     {
@@ -4816,7 +4816,16 @@
     "scope": "120 short-answer independent mathematical keys; 120 4-option exact answers; 120 O/X assertions; 120 essay model/criteria topic reviews",
     "reviewer": "ChatGPT automated + manual math inspection",
     "humanExpertReviewed": false,
-    "reportedIssues": [],
+    "reportedIssues": [
+      {
+        "id": "MATH-2022-PROB-STAT-006-ES-01",
+        "kind": "ESSAY_TOPIC_ALIGNMENT_IMPROVED"
+      },
+      {
+        "id": "MATH-2022-PROB-STAT-007-ES-01",
+        "kind": "ESSAY_TOPIC_ALIGNMENT_IMPROVED"
+      }
+    ],
     "limitations": "강사/수학교육 전문가 검수 미실시; 외부 NCIC/EBS/KICE 개별 문항 직접 대조 아님; 의미형 동치·서술형 오개념 채점 정확도는 실측 전."
   }
 }
