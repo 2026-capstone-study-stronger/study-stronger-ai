@@ -27,7 +27,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -39,16 +39,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-001-SA-01",
       "type": "SHORT_ANSWER",
@@ -85,7 +90,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -97,44 +102,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-001-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '평면의 두 점 사이 거리'을 직접 설명하는 것은?",
+      "prompt": "(0,0)과 (3,4) 사이의 거리는?",
       "options": [
         {
           "id": "1",
-          "text": "AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다."
+          "text": "5"
         },
         {
           "id": "2",
-          "text": "원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다."
+          "text": "6"
         },
         {
           "id": "3",
-          "text": "벤 다이어그램이나 원소의 조건으로 연산을 설명한다."
+          "text": "4"
         },
         {
           "id": "4",
-          "text": "명제는 참·거짓을 판정할 수 있는 문장이다."
+          "text": "-5"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '5'이다. 개념 근거: AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 두 점의 거리는 좌표 차의 제곱합의 제곱근으로 검산할 수 있다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -156,7 +167,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -168,20 +179,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「(0,0)과 (3,4) 사이의 거리는?」의 정답은 '5'이다.",
       "options": [
         {
           "id": "O",
@@ -193,7 +209,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 두 점의 거리는 좌표 차의 제곱합의 제곱근으로 검산할 수 있다.",
+      "explanation": "참이다. 정답은 '5'이다. 개념 근거: AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 두 점의 거리는 좌표 차의 제곱합의 제곱근으로 검산할 수 있다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -219,7 +235,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -231,16 +247,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-001-ES-01",
       "type": "ESSAY",
@@ -290,7 +311,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -302,16 +323,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-002-SA-01",
       "type": "SHORT_ANSWER",
@@ -348,7 +374,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -360,44 +386,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-002-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '선분의 내분'을 직접 설명하는 것은?",
+      "prompt": "(0,0)과 (6,0)을 1:2로 내분하는 점의 x좌표는?",
       "options": [
         {
           "id": "1",
-          "text": "정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다."
+          "text": "3"
         },
         {
           "id": "2",
-          "text": "(f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다."
+          "text": "1"
         },
         {
           "id": "3",
-          "text": "일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다."
+          "text": "-2"
         },
         {
           "id": "4",
-          "text": "AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다."
+          "text": "2"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '2'이다. 개념 근거: AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 두 점의 거리는 좌표 차의 제곱합의 제곱근으로 검산할 수 있다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -419,7 +451,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -431,20 +463,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-002-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 가중치를 같은 쪽 점에 붙여 내분비 반대로 적용",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「(0,0)과 (6,0)을 1:2로 내분하는 점의 x좌표는?」의 정답은 '3'이다.",
       "options": [
         {
           "id": "O",
@@ -456,7 +493,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 가중치를 같은 쪽 점에 붙여 내분비 반대로 적용. 교정 기준: AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 두 점의 거리는 좌표 차의 제곱합의 제곱근으로 검산할 수 있다.",
+      "explanation": "거짓이다. 정답은 '2'이다. 개념 근거: AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다. 두 점의 거리는 좌표 차의 제곱합의 제곱근으로 검산할 수 있다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -482,7 +519,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-01"
           ],
@@ -494,16 +531,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-002-ES-01",
       "type": "ESSAY",
@@ -553,7 +595,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-02"
           ],
@@ -565,16 +607,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-003-SA-01",
       "type": "SHORT_ANSWER",
@@ -611,7 +658,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-02"
           ],
@@ -623,44 +670,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-003-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '직선의 방정식과 위치 관계'을 직접 설명하는 것은?",
+      "prompt": "기울기 2이고 원점을 지나는 직선의 방정식은?",
       "options": [
         {
           "id": "1",
-          "text": "p→q의 역은 q→p, 대우는 ¬q→¬p이다."
+          "text": "y=-2x"
         },
         {
           "id": "2",
-          "text": "p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다."
+          "text": "y=2x+1"
         },
         {
           "id": "3",
-          "text": "기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다."
+          "text": "y=2x"
         },
         {
           "id": "4",
-          "text": "명제는 참·거짓을 판정할 수 있는 문장이다."
+          "text": "y=x+2"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. 기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'y=2x'이다. 개념 근거: 기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다. 수직선·수평선 등 기울기가 없는 경우는 일반형이나 방향으로 판단한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -682,7 +735,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-02"
           ],
@@ -694,20 +747,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-003-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「기울기 2이고 원점을 지나는 직선의 방정식은?」의 정답은 'y=2x'이다.",
       "options": [
         {
           "id": "O",
@@ -719,7 +777,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다. 수직선·수평선 등 기울기가 없는 경우는 일반형이나 방향으로 판단한다.",
+      "explanation": "참이다. 정답은 'y=2x'이다. 개념 근거: 기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다. 수직선·수평선 등 기울기가 없는 경우는 일반형이나 방향으로 판단한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -745,7 +803,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-02"
           ],
@@ -757,16 +815,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-003-ES-01",
       "type": "ESSAY",
@@ -816,7 +879,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-03"
           ],
@@ -828,16 +891,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-004-SA-01",
       "type": "SHORT_ANSWER",
@@ -874,7 +942,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-03"
           ],
@@ -886,44 +954,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-004-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '점과 직선 사이 거리'을 직접 설명하는 것은?",
+      "prompt": "원점과 3x+4y-10=0 사이의 거리는?",
       "options": [
         {
           "id": "1",
-          "text": "a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다."
+          "text": "-2"
         },
         {
           "id": "2",
-          "text": "점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다."
+          "text": "2"
         },
         {
           "id": "3",
-          "text": "일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다."
+          "text": "3"
         },
         {
           "id": "4",
-          "text": "y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다."
+          "text": "1"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "2번. 점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '2'이다. 개념 근거: 점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -945,7 +1019,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-03"
           ],
@@ -957,20 +1031,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 분자 절댓값 또는 분모의 제곱근 누락",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「원점과 3x+4y-10=0 사이의 거리는?」의 정답은 '3'이다.",
       "options": [
         {
           "id": "O",
@@ -982,7 +1061,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 분자 절댓값 또는 분모의 제곱근 누락. 교정 기준: 점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다.",
+      "explanation": "거짓이다. 정답은 '2'이다. 개념 근거: 점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1008,7 +1087,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-03"
           ],
@@ -1020,16 +1099,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-004-ES-01",
       "type": "ESSAY",
@@ -1079,7 +1163,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-04",
             "10공수2-01-05"
@@ -1093,16 +1177,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-005-SA-01",
       "type": "SHORT_ANSWER",
@@ -1139,7 +1228,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-04",
             "10공수2-01-05"
@@ -1153,44 +1242,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-005-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '원의 방정식과 직선'을 직접 설명하는 것은?",
+      "prompt": "원 x²+y²=25의 반지름은?",
       "options": [
         {
           "id": "1",
-          "text": "중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다."
+          "text": "5"
         },
         {
           "id": "2",
-          "text": "p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다."
+          "text": "6"
         },
         {
           "id": "3",
-          "text": "대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다."
+          "text": "4"
         },
         {
           "id": "4",
-          "text": "정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다."
+          "text": "-5"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. 중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '5'이다. 개념 근거: 중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다. 일반형을 완전제곱하여 중심과 반지름을 확인한다. 중심과 직선의 거리 d를 반지름 r과 비교한다. d<r은 두 교점, d=r은 접함, d>r은 교점 없음이다. 연립식의 판별식 풀이도 인정한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -1212,7 +1307,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-04",
             "10공수2-01-05"
@@ -1226,20 +1321,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-005-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「원 x²+y²=25의 반지름은?」의 정답은 '5'이다.",
       "options": [
         {
           "id": "O",
@@ -1251,7 +1351,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다. 일반형을 완전제곱하여 중심과 반지름을 확인한다. 중심과 직선의 거리 d를 반지름 r과 비교한다. d<r은 두 교점, d=r은 접함, d>r은 교점 없음이다. 연립식의 판별식 풀이도 인정한다.",
+      "explanation": "참이다. 정답은 '5'이다. 개념 근거: 중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다. 일반형을 완전제곱하여 중심과 반지름을 확인한다. 중심과 직선의 거리 d를 반지름 r과 비교한다. d<r은 두 교점, d=r은 접함, d>r은 교점 없음이다. 연립식의 판별식 풀이도 인정한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1277,7 +1377,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-04",
             "10공수2-01-05"
@@ -1291,16 +1391,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-005-ES-01",
       "type": "ESSAY",
@@ -1350,7 +1455,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-06",
             "10공수2-01-07"
@@ -1364,16 +1469,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-006-SA-01",
       "type": "SHORT_ANSWER",
@@ -1410,7 +1520,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-06",
             "10공수2-01-07"
@@ -1424,44 +1534,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-006-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '평행이동과 대칭이동'을 직접 설명하는 것은?",
+      "prompt": "점 (1,2)를 x축 대칭이동한 점은?",
       "options": [
         {
           "id": "1",
-          "text": "a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다."
+          "text": "(1,2)"
         },
         {
           "id": "2",
-          "text": "원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다."
+          "text": "(-1,2)"
         },
         {
           "id": "3",
-          "text": "벤 다이어그램이나 원소의 조건으로 연산을 설명한다."
+          "text": "(-1,-2)"
         },
         {
           "id": "4",
-          "text": "점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다."
+          "text": "(1,-2)"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. 점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '(1,-2)'이다. 개념 근거: 점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다. 점의 이동과 식의 대입 부호를 구분한다. x축은 (x,-y), y축은 (-x,y), 원점은 (-x,-y), y=x 대칭은 (y,x)로 바뀐다. 점과 도형의 식을 함께 확인한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -1483,7 +1599,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-06",
             "10공수2-01-07"
@@ -1497,20 +1613,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-006-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 식에서도 좌표와 같은 부호로 대입 / 원점대칭과 y=x 대칭 혼동",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「점 (1,2)를 x축 대칭이동한 점은?」의 정답은 '(1,2)'이다.",
       "options": [
         {
           "id": "O",
@@ -1522,7 +1643,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 식에서도 좌표와 같은 부호로 대입 / 원점대칭과 y=x 대칭 혼동. 교정 기준: 점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다. 점의 이동과 식의 대입 부호를 구분한다. x축은 (x,-y), y축은 (-x,y), 원점은 (-x,-y), y=x 대칭은 (y,x)로 바뀐다. 점과 도형의 식을 함께 확인한다.",
+      "explanation": "거짓이다. 정답은 '(1,-2)'이다. 개념 근거: 점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다. 점의 이동과 식의 대입 부호를 구분한다. x축은 (x,-y), y축은 (-x,y), 원점은 (-x,-y), y=x 대칭은 (y,x)로 바뀐다. 점과 도형의 식을 함께 확인한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1548,7 +1669,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-01-06",
             "10공수2-01-07"
@@ -1562,16 +1683,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-COORD-006-ES-01",
       "type": "ESSAY",
@@ -1621,7 +1747,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-01",
             "10공수2-02-02"
@@ -1635,16 +1761,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-001-SA-01",
       "type": "SHORT_ANSWER",
@@ -1681,7 +1812,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-01",
             "10공수2-02-02"
@@ -1695,44 +1826,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-001-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '집합의 표현과 포함 관계'을 직접 설명하는 것은?",
+      "prompt": "A={1,2}, B={1,2,3}이면 A와 B의 포함관계는?",
       "options": [
         {
           "id": "1",
-          "text": "(f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다."
+          "text": "B⊂A"
         },
         {
           "id": "2",
-          "text": "일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다."
+          "text": "A∩B=∅"
         },
         {
           "id": "3",
-          "text": "원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다."
+          "text": "A⊂B"
         },
         {
           "id": "4",
-          "text": "정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다."
+          "text": "A=B"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. 원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'A⊂B'이다. 개념 근거: 원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다. x∈A는 원소 관계, A⊆B는 집합 사이 포함 관계이다. A의 모든 원소가 B에 속하면 A⊆B. A=B는 양방향 포함으로 보일 수 있다. 공집합은 모든 집합의 부분집합이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -1754,7 +1891,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-01",
             "10공수2-02-02"
@@ -1768,20 +1905,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「A={1,2}, B={1,2,3}이면 A와 B의 포함관계는?」의 정답은 'A⊂B'이다.",
       "options": [
         {
           "id": "O",
@@ -1793,7 +1935,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다. x∈A는 원소 관계, A⊆B는 집합 사이 포함 관계이다. A의 모든 원소가 B에 속하면 A⊆B. A=B는 양방향 포함으로 보일 수 있다. 공집합은 모든 집합의 부분집합이다.",
+      "explanation": "참이다. 정답은 'A⊂B'이다. 개념 근거: 원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다. x∈A는 원소 관계, A⊆B는 집합 사이 포함 관계이다. A의 모든 원소가 B에 속하면 A⊆B. A=B는 양방향 포함으로 보일 수 있다. 공집합은 모든 집합의 부분집합이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1819,7 +1961,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-01",
             "10공수2-02-02"
@@ -1833,16 +1975,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-001-ES-01",
       "type": "ESSAY",
@@ -1892,7 +2039,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-03"
           ],
@@ -1904,16 +2051,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-002-SA-01",
       "type": "SHORT_ANSWER",
@@ -1950,7 +2102,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-03"
           ],
@@ -1962,44 +2114,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-002-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '집합의 연산'을 직접 설명하는 것은?",
+      "prompt": "A={1,2,3}, B={3,4}일 때 교집합은?",
       "options": [
         {
           "id": "1",
-          "text": "점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다."
+          "text": "∅"
         },
         {
           "id": "2",
-          "text": "벤 다이어그램이나 원소의 조건으로 연산을 설명한다."
+          "text": "{3}"
         },
         {
           "id": "3",
-          "text": "AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다."
+          "text": "{1,2}"
         },
         {
           "id": "4",
-          "text": "기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다."
+          "text": "{3,4}"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "2번. 벤 다이어그램이나 원소의 조건으로 연산을 설명한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '{3}'이다. 개념 근거: 벤 다이어그램이나 원소의 조건으로 연산을 설명한다. (A∪B)^c=A^c∩B^c, (A∩B)^c=A^c∪B^c이며 여집합에는 전체집합이 필요하다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2021,7 +2179,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-03"
           ],
@@ -2033,20 +2191,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-002-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 차집합의 순서 무시, 드모르간에서 연산을 바꾸지 않음",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「A={1,2,3}, B={3,4}일 때 교집합은?」의 정답은 '{1,2}'이다.",
       "options": [
         {
           "id": "O",
@@ -2058,7 +2221,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 차집합의 순서 무시, 드모르간에서 연산을 바꾸지 않음. 교정 기준: 벤 다이어그램이나 원소의 조건으로 연산을 설명한다. (A∪B)^c=A^c∩B^c, (A∩B)^c=A^c∪B^c이며 여집합에는 전체집합이 필요하다.",
+      "explanation": "거짓이다. 정답은 '{3}'이다. 개념 근거: 벤 다이어그램이나 원소의 조건으로 연산을 설명한다. (A∪B)^c=A^c∩B^c, (A∩B)^c=A^c∪B^c이며 여집합에는 전체집합이 필요하다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2084,7 +2247,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-03"
           ],
@@ -2096,16 +2259,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-002-ES-01",
       "type": "ESSAY",
@@ -2155,7 +2323,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-04"
           ],
@@ -2167,16 +2335,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-003-SA-01",
       "type": "SHORT_ANSWER",
@@ -2213,7 +2386,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-04"
           ],
@@ -2225,44 +2398,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-003-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '명제와 조건'을 직접 설명하는 것은?",
+      "prompt": "명제 'x>2이면 x>0이다'의 참거짓은?",
       "options": [
         {
           "id": "1",
-          "text": "명제는 참·거짓을 판정할 수 있는 문장이다."
+          "text": "참"
         },
         {
           "id": "2",
-          "text": "(f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다."
+          "text": "거짓"
         },
         {
           "id": "3",
-          "text": "일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다."
+          "text": "판정 불가"
         },
         {
           "id": "4",
-          "text": "y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다."
+          "text": "조건에 따라 다름"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. 명제는 참·거짓을 판정할 수 있는 문장이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '참'이다. 개념 근거: 명제는 참·거짓을 판정할 수 있는 문장이다. 모든 x의 명제를 부정하면 어떤 x의 반례 존재로 바뀐다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2284,7 +2463,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-04"
           ],
@@ -2296,20 +2475,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-003-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 명제는 참·거짓을 판정할 수 있는 문장이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「명제 'x>2이면 x>0이다'의 참거짓은?」의 정답은 '참'이다.",
       "options": [
         {
           "id": "O",
@@ -2321,7 +2505,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 명제는 참·거짓을 판정할 수 있는 문장이다. 모든 x의 명제를 부정하면 어떤 x의 반례 존재로 바뀐다.",
+      "explanation": "참이다. 정답은 '참'이다. 개념 근거: 명제는 참·거짓을 판정할 수 있는 문장이다. 모든 x의 명제를 부정하면 어떤 x의 반례 존재로 바뀐다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2347,7 +2531,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-04"
           ],
@@ -2359,16 +2543,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-003-ES-01",
       "type": "ESSAY",
@@ -2418,7 +2607,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-05"
           ],
@@ -2430,16 +2619,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-004-SA-01",
       "type": "SHORT_ANSWER",
@@ -2476,7 +2670,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-05"
           ],
@@ -2488,44 +2682,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-004-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '역과 대우'을 직접 설명하는 것은?",
+      "prompt": "'p이면 q이다'의 대우를 말로 쓰시오.",
       "options": [
         {
           "id": "1",
-          "text": "점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다."
+          "text": "p가 아니면 q가 아니다"
         },
         {
           "id": "2",
-          "text": "중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다."
+          "text": "q이면 p이다"
         },
         {
           "id": "3",
-          "text": "점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다."
+          "text": "p이면 q가 아니다"
         },
         {
           "id": "4",
-          "text": "p→q의 역은 q→p, 대우는 ¬q→¬p이다."
+          "text": "q가 아니면 p가 아니다"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. p→q의 역은 q→p, 대우는 ¬q→¬p이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'q가 아니면 p가 아니다'이다. 개념 근거: p→q의 역은 q→p, 대우는 ¬q→¬p이다. 원명제와 대우는 동치지만 역이 항상 동치는 아니다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2547,7 +2747,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-05"
           ],
@@ -2559,20 +2759,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 역과 대우를 같은 명제로 취급",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「'p이면 q이다'의 대우를 말로 쓰시오.」의 정답은 'p가 아니면 q가 아니다'이다.",
       "options": [
         {
           "id": "O",
@@ -2584,7 +2789,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 역과 대우를 같은 명제로 취급. 교정 기준: p→q의 역은 q→p, 대우는 ¬q→¬p이다. 원명제와 대우는 동치지만 역이 항상 동치는 아니다.",
+      "explanation": "거짓이다. 정답은 'q가 아니면 p가 아니다'이다. 개념 근거: p→q의 역은 q→p, 대우는 ¬q→¬p이다. 원명제와 대우는 동치지만 역이 항상 동치는 아니다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2610,7 +2815,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-05"
           ],
@@ -2622,16 +2827,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-004-ES-01",
       "type": "ESSAY",
@@ -2681,7 +2891,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-06"
           ],
@@ -2693,16 +2903,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-005-SA-01",
       "type": "SHORT_ANSWER",
@@ -2739,7 +2954,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-06"
           ],
@@ -2751,44 +2966,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-005-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '필요조건과 충분조건'을 직접 설명하는 것은?",
+      "prompt": "정수 n이 6의 배수인 것은 3의 배수이기 위한 어떤 조건인가?",
       "options": [
         {
           "id": "1",
-          "text": "a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다."
+          "text": "필요충분조건"
         },
         {
           "id": "2",
-          "text": "AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다."
+          "text": "독립조건"
         },
         {
           "id": "3",
-          "text": "p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다."
+          "text": "충분조건"
         },
         {
           "id": "4",
-          "text": "y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다."
+          "text": "필요조건"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '충분조건'이다. 개념 근거: p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다. 진리집합 P⊆Q로 확인할 수 있다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2810,7 +3031,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-06"
           ],
@@ -2822,20 +3043,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-005-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「정수 n이 6의 배수인 것은 3의 배수이기 위한 어떤 조건인가?」의 정답은 '충분조건'이다.",
       "options": [
         {
           "id": "O",
@@ -2847,7 +3073,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다. 진리집합 P⊆Q로 확인할 수 있다.",
+      "explanation": "참이다. 정답은 '충분조건'이다. 개념 근거: p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다. 진리집합 P⊆Q로 확인할 수 있다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2873,7 +3099,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-06"
           ],
@@ -2885,16 +3111,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-005-ES-01",
       "type": "ESSAY",
@@ -2944,7 +3175,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-07",
             "10공수2-02-08"
@@ -2958,16 +3189,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-006-SA-01",
       "type": "SHORT_ANSWER",
@@ -3004,7 +3240,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-07",
             "10공수2-02-08"
@@ -3018,44 +3254,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-006-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '명제의 증명과 절대부등식'을 직접 설명하는 것은?",
+      "prompt": "실수 x의 제곱이 항상 0 이상이라는 성질을 무엇이라 표현하는가?",
       "options": [
         {
           "id": "1",
-          "text": "(f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다."
+          "text": "모든 실수 x에 대하여 x²>0"
         },
         {
           "id": "2",
-          "text": "대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다."
+          "text": "제곱의 비음수성"
         },
         {
           "id": "3",
-          "text": "점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다."
+          "text": "실수의 제곱은 항상 음수"
         },
         {
           "id": "4",
-          "text": "정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다."
+          "text": "모든 실수 x에 대하여 x²=x"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "2번. 대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '제곱의 비음수성'이다. 개념 근거: 대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다. 가정과 모순 지점을 구체적으로 쓴다. 정의된 모든 값에서 성립하는 부등식을 증명한다. a,b≥0이면 a+b≥2√(ab), 등호는 a=b일 때이다. 제곱의 비음수성 등 다른 증명도 인정한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -3077,7 +3319,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-07",
             "10공수2-02-08"
@@ -3091,20 +3333,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-006-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 결론을 이미 참이라 가정하는 순환 논증 / a,b의 비음수 조건이나 등호 성립 조건 누락",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「실수 x의 제곱이 항상 0 이상이라는 성질을 무엇이라 표현하는가?」의 정답은 '실수의 제곱은 항상 음수'이다.",
       "options": [
         {
           "id": "O",
@@ -3116,7 +3363,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 결론을 이미 참이라 가정하는 순환 논증 / a,b의 비음수 조건이나 등호 성립 조건 누락. 교정 기준: 대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다. 가정과 모순 지점을 구체적으로 쓴다. 정의된 모든 값에서 성립하는 부등식을 증명한다. a,b≥0이면 a+b≥2√(ab), 등호는 a=b일 때이다. 제곱의 비음수성 등 다른 증명도 인정한다.",
+      "explanation": "거짓이다. 정답은 '제곱의 비음수성'이다. 개념 근거: 대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다. 가정과 모순 지점을 구체적으로 쓴다. 정의된 모든 값에서 성립하는 부등식을 증명한다. a,b≥0이면 a+b≥2√(ab), 등호는 a=b일 때이다. 제곱의 비음수성 등 다른 증명도 인정한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -3142,7 +3389,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-02-07",
             "10공수2-02-08"
@@ -3156,16 +3403,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-SET-006-ES-01",
       "type": "ESSAY",
@@ -3215,7 +3467,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3227,16 +3479,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-001-SA-01",
       "type": "SHORT_ANSWER",
@@ -3273,7 +3530,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3285,44 +3542,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-001-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '함수의 뜻과 대응'을 직접 설명하는 것은?",
+      "prompt": "함수 f:A→B에서 집합 A를 무엇이라 부르는가?",
       "options": [
         {
           "id": "1",
-          "text": "정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다."
+          "text": "정의역"
         },
         {
           "id": "2",
-          "text": "AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다."
+          "text": "치역"
         },
         {
           "id": "3",
-          "text": "기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다."
+          "text": "공역"
         },
         {
           "id": "4",
-          "text": "점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다."
+          "text": "함숫값"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '정의역'이다. 개념 근거: 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 치역은 실제 함숫값들의 집합이며 공역과 같지 않을 수 있다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -3344,7 +3607,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3356,20 +3619,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「함수 f:A→B에서 집합 A를 무엇이라 부르는가?」의 정답은 '정의역'이다.",
       "options": [
         {
           "id": "O",
@@ -3381,7 +3649,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 치역은 실제 함숫값들의 집합이며 공역과 같지 않을 수 있다.",
+      "explanation": "참이다. 정답은 '정의역'이다. 개념 근거: 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 치역은 실제 함숫값들의 집합이며 공역과 같지 않을 수 있다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -3407,7 +3675,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3419,16 +3687,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-001-ES-01",
       "type": "ESSAY",
@@ -3478,7 +3751,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3490,16 +3763,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-002-SA-01",
       "type": "SHORT_ANSWER",
@@ -3536,7 +3814,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3548,44 +3826,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-002-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '함수의 그래프'을 직접 설명하는 것은?",
+      "prompt": "y=x²의 그래프가 대칭인 축은?",
       "options": [
         {
           "id": "1",
-          "text": "벤 다이어그램이나 원소의 조건으로 연산을 설명한다."
+          "text": "x축"
         },
         {
           "id": "2",
-          "text": "명제는 참·거짓을 판정할 수 있는 문장이다."
+          "text": "원점"
         },
         {
           "id": "3",
-          "text": "p→q의 역은 q→p, 대우는 ¬q→¬p이다."
+          "text": "직선 y=x"
         },
         {
           "id": "4",
-          "text": "정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다."
+          "text": "y축"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'y축'이다. 개념 근거: 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 치역은 실제 함숫값들의 집합이며 공역과 같지 않을 수 있다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -3607,7 +3891,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3619,20 +3903,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-002-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 하나의 입력에 여러 출력 허용, 공역과 치역 동일시",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y=x²의 그래프가 대칭인 축은?」의 정답은 'x축'이다.",
       "options": [
         {
           "id": "O",
@@ -3644,7 +3933,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 하나의 입력에 여러 출력 허용, 공역과 치역 동일시. 교정 기준: 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 치역은 실제 함숫값들의 집합이며 공역과 같지 않을 수 있다.",
+      "explanation": "거짓이다. 정답은 'y축'이다. 개념 근거: 정의역의 각 원소에 공역의 원소가 정확히 하나 대응해야 함수이다. 치역은 실제 함숫값들의 집합이며 공역과 같지 않을 수 있다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -3670,7 +3959,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-01"
           ],
@@ -3682,16 +3971,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-002-ES-01",
       "type": "ESSAY",
@@ -3741,7 +4035,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-02"
           ],
@@ -3753,16 +4047,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-003-SA-01",
       "type": "SHORT_ANSWER",
@@ -3799,7 +4098,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-02"
           ],
@@ -3811,44 +4110,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-003-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '합성함수'을 직접 설명하는 것은?",
+      "prompt": "f(x)=x+1, g(x)=2x일 때 (f∘g)(2)는?",
       "options": [
         {
           "id": "1",
-          "text": "점 (x0,y0)와 ax+by+c=0의 거리는 |ax0+by0+c|/√(a²+b²), (a,b)≠(0,0). 거리에는 절댓값이 필요하다."
+          "text": "4"
         },
         {
           "id": "2",
-          "text": "중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다."
+          "text": "-5"
         },
         {
           "id": "3",
-          "text": "(f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다."
+          "text": "5"
         },
         {
           "id": "4",
-          "text": "기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다."
+          "text": "6"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. (f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '5'이다. 개념 근거:  (f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다. 일반적으로 합성 순서는 바꿀 수 없다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -3870,7 +4175,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-02"
           ],
@@ -3882,20 +4187,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-003-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. (f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「f(x)=x+1, g(x)=2x일 때 (f∘g)(2)는?」의 정답은 '5'이다.",
       "options": [
         {
           "id": "O",
@@ -3907,7 +4217,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다.  (f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다. 일반적으로 합성 순서는 바꿀 수 없다.",
+      "explanation": "참이다. 정답은 '5'이다. 개념 근거:  (f∘g)(x)=f(g(x)). x가 g의 정의역에 있고 g(x)가 f의 정의역에 속해야 한다. 일반적으로 합성 순서는 바꿀 수 없다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -3933,7 +4243,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-02"
           ],
@@ -3945,16 +4255,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-003-ES-01",
       "type": "ESSAY",
@@ -4004,7 +4319,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-03"
           ],
@@ -4016,16 +4331,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-004-SA-01",
       "type": "SHORT_ANSWER",
@@ -4062,7 +4382,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-03"
           ],
@@ -4074,44 +4394,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-004-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '역함수'을 직접 설명하는 것은?",
+      "prompt": "f(x)=x+3의 역함수 식은?",
       "options": [
         {
           "id": "1",
-          "text": "대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다."
+          "text": "f⁻¹(x)=x/3"
         },
         {
           "id": "2",
-          "text": "일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다."
+          "text": "f⁻¹(x)=x-3"
         },
         {
           "id": "3",
-          "text": "p→q의 역은 q→p, 대우는 ¬q→¬p이다."
+          "text": "f⁻¹(x)=x+3"
         },
         {
           "id": "4",
-          "text": "p→q일 때 p는 q의 충분조건, q는 p의 필요조건이다."
+          "text": "f⁻¹(x)=3-x"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "2번. 일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'f⁻¹(x)=x-3'이다. 개념 근거: 일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다. 정의역과 치역이 서로 바뀌며 f^-1은 1/f가 아니다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -4133,7 +4459,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-03"
           ],
@@ -4145,20 +4471,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 일대일 여부를 보지 않고 무조건 x,y를 교환",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「f(x)=x+3의 역함수 식은?」의 정답은 'f⁻¹(x)=x+3'이다.",
       "options": [
         {
           "id": "O",
@@ -4170,7 +4501,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 일대일 여부를 보지 않고 무조건 x,y를 교환. 교정 기준: 일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다. 정의역과 치역이 서로 바뀌며 f^-1은 1/f가 아니다.",
+      "explanation": "거짓이다. 정답은 'f⁻¹(x)=x-3'이다. 개념 근거: 일대일대응에서 입력과 출력을 뒤집은 함수가 역함수이다. 정의역과 치역이 서로 바뀌며 f^-1은 1/f가 아니다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -4196,7 +4527,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-03"
           ],
@@ -4208,16 +4539,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-004-ES-01",
       "type": "ESSAY",
@@ -4267,7 +4603,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-04"
           ],
@@ -4279,16 +4615,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-005-SA-01",
       "type": "SHORT_ANSWER",
@@ -4325,7 +4666,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-04"
           ],
@@ -4337,44 +4678,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-005-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '유리함수'을 직접 설명하는 것은?",
+      "prompt": "y=1/x의 정의역에서 제외되는 실수는?",
       "options": [
         {
           "id": "1",
-          "text": "y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다."
+          "text": "0"
         },
         {
           "id": "2",
-          "text": "중심 (a,b), 반지름 r>0인 원은 (x-a)²+(y-b)²=r²이다."
+          "text": "1"
         },
         {
           "id": "3",
-          "text": "점은 (x,y)→(x+a,y+b), 도형 f(x,y)=0은 f(x-a,y-b)=0으로 옮긴다."
+          "text": "-1"
         },
         {
           "id": "4",
-          "text": "원소인지 명확하게 판단할 수 있는 모임을 집합으로 다룬다."
+          "text": "2"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '0'이다. 개념 근거: y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다. c≠0, ad-bc≠0이면 y=k/(x-p)+q로 바꾸어 점근선 x=p,y=q를 읽는다. 약분 전 제외점도 유지한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -4396,7 +4743,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-04"
           ],
@@ -4408,20 +4755,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-005-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y=1/x의 정의역에서 제외되는 실수는?」의 정답은 '0'이다.",
       "options": [
         {
           "id": "O",
@@ -4433,7 +4785,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다. c≠0, ad-bc≠0이면 y=k/(x-p)+q로 바꾸어 점근선 x=p,y=q를 읽는다. 약분 전 제외점도 유지한다.",
+      "explanation": "참이다. 정답은 '0'이다. 개념 근거: y=(ax+b)/(cx+d)는 분모가 0인 x를 제외한다. c≠0, ad-bc≠0이면 y=k/(x-p)+q로 바꾸어 점근선 x=p,y=q를 읽는다. 약분 전 제외점도 유지한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -4459,7 +4811,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-04"
           ],
@@ -4471,16 +4823,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-005-ES-01",
       "type": "ESSAY",
@@ -4530,7 +4887,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-05"
           ],
@@ -4542,16 +4899,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-006-SA-01",
       "type": "SHORT_ANSWER",
@@ -4588,7 +4950,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-05"
           ],
@@ -4600,44 +4962,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-006-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '무리함수'을 직접 설명하는 것은?",
+      "prompt": "y=√(x-2)의 정의역 조건은?",
       "options": [
         {
           "id": "1",
-          "text": "대우를 증명하거나 결론의 부정을 가정하여 주어진 조건과 모순을 이끈다."
+          "text": "x>2"
         },
         {
           "id": "2",
-          "text": "AP:PB=m:n, m,n>0이면 P=(nA+mB)/(m+n). 중점은 (A+B)/2이다."
+          "text": "x≤2"
         },
         {
           "id": "3",
-          "text": "기울기가 정의될 때 평행은 m1=m2, 수직은 m1m2=-1이다."
+          "text": "x<2"
         },
         {
           "id": "4",
-          "text": "a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다."
+          "text": "x≥2"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'x≥2'이다. 개념 근거: a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다. 근호 앞에 음의 배수가 붙으면 치역 방향이 바뀐다. a=0이면 b≥0에서 상수함수가 되고 b<0이면 실수 범위의 함숫값이 없다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -4659,7 +5027,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-05"
           ],
@@ -4671,20 +5039,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-006-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 근호 안의 조건 누락, 제곱 후 무연근 검산 생략",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y=√(x-2)의 정의역 조건은?」의 정답은 'x>2'이다.",
       "options": [
         {
           "id": "O",
@@ -4696,7 +5069,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 근호 안의 조건 누락, 제곱 후 무연근 검산 생략. 교정 기준: a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다. 근호 앞에 음의 배수가 붙으면 치역 방향이 바뀐다. a=0이면 b≥0에서 상수함수가 되고 b<0이면 실수 범위의 함숫값이 없다.",
+      "explanation": "거짓이다. 정답은 'x≥2'이다. 개념 근거: a≠0인 y=√(ax+b)+c는 ax+b≥0에서 정의되며 치역은 [c,∞)이다. 근호 앞에 음의 배수가 붙으면 치역 방향이 바뀐다. a=0이면 b≥0에서 상수함수가 되고 b<0이면 실수 범위의 함숫값이 없다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -4722,7 +5095,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "10공수2-03-05"
           ],
@@ -4734,16 +5107,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-CM2-FUNC-006-ES-01",
       "type": "ESSAY",
@@ -4774,5 +5152,6 @@
         "autoGradeWithoutAI": false
       }
     }
-  ]
+  ],
+  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved."
 }
