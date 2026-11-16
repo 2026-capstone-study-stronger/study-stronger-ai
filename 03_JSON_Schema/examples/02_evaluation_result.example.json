@@ -15,6 +15,7 @@
     "appliedRules": [],
     "methodScope": "IN_CURRICULUM",
     "mainConceptId": "MATH-2022-CAL1-DIFF-006",
+    "difficulty": {"value": "MEDIUM", "basis": "AI_ESTIMATE"},
     "criteria": [
       {
         "criterionId": "CONCEPT_UNDERSTANDING",

@@ -1,4 +1,4 @@
-# 학생 모델 (learner-v0.2)
+# 학생 모델 (learner-v0.3)
 
 계정마다 개념별 숙달 확률(BKT)과 오개념 이력을 쌓아, 다음 첨삭의 **길이·설명 방식·이력 언급**을 코드가 정한다. AI는 그 지시를 따르기만 한다. 학생 모델은 AI를 부르지 않는다.
 
@@ -12,7 +12,7 @@
 | `store.py` | 로컬 `JsonStore(get/save/delete)`. 서버는 같은 모양으로 DB 저장소를 만든다 |
 | `server_proposal.sql` | 서버 표 5개 제안 (승준 검토용, 미적용) |
 | `simulate.py` | 가상 학생 3명(등급 입력 없음·2등급·7등급) 40일 |
-| `test_learner.py` | 시험 45개 (키 없이) |
+| `test_learner.py` | 시험 65개 (키 없이) |
 | `05_피드백자료/learner_params_<과목>_v0.json` | 7과목 120개 개념 기본값 + 개념별 쓸 수 있는 설명 방식 |
 | `05_피드백자료/learner_priors_v0.json` | 등급 → 정답률 환산표 (등급 입력칸·진단 시험용) |
 
@@ -20,7 +20,7 @@
 
 ```bash
 cd 12_코드/learner
-python test_learner.py      # 45개
+python test_learner.py      # 65개
 python simulate.py          # 가상 학생 3명
 ```
 
@@ -55,6 +55,30 @@ python simulate.py          # 가상 학생 3명
   - 응답한 개념: pLearn 없이 BKT 갱신, 관찰 수에 넣음 (가르치지 않고 재기만 한 관찰)
   - 정답률이 있는 문항으로 과목 수준을 추정(1PL, θ~N(0,1), 기울기 1.5 — 중간발표 부록과 같은 가정) → 응답하지 않은 개념의 처음 값
   - 정답률 없는 문항만 있으면 수준 추정은 건너뜀
+
+## 관찰 하나의 무게: 문항 방식 × 난이도 (v0.3, 11/16)
+
+같은 "맞힘"이라도 OX를 맞힌 것과 단답형을 맞힌 것, 쉬운 문제와 어려운 문제를 맞힌 것은 증거의 세기가 다르다. 표준 BKT의 추측(guess)·실수(slip) 확률을 관찰마다 다르게 준다 (문항별 guess/slip: KT-IDEM, Pardos & Heffernan, 2011). 계산은 `item_params` 하나뿐이다.
+
+| 입력 | 반영 |
+|---|---|
+| 문항 방식 | 몰라도 맞힐 확률 = 개념 guess + (1 − 개념 guess) × 찍기 확률. OX 0.5 · n지선다 1/n(문제은행 5지, 회상 4지) · 단답·서술·산출물 0 |
+| 난이도 | 쉬운 문항: guess×1.6, slip×0.6 (틀리면 크게 내려감) · 보통: 그대로 · 어려운 문항: guess×0.5, slip×1.6 (맞히면 크게 오름). 정답률 사이는 선형 보간 |
+| 난이도 근거 | 실제 정답률(REAL) > AI 추정 EASY/MEDIUM/HARD(AI_ESTIMATE → 기출 902문항 실측 평균 정답률 0.785/0.442/0.183) > 없음(개념 기본값) |
+| 안전장치 | guess ≤ 0.45(찍기 전), slip ≤ 0.35, guess + slip ≤ 0.9 (넘으면 관찰이 거꾸로 해석됨) |
+
+같은 처음 숙달 0.4에서 정답 하나의 결과: OX 0.575 < 4지 0.660 < 5지 0.681 < 단답 0.787. 어려운 문항(정답률 18%) 정답 0.871 vs 쉬운 문항(80%) 정답 0.713. (배수는 가정값이며 사용자 데이터로 보정한다.)
+
+| 경로 | 함수 | 방식 | 난이도 |
+|---|---|---|---|
+| 산출물 채점 | `observe_evaluation` | SUBMISSION (개념 이해 1·0.5·0) | 02 `evaluation.difficulty` = 채점 AI 추정 (프롬프트 v0.5 `difficulty_estimate`, 11/16 추가) |
+| 문제은행·복습 | `observe_practice` | 서버 CHOICE(5지)·INTEGER(단답) | `source_correct_rate` 또는 AI 추정 |
+| 능동회상 | `observe_recall` | SHORT_ANSWER·MULTIPLE_CHOICE(4지)·TRUE_FALSE·ESSAY(AI 평가 판정). BLANK는 0, needsReview는 반영 안 함 | 없음 (개념 단위 문항) |
+| 초기 진단 | `observe_diagnostic` | 선택 | 실제 정답률 (pLearn 없음) |
+
+**관찰 기록과 재생.** 모든 함수가 `log=[]`를 받으면 관찰 행(출처·원본 ID·개념·방식·값·난이도와 근거·이번 guess/slip·전후 숙달)을 붙인다. 워커 함수(`learner_observe_practice`·`learner_observe_recall`·`learner_observe_diagnostic`)는 `observations`로, `run_feedback`은 `learnerObservations`로 돌려준다. 서버는 이 행을 `server_proposal.sql` 6) `learner_observations`에 넣는다. 계수를 바꾸거나 교사가 채점을 고치면 초기값만 넣은 새 상태에 `bkt.replay(state, 행들)`로 다시 계산한다. 같은 (출처, 원본 ID, 개념)은 한 번만 반영한다.
+
+**계산은 한 곳에서만.** 서버는 저장·호출만 하고 반영 계산은 `bkt.py`에서만 한다 (서버가 따로 계산하면 숙달값이 둘이 된다).
 
 ## 서버·앱 연결 (기존 첨삭 연결 뒤)
 

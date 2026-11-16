@@ -146,6 +146,7 @@ def convert(o, names, meta, decisions=None, needs_confirm=False):
         "score": total, "scoreScale": "LEVEL_3", "grade": grade, "gradeCapped": capped,
         "normalizedScore": round(total / 4, 4), "appliedRules": rules,
         "methodScope": o.get("method_scope"), "mainConceptId": o.get("main_concept_code"),
+        "difficulty": ({"value": o["difficulty_estimate"], "basis": "AI_ESTIMATE"} if o.get("difficulty_estimate") else None),
         "criteria": crit,
         "errors": [{"type": e["type"], "description": e["description"], "itemLabel": e.get("item_label"),
                     "conceptId": e.get("concept_code"), "evidenceBlockIds": e["evidence_block_ids"]} for e in o["errors"]],

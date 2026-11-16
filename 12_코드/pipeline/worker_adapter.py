@@ -314,7 +314,7 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
     else:
         bank = fb_data.load_bank(bank_path, mapping_db)
     client = client or pl.make_client()
-    out = []
+    out, obs_rows = [], []      # obs_rows: 학생 모델 관찰 행 (서버 learner_observations에 저장, 11/16)
     for r in evaluation_results:
         ev02 = r.get("evaluation", r)
         ev = ev02.get("evaluation") if isinstance(ev02, dict) else None
@@ -332,7 +332,7 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
         if learner_store is not None and learner_id:
             bkt = _bkt()
             state = learner_store.get(learner_id)
-            bkt.observe_evaluation(state, ev02)
+            bkt.observe_evaluation(state, ev02, log=obs_rows)
             cands = [m["id"] for m in fb_data.misconceptions_for(ev.get("mainConceptId"))]
             ctx = bkt.feedback_context(state, ev02, cands)
         res, info = fb.build_feedback(item, ev, answer_key=key, client=client, bank=bank, learner_ctx=ctx)
@@ -341,7 +341,10 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
             learner_store.save(state)
         out.append({"itemIndex": idx, "itemLabel": label, "evaluationId": ev02.get("evaluationId"), "status": "COMPLETED",
                     "feedback": res, "needsReview": res["needsReview"], "mode": info.get("mode")})
-    return {"results": out, "contractVersion": fb.CONTRACT}
+    res = {"results": out, "contractVersion": fb.CONTRACT}
+    if learner_store is not None and learner_id:
+        res["learnerObservations"] = obs_rows
+    return res
 
 
 # ---------------------------------------------------------------------------
@@ -376,9 +379,10 @@ def learner_observe_diagnostic(learner_store, learner_id: str, course: str, resp
     → {"updated": [개념 코드], "estimate": {"theta", "se", "grade", "n"} 또는 None, "priorSet": 개수}"""
     bkt = _bkt()
     state = learner_store.get(learner_id)
-    out = bkt.observe_diagnostic(state, course, responses, learned_units=learned_units)
+    rows = []
+    out = bkt.observe_diagnostic(state, course, responses, learned_units=learned_units, log=rows)
     learner_store.save(state)
-    return out
+    return {**out, "observations": rows}
 
 
 def learner_set_profile(learner_store, learner_id: str, profile: dict, courses: list | None = None,
@@ -393,13 +397,30 @@ def learner_set_profile(learner_store, learner_id: str, profile: dict, courses: 
 
 
 def learner_observe_practice(learner_store, learner_id: str, responses: list) -> dict:
-    """문제은행 풀이(question-runs 답안, 서버 정답 비교 채점) 반영.
-    responses: [{"correct", "primaryConcept", "requiredConceptSets"(선택), "completeness"(COMPLETE|PARTIAL|UNKNOWN, 선택)}]"""
+    """문제은행·복습 풀이(question-runs 답안, 서버 정답 비교 채점) 반영.
+    responses: [{"correct", "primaryConcept", "requiredConceptSets"(선택), "completeness"(COMPLETE|PARTIAL|UNKNOWN, 선택),
+                 11/16 선택: "format"(CHOICE|INTEGER), "correctRate"(question_versions.source_correct_rate),
+                 "difficulty"(정답률 없을 때 AI 추정), "sourceType"(BANK|REVIEW), "sourceId"(답안 ID)}]
+    → {"updated": [개념], "observations": [learner_observations 행]}"""
     bkt = _bkt()
     state = learner_store.get(learner_id)
-    done = bkt.observe_practice(state, responses)
+    rows = []
+    done = bkt.observe_practice(state, responses, log=rows)
     learner_store.save(state)
-    return {"updated": done}
+    return {"updated": done, "observations": rows}
+
+
+def learner_observe_recall(learner_store, learner_id: str, responses: list) -> dict:
+    """능동회상 응답 반영 (11/16). 단답·4지선다·OX는 서버가 정답 비교, 서술형은 AI 평가 판정(충족 1·부분충족 0.5·미충족 0).
+    responses: [{"conceptCode", "type": SHORT_ANSWER|MULTIPLE_CHOICE|TRUE_FALSE|ESSAY,
+                 "verdict": CORRECT|PARTIAL|INCORRECT|BLANK 또는 "score": 0~1, "sourceId"(답안 ID), "needsReview"(불확실하면 true → 반영 안 함)}]
+    → {"updated": [개념], "observations": [learner_observations 행]}"""
+    bkt = _bkt()
+    state = learner_store.get(learner_id)
+    rows = []
+    done = bkt.observe_recall(state, responses, log=rows)
+    learner_store.save(state)
+    return {"updated": done, "observations": rows}
 
 
 if __name__ == "__main__":                       # AI_MOCK=1 python3 worker_adapter.py 사진.jpg

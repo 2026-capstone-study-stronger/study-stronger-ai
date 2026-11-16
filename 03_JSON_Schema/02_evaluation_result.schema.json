@@ -427,6 +427,41 @@
       "string",
       "null"
      ]
+    },
+    "difficulty": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "basis"
+     ],
+     "properties": {
+      "value": {
+       "enum": [
+        "EASY",
+        "MEDIUM",
+        "HARD"
+       ]
+      },
+      "basis": {
+       "enum": [
+        "AI_ESTIMATE",
+        "REAL"
+       ]
+      },
+      "correctRate": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "description": "문항 난이도 (11/16). AI_ESTIMATE=채점 AI 추정, REAL=정답표·문제은행의 실제 정답률. 학생 모델(BKT)이 관찰의 무게를 정할 때 쓴다. 화면 표시용 아님."
     }
    }
   },

@@ -44,3 +44,27 @@ CREATE TABLE public.learner_priors (
 );
 -- 계정 삭제 시 2)~5) 삭제. 교사가 채점을 고치면 그 계정의 확정 평가를 시간순으로 다시 반영(재생)한다.
 -- 성적(등급)은 민감 정보: 입력은 선택, 동의 문구에 포함.
+
+-- 6) (11/16 추가) 관찰 기록 — 숙달 계산의 원본. 2) learner_concept_state는 이 행들을 반영한 결과(캐시)다.
+--    bkt.observe_* / worker_adapter.learner_observe_* 가 돌려주는 "observations" 행을 그대로 넣는다.
+--    계수를 바꾸거나 교사가 채점을 고치면: 그 계정의 초기값(learner_priors)으로 새 상태를 만들고 bkt.replay(state, 행들)로 다시 계산.
+CREATE TABLE public.learner_observations (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id uuid NOT NULL,
+  concept_code varchar(64) NOT NULL,
+  source_type varchar(16) NOT NULL CHECK (source_type IN ('SUBMISSION','BANK','REVIEW','RECALL','DIAGNOSTIC')),
+  source_id varchar(64),                            -- evaluationId · 문제은행/복습 답안 ID · 회상 답안 ID · 진단 문항 ID
+  format varchar(16) CHECK (format IN ('SUBMISSION','SHORT_ANSWER','MULTIPLE_CHOICE','TRUE_FALSE','ESSAY','CHOICE','INTEGER')),
+  n_choices smallint,                               -- 객관식 보기 수 (문제은행 5, 능동회상 4)
+  value numeric(3,2) NOT NULL CHECK (value BETWEEN 0 AND 1),   -- 정답 1·오답 0, 산출물·서술형은 충족 1·부분충족 0.5·미충족 0
+  rate numeric(4,3),                                -- 난이도로 쓴 정답률 (없으면 null)
+  rate_basis varchar(12) CHECK (rate_basis IN ('REAL','AI_ESTIMATE')),
+  learn boolean NOT NULL DEFAULT true,              -- 진단 문항은 false (가르치지 않고 재기만 함)
+  p_guess numeric(5,4), p_slip numeric(5,4),        -- 이번에 쓴 값 (참고용, replay는 다시 계산)
+  mastery_before numeric(5,4), mastery_after numeric(5,4),
+  model_version varchar(32) NOT NULL,               -- learner-v0.3
+  observed_at timestamptz NOT NULL,                 -- 행의 at (초 단위 epoch → timestamptz)
+  UNIQUE (owner_id, source_type, source_id, concept_code)      -- 같은 답안·평가를 두 번 반영하지 않음 (source_id가 null이면 제약 안 걸림)
+);
+CREATE INDEX ON public.learner_observations (owner_id, concept_code, observed_at);
+-- 4) learner_evaluation_log는 이 표의 source_type='SUBMISSION' 행으로 대신할 수 있다.

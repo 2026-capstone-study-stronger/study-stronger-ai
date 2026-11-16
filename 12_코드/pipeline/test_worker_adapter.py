@@ -115,6 +115,7 @@ e = r["evaluation"]["evaluation"]
 check("3. 평가 → 02 COMPLETED 계약 통과 · LEVEL_3", r["status"] == "COMPLETED" and e["scoreScale"] == "LEVEL_3" and ev["contractVersion"] == "AI_20261027")
 check("3b. itemIndex 0 · itemLabel · 확인한 전사 버전(2) · 전사 ID · attemptNo", e["itemIndex"] == 0 and r["itemIndex"] == 0 and e["itemLabel"] == "1"
       and r["attemptNo"] == 1 and e["transcriptionVersion"] == 2 and e["transcriptionId"] == tr2["transcriptionId"])
+check("3i. 문항 난이도(채점 AI 추정) → evaluation.difficulty (11/16, 학생 모델용)", e.get("difficulty") == {"value": "MEDIUM", "basis": "AI_ESTIMATE"})
 by_label = wa.apply_confirmation(tr1, [], [{"itemLabel": "1", "finalAnswer": "5"}])
 check("3f. 번호가 하나로 정해지면 itemLabel로 답해도 됨", by_label["finalSelection"][0]["decision"] == "CONFIRMED" and by_label["finalSelection"][0]["itemIndex"] == 0)
 check("3g. 확인 화면용 쪽 이미지(pageImages) 함께 돌려줌", len(t["pageImages"]) == len(tr1["pages"]) == 1 and isinstance(t["pageImages"][0]["content"], bytes)

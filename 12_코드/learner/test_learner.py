@@ -179,8 +179,10 @@ ok(res["estimate"] and res["priorSet"] == 17 and d.concepts["MATH-2022-CAL1-DIFF
    and d.concepts["MATH-2022-CAL1-INT-001"].n == 0 and d.concepts["MATH-2022-CAL1-INT-001"].source == "DIAGNOSTIC",
    "응답한 개념은 관찰 1회, 응답 안 한 개념은 추정 등급으로 처음 값")
 p_before = bkt.prior_from_rate(bkt.grade_rate(res["estimate"]["grade"]), prm["MATH-2022-CAL1-DIFF-008"])
-ok(abs(d.concepts["MATH-2022-CAL1-DIFF-008"].p - bkt._bkt(p_before, 1.0, prm["MATH-2022-CAL1-DIFF-008"], learn=False)) < 1e-9,
-   "진단 문항은 가르치지 않으므로 pLearn 없이 갱신")
+_r8 = next(r for r in easy + hard if r["conceptCode"] == "MATH-2022-CAL1-DIFF-008")
+_p8 = {**prm["MATH-2022-CAL1-DIFF-008"], **bkt.item_params(prm["MATH-2022-CAL1-DIFF-008"], None, None, _r8["correctRate"])}
+ok(abs(d.concepts["MATH-2022-CAL1-DIFF-008"].p - bkt._bkt(p_before, 1.0, _p8, learn=False)) < 1e-9,
+   "진단 문항은 가르치지 않으므로 pLearn 없이 갱신 (11/16: 정답률로 관찰 무게 조정)")
 
 print("── 서버 API 0.10 프로필·문제은행 (11/13)")
 ok(bkt.scale_from_server("SCHOOL", 9) == "SCHOOL_9" and bkt.scale_from_server("CSAT", 9) == "CSAT_9"
@@ -243,6 +245,67 @@ ok(wa.learner_set_profile(st, "acc-2", {"mathGrade": 3, "mathGradeScale": 5, "ma
    and wa.learner_observe_practice(st, "acc-2", [{"correct": True, "primaryConcept": C}])["updated"] == [C],
    "워커 함수: 프로필 등급 적용·문제은행 풀이 반영")
 ok("personalization" not in out2["results"][0]["feedback"], "학생 모델 인자를 빼면 v0.1과 같음 (personalization 키 자체가 없음 → 서버 07 사본 그대로 통과)")
+
+print("── 문항 방식 × 난이도 (11/16)")
+P0 = bkt.load_params()[0][C]
+
+
+def after(rec, start=None):
+    st = bkt.LearnerState("w")
+    if start is not None:
+        st.concepts[C] = bkt.ConceptState(p=start, updatedAt=0)
+    bkt.observe(st, [{"sourceType": "RECALL", "conceptCode": C, **rec}], now=0)
+    return st.concepts[C].p
+
+
+ok(bkt.item_params(P0) is None, "방식·난이도 모두 없으면 개념 기본값 그대로 (v0.2와 같음)")
+ox, mc4, mc5, sa = (after({"format": f, "value": 1.0, "nChoices": n}) for f, n in
+                    (("TRUE_FALSE", None), ("MULTIPLE_CHOICE", 4), ("MULTIPLE_CHOICE", 5), ("SHORT_ANSWER", None)))
+ok(ox < mc4 < mc5 < sa, f"정답의 무게: OX {ox:.3f} < 4지 {mc4:.3f} < 5지 {mc5:.3f} < 단답 {sa:.3f} (찍기 확률 순)")
+hard_ok, easy_ok = after({"format": "SHORT_ANSWER", "value": 1.0, "rate": 0.18}), after({"format": "SHORT_ANSWER", "value": 1.0, "rate": 0.8})
+hard_no, easy_no = after({"format": "SHORT_ANSWER", "value": 0.0, "rate": 0.18}, 0.7), after({"format": "SHORT_ANSWER", "value": 0.0, "rate": 0.8}, 0.7)
+ok(hard_ok > easy_ok and easy_no < hard_no, f"어려운 문항 정답이 더 오르고({hard_ok:.3f}>{easy_ok:.3f}), 쉬운 문항 오답이 더 내림({easy_no:.3f}<{hard_no:.3f})")
+worst = max(sum(bkt.item_params(P0, f, n, r).values()) for f, n in (("TRUE_FALSE", None), ("MULTIPLE_CHOICE", 2), ("SHORT_ANSWER", None))
+            for r in (0.01, 0.3, 0.6, 0.99))
+ok(worst <= bkt.GS_MAX + 1e-9, f"모든 조합에서 guess + slip ≤ {bkt.GS_MAX} (관찰이 거꾸로 해석되지 않음, 최대 {worst:.3f})")
+ok(bkt.resolve_rate(55) == (0.55, "REAL") and bkt.resolve_rate(0.3, "EASY") == (0.3, "REAL")
+   and bkt.resolve_rate(None, {"value": "HARD"}) == (0.183, "AI_ESTIMATE") and bkt.resolve_rate() == (None, None),
+   "난이도 근거: 실제 정답률(0~1·0~100) > AI 추정(902문항 실측 평균) > 없음")
+
+e_plain = {"evaluationId": "e-plain", "status": "COMPLETED", "evaluation": {"mainConceptId": C, "criteria": [
+    {"criterionId": "CONCEPT_UNDERSTANDING", "level": "충족"}], "errors": []}}
+e_hard = {**e_plain, "evaluationId": "e-hard", "evaluation": {**e_plain["evaluation"], "difficulty": {"value": "HARD", "basis": "AI_ESTIMATE"}}}
+s1, s2, rows = bkt.LearnerState("a"), bkt.LearnerState("b"), []
+bkt.observe_evaluation(s1, e_plain, now=0)
+bkt.observe_evaluation(s2, e_hard, now=0, log=rows)
+ok(s2.concepts[C].p > s1.concepts[C].p, "산출물: 채점 AI가 HARD로 본 문항을 개념 충족하면 더 크게 오름")
+ok(len(rows) == 1 and rows[0]["sourceType"] == "SUBMISSION" and rows[0]["rateBasis"] == "AI_ESTIMATE"
+   and rows[0]["after"] > rows[0]["before"] and set(bkt.OBS_FIELDS) <= set(rows[0]),
+   "log: 서버 learner_observations에 넣을 행 (출처·방식·난이도 근거·전후 숙달)")
+
+s3, rows3 = bkt.LearnerState("c"), []
+pr = [{"correct": True, "primaryConcept": C, "format": "CHOICE", "correctRate": 0.442, "sourceId": "ans-1"}]
+bkt.observe_practice(s3, pr, now=0, log=rows3)
+bkt.observe_practice(s3, pr, now=10, log=rows3)
+ok(s3.concepts[C].n == 1 and rows3[0]["format"] == "CHOICE" and abs(rows3[0]["pGuess"] - bkt.item_params(P0, "MULTIPLE_CHOICE", 5, 0.442)["pGuess"]) < 1e-9,
+   "문제은행: 서버 CHOICE = 5지선다로 계산, 같은 답안 ID는 한 번만 반영")
+
+s4 = bkt.LearnerState("r")
+got = bkt.observe_recall(s4, [
+    {"conceptCode": C, "type": "TRUE_FALSE", "verdict": "CORRECT", "sourceId": "r1"},
+    {"conceptCode": C, "type": "ESSAY", "score": 0.5, "sourceId": "r2", "needsReview": True},
+    {"conceptCode": C, "type": "SHORT_ANSWER", "verdict": "BLANK", "sourceId": "r3"},
+    {"conceptCode": C, "type": "DRAWING", "verdict": "CORRECT", "sourceId": "r4"}], now=0)
+ok(got == [C, C] and s4.concepts[C].n == 2, "능동회상: 확인 필요 서술형·모르는 방식은 건너뜀, BLANK는 '모름'으로 반영")
+
+live, log5 = bkt.LearnerState("live"), []
+bkt.observe_evaluation(live, e_hard, now=0, log=log5)
+bkt.observe_recall(live, [{"conceptCode": C, "type": "MULTIPLE_CHOICE", "verdict": "INCORRECT", "sourceId": "x"}], now=5 * DAY, log=log5)
+bkt.observe_practice(live, pr, now=9 * DAY, log=log5)
+again = bkt.LearnerState("re")
+bkt.replay(again, log5)
+ok(abs(again.concepts[C].p - live.concepts[C].p) < 1e-9 and again.concepts[C].n == live.concepts[C].n,
+   "replay: 저장한 관찰 행만으로 같은 숙달을 다시 계산 (계수 변경·채점 수정 대비)")
 
 print(f"\n{passed}개 통과, {failed}개 실패")
 sys.exit(1 if failed else 0)

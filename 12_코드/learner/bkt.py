@@ -1,4 +1,4 @@
-"""학생 모델 (learner-v0.2, 11/12 · 팀 검토 전).
+"""학생 모델 (learner-v0.3, 11/16 · 팀 검토 전).
 
 학생(계정)마다 개념별 숙달 확률과 오개념 이력을 쌓고, 첨삭이 그 학생에 맞게 길이·설명 방식을 바꾸도록 돕는다.
 
@@ -31,6 +31,12 @@ v0.1 → v0.2 (11/12)
   7. 등급 입력·초기 진단 대비 (set_prior, observe_diagnostic, estimate_grade)
   8. (11/13) 서버 API 0.10에 맞춤: 프로필 등급 일괄 적용·삭제(set_prior_from_profile, clear_prior), 내신 9등급·수능 체계,
      시험일이 오래될수록 약하게(mathExamDate), 정답률 없는 문항은 난이도(EASY/MEDIUM/HARD)로 추정, 문제은행 풀이 반영(observe_practice)
+v0.3 (11/16, 승준 님 저장 구조 협의)
+  1. 관찰마다 문항 방식(산출물·단답·n지선다·OX·서술)과 난이도(실제 정답률 > 채점 AI 추정)로 guess·slip을 다르게 준다 (item_params)
+     OX 정답 < 4지 < 5지 < 단답·서술 정답 순으로 무게가 크고, 어려운 문항 정답은 크게 오르고 쉬운 문항 오답은 크게 내려간다
+  2. 능동회상 반영(observe_recall): 단답·4지선다·OX는 정오, 서술형은 AI 평가 판정. 확인 필요는 반영 안 함
+  3. 모든 반영이 관찰 행(log)을 남긴다 → 서버 learner_observations. replay로 행만 가지고 숙달을 다시 계산
+  4. 산출물 평가 02에 evaluation.difficulty(채점 AI 추정)가 들어오면 주 개념 관찰에 반영
 """
 from __future__ import annotations
 
@@ -46,7 +52,7 @@ REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / "05_피드백자료"
 PARAM_FILES = "learner_params_*_v0.json"
 PRIORS = DATA / "learner_priors_v0.json"
-VERSION = "learner-v0.2"   # 11/13 서버 API 0.10 대응 포함
+VERSION = "learner-v0.3"   # 11/16 문항 방식×난이도 관찰 무게, 관찰 기록·재생
 
 LEVEL_OBS = {"충족": 1.0, "부분충족": 0.5, "미충족": 0.0}
 STRATEGIES = ["REFUTATION", "GRAPH", "PREREQ", "WORKED_STEPS"]   # 바꿔 갈 설명 방식 순서
@@ -100,6 +106,7 @@ class LearnerState:
     misconceptions: list = field(default_factory=list)    # [{id, conceptCode, at, strategy, outcome, visualMissing}]
     priors: dict = field(default_factory=dict)            # 과정 접두어 -> {grade, scale, source, at, theta?}
     seenEvaluations: list = field(default_factory=list)   # 이미 반영한 evaluationId (최근 SEEN_KEEP개)
+    seenObservations: list = field(default_factory=list)  # 이미 반영한 관찰 키 '출처:원본ID:개념' (11/16, 최근 SEEN_KEEP개)
     version: str = VERSION
 
     def to_json(self):
@@ -108,7 +115,8 @@ class LearnerState:
     @classmethod
     def from_json(cls, d):
         s = cls(d["learnerId"], misconceptions=d.get("misconceptions", []), priors=d.get("priors", {}),
-                seenEvaluations=d.get("seenEvaluations", []), version=VERSION)
+                seenEvaluations=d.get("seenEvaluations", []), seenObservations=d.get("seenObservations", []),
+                version=VERSION)
         s.concepts = {k: ConceptState(**v) for k, v in d.get("concepts", {}).items()}
         return s
 
@@ -150,10 +158,13 @@ def _outcome(o):
     return "IMPROVED" if o >= 1.0 else "PARTIAL" if o > 0 else "NOT_YET"
 
 
-def _update(state, code, o, now, params, learn=True, source=None):
+def _update(state, code, o, now, params, learn=True, source=None, item=None):
+    """item: 이 관찰에만 쓰는 {pGuess, pSlip} (문항 방식·난이도 반영, item_params). 없으면 개념 기본값."""
     prm = params[0].get(code)
     if not prm:
         return False
+    if item:
+        prm = {**prm, **item}
     p, _ = mastery(state, code, now, params)
     c = state.concepts.get(code) or ConceptState(p=p)
     c.p, c.n, c.updatedAt = _bkt(p, o, prm, learn), c.n + 1, now
@@ -163,9 +174,120 @@ def _update(state, code, o, now, params, learn=True, source=None):
     return True
 
 
-def observe_evaluation(state, e02, now=None, params=None):
+# ------------------------------------------------------------------ 관찰 하나의 무게: 문항 방식 × 난이도 (11/16)
+# 표준 BKT의 추측(guess)·실수(slip) 확률을 관찰마다 다르게 준다 (문항별 guess/slip: KT-IDEM, Pardos & Heffernan 2011).
+#   - 문항 방식: 몰라도 맞힐 확률 = 개념 guess + (1 − 개념 guess) × 찍기 확률. OX 0.5, n지선다 1/n, 단답·서술·산출물 0
+#   - 난이도: 쉬운 문항은 몰라도 맞히기 쉽고(guess↑) 알면 거의 안 틀린다(slip↓) → 틀리면 크게 내려감
+#             어려운 문항은 몰라서 맞히기 어렵고(guess↓) 알아도 틀릴 수 있다(slip↑) → 맞히면 크게 올라감
+#   - 난이도 근거: 실제 정답률(REAL) > AI 추정 EASY/MEDIUM/HARD(AI_ESTIMATE, 기출 902문항 실측 평균 정답률로 환산)
+#   - 방식·난이도를 모두 모르면 개념 기본값 그대로 (v0.2와 같음)
+FORMATS = ("SUBMISSION", "SHORT_ANSWER", "MULTIPLE_CHOICE", "TRUE_FALSE", "ESSAY")
+SERVER_FORMAT = {"CHOICE": "MULTIPLE_CHOICE", "INTEGER": "SHORT_ANSWER"}   # 서버 문제은행 format → 이 모듈 이름
+CHANCE = {"TRUE_FALSE": 0.5, "SHORT_ANSWER": 0.0, "ESSAY": 0.0, "SUBMISSION": 0.0}
+DEFAULT_CHOICES = 5                       # 문제은행 객관식(수능 5지). 능동회상 4지선다는 nChoices=4로 넘긴다
+AI_DIFFICULTY_RATE = {"EASY": 0.785, "MEDIUM": 0.442, "HARD": 0.183}   # 11/14 기출 902문항: AI 난이도별 실제 평균 정답률
+DIFF_ANCHORS = [(0.183, 0.5, 1.6), (0.442, 1.0, 1.0), (0.785, 1.6, 0.6)]   # (정답률, guess 배수, slip 배수) — 가정값, 사용자 데이터로 보정
+G_MAX, S_MAX, GS_MAX = 0.45, 0.35, 0.9    # 개념 guess·slip 상한, guess+slip 상한 (넘으면 관찰이 거꾸로 해석됨)
+OBS_FIELDS = ("sourceType", "sourceId", "conceptCode", "format", "nChoices", "value", "rate", "rateBasis", "learn", "at")
+
+
+def resolve_rate(correct_rate=None, difficulty=None):
+    """→ (정답률 0~1, 'REAL'|'AI_ESTIMATE') 또는 (None, None). correct_rate는 0~1 또는 0~100."""
+    if correct_rate is not None:
+        r = float(correct_rate)
+        return (r / 100 if r > 1 else r), "REAL"
+    if isinstance(difficulty, dict):
+        if difficulty.get("correctRate") is not None:
+            return resolve_rate(difficulty["correctRate"])
+        difficulty = difficulty.get("value")
+    r = AI_DIFFICULTY_RATE.get(str(difficulty or "").upper())
+    return (r, "AI_ESTIMATE") if r is not None else (None, None)
+
+
+def _diff_mult(rate):
+    a = DIFF_ANCHORS
+    if rate <= a[0][0]:
+        return a[0][1:]
+    if rate >= a[-1][0]:
+        return a[-1][1:]
+    for (r0, g0, s0), (r1, g1, s1) in zip(a, a[1:]):
+        if r0 <= rate <= r1:
+            t = (rate - r0) / (r1 - r0)
+            return g0 + t * (g1 - g0), s0 + t * (s1 - s0)
+
+
+def norm_format(fmt):
+    f = str(fmt or "").upper()
+    return SERVER_FORMAT.get(f, f) if f else None
+
+
+def item_params(prm, fmt=None, n_choices=None, rate=None):
+    """개념 기본값 prm({pGuess, pSlip, …}) → 이 관찰에 쓸 {pGuess, pSlip}. 방식·난이도 둘 다 없으면 None(기본값 그대로)."""
+    fmt = norm_format(fmt)
+    if fmt is None and rate is None:
+        return None
+    gm, sm = _diff_mult(rate) if rate is not None else (1.0, 1.0)
+    g0 = min(max(prm["pGuess"] * gm, 0.01), G_MAX)
+    s = min(max(prm["pSlip"] * sm, 0.01), S_MAX)
+    chance = 1 / (n_choices or DEFAULT_CHOICES) if fmt == "MULTIPLE_CHOICE" else CHANCE.get(fmt, 0.0)
+    g = g0 + (1 - g0) * chance
+    if g + s > GS_MAX:
+        s = max(GS_MAX - g, 0.01)
+    return {"pGuess": round(g, 4), "pSlip": round(s, 4)}
+
+
+def _apply(state, rec, now, params, log, source=None):
+    """관찰 기록 하나 반영 (중복 키는 건너뜀) → 반영했으면 True. log가 list면 서버 저장용 행을 붙인다."""
+    code = rec["conceptCode"]
+    key = f"{rec.get('sourceType')}:{rec['sourceId']}:{code}" if rec.get("sourceId") else None
+    if key and key in state.seenObservations:
+        return False
+    prm = params[0].get(code)
+    if not prm:
+        return False
+    item = item_params(prm, rec.get("format"), rec.get("nChoices"), rec.get("rate"))
+    before, _ = mastery(state, code, now, params)
+    if not _update(state, code, rec["value"], now, params, rec.get("learn", True), source, item):
+        return False
+    if key:
+        state.seenObservations = (state.seenObservations + [key])[-SEEN_KEEP:]
+    if log is not None:
+        row = {k: rec.get(k) for k in OBS_FIELDS}
+        row.update(at=now, learn=rec.get("learn", True), pGuess=(item or prm)["pGuess"], pSlip=(item or prm)["pSlip"],
+                   before=round(before, 4), after=round(state.concepts[code].p, 4), version=VERSION)
+        log.append(row)
+    return True
+
+
+def observe(state, records, now=None, params=None, log=None):
+    """관찰 기록을 그대로 반영하는 공통 입구 (서버 learner_observations 행과 같은 모양).
+    records: [{sourceType: SUBMISSION|BANK|REVIEW|RECALL|DIAGNOSTIC, sourceId, conceptCode,
+               format: SUBMISSION|SHORT_ANSWER|MULTIPLE_CHOICE|TRUE_FALSE|ESSAY (서버 CHOICE·INTEGER도 됨), nChoices,
+               value: 0~1, rate: 0~1 또는 None, rateBasis, learn: bool}]
+    → 반영한 개념 목록"""
+    params = params or load_params()
+    now = _now(now)
+    return [r["conceptCode"] for r in records if _apply(state, r, now, params, log)]
+
+
+def replay(state, rows, params=None):
+    """저장해 둔 관찰 행을 시간 순서대로 다시 반영 (계수를 바꿨거나 교사가 채점을 고쳤을 때).
+    state는 초기값(set_prior·진단 추정)만 들어 있는 새 상태를 넘긴다. 행의 pGuess·pSlip은 무시하고 지금 계수로 다시 계산."""
+    params = params or load_params()
+    done = []
+    for r in sorted(rows, key=lambda x: x.get("at") if x.get("at") is not None else 0):
+        src = "DIAGNOSTIC" if r.get("sourceType") == "DIAGNOSTIC" else None
+        at = r["at"] if r.get("at") is not None else _now(None)
+        if _apply(state, r, at, params, None, src):
+            done.append(r["conceptCode"])
+    return done
+
+
+def observe_evaluation(state, e02, now=None, params=None, log=None):
     """평가(02 또는 그 안의 evaluation) 하나를 반영 → 반영한 개념 목록.
-    반영하지 않는 것: NEEDS_REVIEW·FAILED, needsReview, 이미 반영한 evaluationId."""
+    반영하지 않는 것: NEEDS_REVIEW·FAILED, needsReview, 이미 반영한 evaluationId.
+    11/16: evaluation.difficulty(채점 AI 추정 또는 실제 정답률)가 있으면 주 개념 관찰의 무게에 반영 (item_params).
+    log가 list면 서버 learner_observations에 넣을 행을 붙인다."""
     if e02.get("status") not in (None, "COMPLETED"):
         return []
     ev = _ev(e02)
@@ -187,9 +309,12 @@ def observe_evaluation(state, e02, now=None, params=None):
             obs[e["conceptId"]] = 0.0
         elif e.get("type") == "CALCULATION_ERROR":
             calc = True
+    rate, basis = resolve_rate(None, ev.get("difficulty"))
     done = []
     for code, o in obs.items():
-        if not _update(state, code, o, now, params):
+        rec = {"sourceType": "SUBMISSION", "sourceId": eid, "conceptCode": code, "format": "SUBMISSION", "value": o,
+               "rate": rate if code == main else None, "rateBasis": basis if code == main else None}
+        if not _apply(state, rec, now, params, log):
             continue
         if calc and code == main:
             state.concepts[code].slips += 1
@@ -312,14 +437,17 @@ def set_prior_from_profile(state, profile, courses=None, learned_units=None, now
     return {"courses": out, "scale": scale, "weight": round(_staleness(profile.get("mathExamDate"), now, pr), 3)}
 
 
-def observe_practice(state, responses, now=None, params=None):
+def observe_practice(state, responses, now=None, params=None, log=None):
     """문제은행 풀이(서버 question-runs, 정답 비교 채점) 반영 → 반영한 개념 목록.
     responses: [{"correct": bool, "primaryConcept": 코드, "requiredConceptSets": [[코드…], …] (선택),
                  "completeness": "COMPLETE"|"PARTIAL"|"UNKNOWN" (선택)}]
       맞힘 + 필수 개념 COMPLETE: 모든 풀이 경로에 공통인 필수 개념과 주 개념을 '앎'으로 반영 (어느 경로로 풀었는지 모르므로)
       맞힘 + PARTIAL/UNKNOWN·필수 개념 없음: 주 개념만
       틀림: 주 개념만 '모름' (여러 개념 중 무엇이 막혔는지 모르므로 나머지는 건드리지 않음)
-    채점 첨삭이 없어도 풀이 자체로 배우므로 pLearn을 적용한다."""
+    채점 첨삭이 없어도 풀이 자체로 배우므로 pLearn을 적용한다.
+    11/16 (선택): "format"(서버 CHOICE·INTEGER 또는 MULTIPLE_CHOICE·SHORT_ANSWER), "nChoices", "correctRate"(실제 정답률),
+      "difficulty"(EASY|MEDIUM|HARD 또는 {"value"…}), "sourceType"(BANK|REVIEW), "sourceId"(답안 ID, 중복 반영 방지)
+      → 관찰 무게에 반영 (item_params). 없으면 v0.2와 같다."""
     params = params or load_params()
     now = _now(now)
     done = []
@@ -330,9 +458,40 @@ def observe_practice(state, responses, now=None, params=None):
         if r.get("correct") and sets and r.get("completeness") == "COMPLETE":
             codes += sorted(set.intersection(*sets) - {main})
         o = 1.0 if r.get("correct") else 0.0
+        rate, basis = resolve_rate(r.get("correctRate"), r.get("difficulty"))
         for code in codes:
-            if _update(state, code, o, now, params):
+            rec = {"sourceType": r.get("sourceType", "BANK"), "sourceId": r.get("sourceId"), "conceptCode": code,
+                   "format": r.get("format"), "nChoices": r.get("nChoices"), "value": o, "rate": rate, "rateBasis": basis}
+            if _apply(state, rec, now, params, log):
                 done.append(code)
+    return done
+
+
+RECALL_VERDICT = {"CORRECT": 1.0, "PARTIAL": 0.5, "INCORRECT": 0.0, "BLANK": 0.0}
+
+
+def observe_recall(state, responses, now=None, params=None, log=None):
+    """능동회상 응답 반영 (06_능동회상_문항사전: 개념마다 단답·4지선다·OX·서술 각 1개, 난이도 없음).
+    responses: [{"conceptCode", "type": SHORT_ANSWER|MULTIPLE_CHOICE|TRUE_FALSE|ESSAY, "verdict": CORRECT|PARTIAL|INCORRECT|BLANK
+                 또는 "score": 0~1 (서술형 AI 평가: 충족 1·부분충족 0.5·미충족 0), "nChoices"(기본 4), "sourceId", "needsReview"}]
+      - 방식마다 찍기 확률이 달라 같은 정답이라도 무게가 다르다 (OX 정답 < 4지선다 정답 < 단답·서술 정답)
+      - BLANK('모름')는 0으로 반영. needsReview(서술형 AI 평가 불확실, 단답 수식 답 판정 불확실 등)는 반영하지 않는다
+    → 반영한 개념 목록"""
+    params = params or load_params()
+    now = _now(now)
+    done = []
+    for r in responses:
+        if r.get("needsReview") or not r.get("conceptCode"):
+            continue
+        fmt = str(r.get("type") or "").upper()
+        o = r["score"] if r.get("score") is not None else RECALL_VERDICT.get(str(r.get("verdict") or "").upper())
+        if o is None or fmt not in FORMATS:
+            continue
+        rec = {"sourceType": "RECALL", "sourceId": r.get("sourceId"), "conceptCode": r["conceptCode"], "format": fmt,
+               "nChoices": r.get("nChoices") or (4 if fmt == "MULTIPLE_CHOICE" else None), "value": float(o),
+               "rate": None, "rateBasis": None}
+        if _apply(state, rec, now, params, log):
+            done.append(r["conceptCode"])
     return done
 
 
@@ -397,7 +556,7 @@ def estimate_grade(responses, priors=None):
     return {"theta": round(mean, 3), "se": round(sd, 3), "grade": grade, "n": len(items)}
 
 
-def observe_diagnostic(state, course, responses, now=None, params=None, priors=None, learned_units=None):
+def observe_diagnostic(state, course, responses, now=None, params=None, priors=None, learned_units=None, log=None):
     """초기 진단 시험 결과 반영.
     responses: [{conceptCode, correct: bool, correctRate: 0~1 또는 None, itemId(선택)}]
       1) 응답한 개념: 진단 문항은 가르치지 않으므로 pLearn 없이 BKT 갱신, 관찰 수에 넣는다 (→ 확신도 계산에 쓰임)
@@ -417,7 +576,13 @@ def observe_diagnostic(state, course, responses, now=None, params=None, priors=N
     updated = []
     for r in responses:
         code = r.get("conceptCode")
-        if code and _update(state, code, 1.0 if r["correct"] else 0.0, now, params, learn=False, source="DIAGNOSTIC"):
+        if not code:
+            continue
+        rate, basis = resolve_rate(r.get("correctRate"), r.get("difficulty"))
+        rec = {"sourceType": "DIAGNOSTIC", "sourceId": r.get("itemId"), "conceptCode": code, "format": r.get("format"),
+               "nChoices": r.get("nChoices"), "value": 1.0 if r["correct"] else 0.0, "rate": rate, "rateBasis": basis,
+               "learn": False}
+        if _apply(state, rec, now, params, log, source="DIAGNOSTIC"):
             updated.append(code)
     return {"updated": updated, "estimate": est, "priorSet": prior_set}
 

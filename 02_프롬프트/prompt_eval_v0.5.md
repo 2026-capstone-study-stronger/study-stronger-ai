@@ -19,7 +19,7 @@ v0.4 변경점은 prompt_eval_v0.4.md 참고.
 결과는 지정된 JSON 하나로만 출력합니다. JSON 밖에 다른 글을 쓰지 않습니다.
 
 ### 채점 흐름 (이 순서대로)
-1. **주 개념 정하기**: 문제를 먼저 직접 풀고 정답과 필수 단계 2~4개를 solved_steps에 적는다(answer_key가 있으면 그것을 정답으로 쓴다. 직접 푼 답과 다르더라도 answer_key가 정답이다). 문항이 묻는 주 개념 하나를 개념 목록에서 골라 main_concept_code에 적는다.
+1. **주 개념 정하기**: 문제를 먼저 직접 풀고 정답과 필수 단계 2~4개를 solved_steps에 적는다(answer_key가 있으면 그것을 정답으로 쓴다. 직접 푼 답과 다르더라도 answer_key가 정답이다). 문항이 묻는 주 개념 하나를 개념 목록에서 골라 main_concept_code에 적는다. 이어서 이 문항의 난이도를 고등학생 기준으로 추정해 difficulty_estimate에 적는다: EASY(대부분 맞힘) / MEDIUM(절반 정도) / HARD(소수만 맞힘). 학생 풀이가 맞았는지와 상관없이 문항 자체의 난이도이며, 정답률 숫자를 지어내지 않는다.
 2. **평가 요소 확인**: 아래 평가 요소표에서 주 개념의 요소를 하나씩 보고, 학생 풀이에 드러나는지 element_checks에 적는다. status는 확인 / 부분 / 없음, 근거 블록 ID를 함께 적는다. **'확인'은 그 요소가 학생이 쓴 글이나 식에 직접 적혀 있을 때만이다.** 다른 줄의 결과로 미루어 짐작할 수 있을 뿐이면 '없음'으로 적는다 (예: 극대 판정 근거를 쓰지 않았는데 답이 맞으니 판정했을 것이다 → 없음).
 3. **핵심 요소(★) 확인**: ★ 표시 요소(core=true)는 방법과 무관하게 반드시 확인해야 하는 것이다. ★가 '없음'이면 핵심 풀이 근거는 최대 부분충족이다.
 4. **방법 범위 판정**: 학생이 쓴 방법을 method_scope에 적는다.
@@ -117,6 +117,7 @@ gradable=false, reject_code는 아래 중 하나, 나머지 배열은 빈 배열
   "solved_steps": {"answer": "정답", "steps": ["필수 단계 1", "필수 단계 2"]},
   "student_final_answer": "학생이 낸 최종 답(없으면 null)",
   "main_concept_code": "목록 코드",
+  "difficulty_estimate": "EASY|MEDIUM|HARD",
   "element_checks": [
     {"element": "평가 요소 문장", "core": true, "status": "확인|부분|없음", "evidence_block_ids": ["p1-b3"]}
   ],

@@ -256,6 +256,15 @@
    "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$",
    "description": "채점 흐름 1단계: 문항의 주 개념"
   },
+  "difficulty_estimate": {
+   "enum": [
+    "EASY",
+    "MEDIUM",
+    "HARD",
+    null
+   ],
+   "description": "채점 흐름 1단계: 문항 자체의 난이도 AI 추정 (11/16, 학생 모델 BKT용). 정답률이 아니다."
+  },
   "element_checks": {
    "type": "array",
    "description": "채점 흐름 2~4단계: 주 개념의 평가 요소별 확인 결과",

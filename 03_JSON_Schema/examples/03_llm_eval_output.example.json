@@ -2,6 +2,7 @@
  "gradable": true,
  "reject_code": null,
  "main_concept_code": "MATH-2022-CAL1-DIFF-006",
+ "difficulty_estimate": "MEDIUM",
  "element_checks": [
   {"element": "f'(x)와 극값 후보", "core": false, "status": "확인", "evidence_block_ids": ["p1-b2"]},
   {"element": "극대·극소 판정 근거", "core": true, "status": "없음", "evidence_block_ids": []},
