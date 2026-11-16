@@ -289,7 +289,7 @@ def run_evaluation(transcription: dict, answer_keys=None, sub_type: str = "PROBL
 def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None, client=None,
                  bank_path: str | None = None, mapping_db: str | None = None,
                  learner_store=None, learner_id: str | None = None,
-                 bank_paths=None, classification: str | None = None, use_candidates=None) -> dict:
+                 bank_paths=None, classification: str | None = None, use_candidates=None, learner_params=None) -> dict:
     """평가가 끝난 뒤 문항별 첨삭 (feedback-v0.1, 11/02 추가). 평가 저장 다음 단계에서 부른다.
     transcription: run_evaluation에 넣은 것과 같은 01
     evaluation_results: run_evaluation()["results"] (각 원소의 evaluation=02, rawOutput=03)
@@ -332,9 +332,9 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
         if learner_store is not None and learner_id:
             bkt = _bkt()
             state = learner_store.get(learner_id)
-            bkt.observe_evaluation(state, ev02, log=obs_rows)
+            bkt.observe_evaluation(state, ev02, params=learner_params, log=obs_rows)
             cands = [m["id"] for m in fb_data.misconceptions_for(ev.get("mainConceptId"))]
-            ctx = bkt.feedback_context(state, ev02, cands)
+            ctx = bkt.feedback_context(state, ev02, cands, params=learner_params)
         res, info = fb.build_feedback(item, ev, answer_key=key, client=client, bank=bank, learner_ctx=ctx)
         if ctx is not None:
             bkt.record_feedback(state, res, ctx)
