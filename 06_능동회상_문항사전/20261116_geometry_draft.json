@@ -27,7 +27,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-01"
           ],
@@ -39,16 +39,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-001-SA-01",
       "type": "SHORT_ANSWER",
@@ -85,7 +90,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-01"
           ],
@@ -97,44 +102,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-001-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '포물선'을 직접 설명하는 것은?",
+      "prompt": "y²=8x인 포물선의 초점 좌표는?",
       "options": [
         {
           "id": "1",
-          "text": "준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다."
+          "text": "(2,0)"
         },
         {
           "id": "2",
-          "text": "공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다."
+          "text": "(4,0)"
         },
         {
           "id": "3",
-          "text": "공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다."
+          "text": "(-2,0)"
         },
         {
           "id": "4",
-          "text": "거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다."
+          "text": "(0,2)"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '(2,0)'이다. 개념 근거: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -156,7 +167,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-01"
           ],
@@ -168,20 +179,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y²=8x인 포물선의 초점 좌표는?」의 정답은 '(2,0)'이다.",
       "options": [
         {
           "id": "O",
@@ -193,7 +209,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다.",
+      "explanation": "참이다. 정답은 '(2,0)'이다. 개념 근거: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -219,7 +235,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-01"
           ],
@@ -231,16 +247,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-001-ES-01",
       "type": "ESSAY",
@@ -290,7 +311,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-02"
           ],
@@ -302,16 +323,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-002-SA-01",
       "type": "SHORT_ANSWER",
@@ -348,7 +374,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-02"
           ],
@@ -360,44 +386,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-002-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '타원'을 직접 설명하는 것은?",
+      "prompt": "x²/25+y²/9=1인 타원에서 초점의 x좌표 절댓값은?",
       "options": [
         {
           "id": "1",
-          "text": "공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다."
+          "text": "5"
         },
         {
           "id": "2",
-          "text": "공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다."
+          "text": "3"
         },
         {
           "id": "3",
-          "text": "거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다."
+          "text": "-4"
         },
         {
           "id": "4",
-          "text": "두 초점까지 거리의 합이 일정한 자취이다."
+          "text": "4"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. 두 초점까지 거리의 합이 일정한 자취이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '4'이다. 개념 근거: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -419,7 +451,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-02"
           ],
@@ -431,20 +463,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-002-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: c²=a²+b²로 잘못 계산",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「x²/25+y²/9=1인 타원에서 초점의 x좌표 절댓값은?」의 정답은 '5'이다.",
       "options": [
         {
           "id": "O",
@@ -456,7 +493,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. c²=a²+b²로 잘못 계산. 교정 기준: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다.",
+      "explanation": "거짓이다. 정답은 '4'이다. 개념 근거: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -482,7 +519,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-02"
           ],
@@ -494,16 +531,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-002-ES-01",
       "type": "ESSAY",
@@ -553,7 +595,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-03"
           ],
@@ -565,16 +607,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-003-SA-01",
       "type": "SHORT_ANSWER",
@@ -611,7 +658,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-03"
           ],
@@ -623,44 +670,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-003-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '쌍곡선'을 직접 설명하는 것은?",
+      "prompt": "x²/9-y²/16=1인 쌍곡선에서 c는?",
       "options": [
         {
           "id": "1",
-          "text": "공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다."
+          "text": "4"
         },
         {
           "id": "2",
-          "text": "거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다."
+          "text": "-5"
         },
         {
           "id": "3",
-          "text": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다."
+          "text": "5"
         },
         {
           "id": "4",
-          "text": "공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다."
+          "text": "6"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '5'이다. 개념 근거: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -682,7 +735,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-03"
           ],
@@ -694,20 +747,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-003-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「x²/9-y²/16=1인 쌍곡선에서 c는?」의 정답은 '5'이다.",
       "options": [
         {
           "id": "O",
@@ -719,7 +777,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다.",
+      "explanation": "참이다. 정답은 '5'이다. 개념 근거: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -745,7 +803,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-03"
           ],
@@ -757,16 +815,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-003-ES-01",
       "type": "ESSAY",
@@ -816,7 +879,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-04"
           ],
@@ -828,16 +891,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-004-SA-01",
       "type": "SHORT_ANSWER",
@@ -874,7 +942,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-04"
           ],
@@ -886,44 +954,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-004-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '이차곡선의 접선'을 직접 설명하는 것은?",
+      "prompt": "원 x²+y²=25의 (3,4)에서 접선 방정식은?",
       "options": [
         {
           "id": "1",
-          "text": "거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다."
+          "text": "3x-4y=25"
         },
         {
           "id": "2",
-          "text": "접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다."
+          "text": "3x+4y=25"
         },
         {
           "id": "3",
-          "text": "공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다."
+          "text": "3x+4y=5"
         },
         {
           "id": "4",
-          "text": "공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다."
+          "text": "4x+3y=25"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "2번. 접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '3x+4y=25'이다. 개념 근거: 접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다. 사용한 공식의 접점 조건을 확인한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -945,7 +1019,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-04"
           ],
@@ -957,20 +1031,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 곡선 위에 있지 않은 점을 접점 공식에 대입",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「원 x²+y²=25의 (3,4)에서 접선 방정식은?」의 정답은 '3x+4y=5'이다.",
       "options": [
         {
           "id": "O",
@@ -982,7 +1061,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 곡선 위에 있지 않은 점을 접점 공식에 대입. 교정 기준: 접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다. 사용한 공식의 접점 조건을 확인한다.",
+      "explanation": "거짓이다. 정답은 '3x+4y=25'이다. 개념 근거: 접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다. 사용한 공식의 접점 조건을 확인한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1008,7 +1087,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하01-04"
           ],
@@ -1020,16 +1099,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-CONIC-004-ES-01",
       "type": "ESSAY",
@@ -1079,7 +1163,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-01"
           ],
@@ -1091,16 +1175,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-001-SA-01",
       "type": "SHORT_ANSWER",
@@ -1137,7 +1226,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-01"
           ],
@@ -1149,44 +1238,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-001-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '공간에서의 위치 관계'을 직접 설명하는 것은?",
+      "prompt": "공간의 두 직선이 만나지 않고 평행하지 않을 때 위치관계는?",
       "options": [
         {
           "id": "1",
-          "text": "공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다."
+          "text": "꼬인 위치"
         },
         {
           "id": "2",
-          "text": "벡터는 크기와 방향을 갖는다."
+          "text": "평행"
         },
         {
           "id": "3",
-          "text": "AB=OB-OA로 나타내고 좌표별로 연산한다."
+          "text": "수직"
         },
         {
           "id": "4",
-          "text": "a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다."
+          "text": "일치"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '꼬인 위치'이다. 개념 근거: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -1208,7 +1303,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-01"
           ],
@@ -1220,20 +1315,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「공간의 두 직선이 만나지 않고 평행하지 않을 때 위치관계는?」의 정답은 '꼬인 위치'이다.",
       "options": [
         {
           "id": "O",
@@ -1245,7 +1345,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다.",
+      "explanation": "참이다. 정답은 '꼬인 위치'이다. 개념 근거: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1271,7 +1371,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-01"
           ],
@@ -1283,16 +1383,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-001-ES-01",
       "type": "ESSAY",
@@ -1342,7 +1447,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-02",
             "12기하02-03"
@@ -1356,16 +1461,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-002-SA-01",
       "type": "SHORT_ANSWER",
@@ -1402,7 +1512,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-02",
             "12기하02-03"
@@ -1416,44 +1526,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-002-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '삼수선 정리와 정사영'을 직접 설명하는 것은?",
+      "prompt": "면적 10인 도형의 평면이 정사영 평면과 60°를 이룰 때 정사영 넓이는?",
       "options": [
         {
           "id": "1",
-          "text": "접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다."
+          "text": "6"
         },
         {
           "id": "2",
-          "text": "벡터는 크기와 방향을 갖는다."
+          "text": "4"
         },
         {
           "id": "3",
-          "text": "AB=OB-OA로 나타내고 좌표별로 연산한다."
+          "text": "-5"
         },
         {
           "id": "4",
-          "text": "공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다."
+          "text": "5"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '5'이다. 개념 근거: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -1475,7 +1591,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-02",
             "12기하02-03"
@@ -1489,20 +1605,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-002-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 서로 다른 수선의 발을 같은 점으로 처리 / 선분과 평면의 각을 평면 사이 각 대신 사용",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「면적 10인 도형의 평면이 정사영 평면과 60°를 이룰 때 정사영 넓이는?」의 정답은 '6'이다.",
       "options": [
         {
           "id": "O",
@@ -1514,7 +1635,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 서로 다른 수선의 발을 같은 점으로 처리 / 선분과 평면의 각을 평면 사이 각 대신 사용. 교정 기준: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다.",
+      "explanation": "거짓이다. 정답은 '5'이다. 개념 근거: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1540,7 +1661,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-02",
             "12기하02-03"
@@ -1554,16 +1675,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-002-ES-01",
       "type": "ESSAY",
@@ -1613,7 +1739,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-04",
             "12기하02-05"
@@ -1627,16 +1753,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-003-SA-01",
       "type": "SHORT_ANSWER",
@@ -1673,7 +1804,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-04",
             "12기하02-05"
@@ -1687,44 +1818,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-003-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '공간좌표와 구의 방정식'을 직접 설명하는 것은?",
+      "prompt": "중심 (1,2,3), 반지름 2인 구의 표준형 방정식 우변은?",
       "options": [
         {
           "id": "1",
-          "text": "접점이 주어진 표준형에서는 접선 공식을 쓰거나 직선과 곡선의 연립식의 중근 조건을 사용할 수 있다."
+          "text": "3"
         },
         {
           "id": "2",
-          "text": "벡터는 크기와 방향을 갖는다."
+          "text": "-4"
         },
         {
           "id": "3",
-          "text": "거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다."
+          "text": "4"
         },
         {
           "id": "4",
-          "text": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다."
+          "text": "5"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '4'이다. 개념 근거: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -1746,7 +1883,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-04",
             "12기하02-05"
@@ -1760,20 +1897,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-003-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「중심 (1,2,3), 반지름 2인 구의 표준형 방정식 우변은?」의 정답은 '4'이다.",
       "options": [
         {
           "id": "O",
@@ -1785,7 +1927,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다.",
+      "explanation": "참이다. 정답은 '4'이다. 개념 근거: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -1811,7 +1953,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하02-04",
             "12기하02-05"
@@ -1825,16 +1967,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-SPACE-003-ES-01",
       "type": "ESSAY",
@@ -1884,7 +2031,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-01"
           ],
@@ -1896,16 +2043,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-001-SA-01",
       "type": "SHORT_ANSWER",
@@ -1942,7 +2094,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-01"
           ],
@@ -1954,44 +2106,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-001-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '평면·공간벡터와 연산'을 직접 설명하는 것은?",
+      "prompt": "벡터 (1,2)+(3,4)는?",
       "options": [
         {
           "id": "1",
-          "text": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다."
+          "text": "(4,8)"
         },
         {
           "id": "2",
-          "text": "벡터는 크기와 방향을 갖는다."
+          "text": "(4,6)"
         },
         {
           "id": "3",
-          "text": "준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다."
+          "text": "(3,4)"
         },
         {
           "id": "4",
-          "text": "두 초점까지 거리의 합이 일정한 자취이다."
+          "text": "(2,2)"
         }
       ],
       "correctAnswer": "2",
-      "explanation": "2번. 벡터는 크기와 방향을 갖는다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '(4,6)'이다. 개념 근거: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2013,7 +2171,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-01"
           ],
@@ -2025,20 +2183,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-001-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 시작점이 다르면 같은 벡터가 아니라고 판단",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「벡터 (1,2)+(3,4)는?」의 정답은 '(3,4)'이다.",
       "options": [
         {
           "id": "O",
@@ -2050,7 +2213,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 시작점이 다르면 같은 벡터가 아니라고 판단. 교정 기준: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다.",
+      "explanation": "거짓이다. 정답은 '(4,6)'이다. 개념 근거: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2076,7 +2239,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-01"
           ],
@@ -2088,16 +2251,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-001-ES-01",
       "type": "ESSAY",
@@ -2147,7 +2315,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-02"
           ],
@@ -2159,16 +2327,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-002-SA-01",
       "type": "SHORT_ANSWER",
@@ -2205,7 +2378,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-02"
           ],
@@ -2217,44 +2390,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-002-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '위치벡터와 좌표 표현'을 직접 설명하는 것은?",
+      "prompt": "A=(1,2,3), B=(4,6,3)일 때 벡터 AB는?",
       "options": [
         {
           "id": "1",
-          "text": "AB=OB-OA로 나타내고 좌표별로 연산한다."
+          "text": "(3,4,0)"
         },
         {
           "id": "2",
-          "text": "준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다."
+          "text": "(-3,-4,0)"
         },
         {
           "id": "3",
-          "text": "두 초점까지 거리의 합이 일정한 자취이다."
+          "text": "(4,6,3)"
         },
         {
           "id": "4",
-          "text": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다."
+          "text": "(3,4,3)"
         }
       ],
       "correctAnswer": "1",
-      "explanation": "1번. AB=OB-OA로 나타내고 좌표별로 연산한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '(3,4,0)'이다. 개념 근거: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2276,7 +2455,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-02"
           ],
@@ -2288,20 +2467,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-002-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. AB=OB-OA로 나타내고 좌표별로 연산한다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「A=(1,2,3), B=(4,6,3)일 때 벡터 AB는?」의 정답은 '(3,4,0)'이다.",
       "options": [
         {
           "id": "O",
@@ -2313,7 +2497,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다.",
+      "explanation": "참이다. 정답은 '(3,4,0)'이다. 개념 근거: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2339,7 +2523,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-02"
           ],
@@ -2351,16 +2535,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-002-ES-01",
       "type": "ESSAY",
@@ -2410,7 +2599,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-03"
           ],
@@ -2422,16 +2611,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-003-SA-01",
       "type": "SHORT_ANSWER",
@@ -2468,7 +2662,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-03"
           ],
@@ -2480,44 +2674,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-003-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '벡터의 내적'을 직접 설명하는 것은?",
+      "prompt": "벡터 (1,2)·(3,4)의 값은?",
       "options": [
         {
           "id": "1",
-          "text": "준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다."
+          "text": "12"
         },
         {
           "id": "2",
-          "text": "두 초점까지 거리의 합이 일정한 자취이다."
+          "text": "10"
         },
         {
           "id": "3",
-          "text": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다."
+          "text": "-11"
         },
         {
           "id": "4",
-          "text": "a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다."
+          "text": "11"
         }
       ],
       "correctAnswer": "4",
-      "explanation": "4번. a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 '11'이다. 개념 근거: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2539,7 +2739,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-03"
           ],
@@ -2551,20 +2751,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-003-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 다음과 같은 풀이 판단은 언제나 타당하다: 내적을 벡터로 출력, 영벡터와의 각을 계산",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「벡터 (1,2)·(3,4)의 값은?」의 정답은 '12'이다.",
       "options": [
         {
           "id": "O",
@@ -2576,7 +2781,7 @@
         }
       ],
       "correctAnswer": "X",
-      "explanation": "잘못된 판단이다. 내적을 벡터로 출력, 영벡터와의 각을 계산. 교정 기준: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다.",
+      "explanation": "거짓이다. 정답은 '11'이다. 개념 근거: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2602,7 +2807,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-03"
           ],
@@ -2614,16 +2819,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-003-ES-01",
       "type": "ESSAY",
@@ -2673,7 +2883,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-04",
             "12기하03-05"
@@ -2687,16 +2897,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-004-SA-01",
       "type": "SHORT_ANSWER",
@@ -2733,7 +2948,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-04",
             "12기하03-05"
@@ -2747,44 +2962,50 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-004-MC-01",
       "type": "MULTIPLE_CHOICE",
-      "prompt": "다음 중 '벡터로 표현하는 직선·평면·구'을 직접 설명하는 것은?",
+      "prompt": "(1,0,0)을 지나고 방향벡터 (0,1,0)인 직선의 벡터 매개변수식은?",
       "options": [
         {
           "id": "1",
-          "text": "두 초점까지 거리의 합이 일정한 자취이다."
+          "text": "r=(0,1,0)+t(0,1,0)"
         },
         {
           "id": "2",
-          "text": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다."
+          "text": "r=(1,0,0)+t(0,0,1)"
         },
         {
           "id": "3",
-          "text": "점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다."
+          "text": "r=(1,0,0)+t(0,1,0)"
         },
         {
           "id": "4",
-          "text": "준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다."
+          "text": "r=(1,0,0)+t(1,0,0)"
         }
       ],
       "correctAnswer": "3",
-      "explanation": "3번. 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 나머지 선택지는 다른 개념에 해당한다.",
+      "explanation": "정답은 'r=(1,0,0)+t(0,1,0)'이다. 개념 근거: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다. 다른 보기는 해당 조건에서 성립하지 않는 값 또는 식이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
-        "partialScore": 0
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
       }
     },
     {
@@ -2806,7 +3027,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-04",
             "12기하03-05"
@@ -2820,20 +3041,25 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-004-TF-01",
       "type": "TRUE_FALSE",
-      "prompt": "다음 진술이 올바르면 O, 그렇지 않으면 X를 고르시오. 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다.",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「(1,0,0)을 지나고 방향벡터 (0,1,0)인 직선의 벡터 매개변수식은?」의 정답은 'r=(1,0,0)+t(0,1,0)'이다.",
       "options": [
         {
           "id": "O",
@@ -2845,7 +3071,7 @@
         }
       ],
       "correctAnswer": "O",
-      "explanation": "올바른 진술이다. 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다.",
+      "explanation": "참이다. 정답은 'r=(1,0,0)+t(0,1,0)'이다. 개념 근거: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다.",
       "grading": {
         "method": "EXACT_CHOICE_ID",
         "fullScore": 1,
@@ -2871,7 +3097,7 @@
         },
         "curriculum": {
           "organization": "NCIC",
-          "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99",
+          "url": "https://ncic.re.kr/",
           "achievementCodes": [
             "12기하03-04",
             "12기하03-05"
@@ -2885,16 +3111,21 @@
         "otherResources": [
           {
             "organization": "EBSMath",
-            "url": "https://www.ebsmath.co.kr/Series/seriesDetail?seriesSno=61",
-            "role": "TOPIC_OVERVIEW_NOT_QUESTION_ORIGIN"
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
           },
           {
-            "organization": "한국교육과정평가원 및 교육부",
-            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97621&lev=0&m=020501&opType=N&page=59&s=moe",
-            "role": "EXAM_SCOPE_CONTEXT_ONLY"
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
           }
         ],
-        "notice": "외부 사이트의 문항을 복제한 것이 아닌 자체 제작 초안. 원문 개념 및 성취기준을 근거로 작성했으며 교육 전문가 검증 전이다."
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
       },
       "id": "MATH-2022-GEO-VECTOR-004-ES-01",
       "type": "ESSAY",
@@ -2925,5 +3156,6 @@
         "autoGradeWithoutAI": false
       }
     }
-  ]
+  ],
+  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved."
 }
