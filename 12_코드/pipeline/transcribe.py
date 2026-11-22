@@ -19,6 +19,9 @@ from __future__ import annotations
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from contextvars import copy_context
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -146,26 +149,52 @@ def merge_chunks(parts: list[dict]) -> dict:
     return out
 
 
+def _chunk_outputs(preps, client, schema, validate, concurrency):
+    starts = list(range(0, len(preps), CHUNK))
+    if concurrency == 1 or len(starts) == 1:
+        for start in starts:
+            yield start, _transcribe_chunk(preps[start:start + CHUNK], client, schema, validate)
+        return
+    pool = ThreadPoolExecutor(max_workers=min(concurrency, len(starts)), thread_name_prefix='ai-transcribe')
+    futures = []
+    try:
+        # MAX_IMAGES / CHUNK limits this to four tasks. Results stay in page order
+        # so cross-chunk continuations and original-image coordinates are unchanged.
+        futures = [(start, pool.submit(copy_context().run, _transcribe_chunk, preps[start:start + CHUNK], client, schema, validate))
+                   for start in starts]
+        for start, future in futures:
+            yield start, future.result()
+    finally:
+        for _, future in futures:
+            future.cancel()
+        pool.shutdown(wait=True, cancel_futures=True)
+
+
 def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
     """사진들 → (전사 JSON, 사진별 전처리 정보, 호출 정보). 5장 넘으면 나눠 부르고 합친다."""
     if not images:
         raise ValueError("사진이 없습니다")
     if len(images) > MAX_IMAGES:
         raise ValueError(f"사진(쪽)은 최대 {MAX_IMAGES}장입니다")
+    # Legacy clients stay serial. The server's metered client supplies its shared
+    # concurrency budget for both transcription chunks and evaluation/feedback.
+    concurrency = getattr(client, 'transcription_concurrency', 1)
+    if isinstance(concurrency, bool) or not isinstance(concurrency, int) or not 1 <= concurrency <= 4:
+        raise ValueError('transcription_concurrency must be an integer from 1 to 4')
     preps = preps or [prepare_image(x) for x in images]
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     validate = make_validator(SCHEMA)
     parts, info = [], {"usage": {}, "calls": 0}
-    for start in range(0, len(preps), CHUNK):
-        tr_k, info_k = _transcribe_chunk(preps[start:start + CHUNK], client, schema, validate)
-        _renumber(tr_k, start)
-        parts.append(tr_k)
-        info["calls"] += 1
-        for k, v in info_k.get("usage", {}).items():
-            info["usage"][k] = info["usage"].get(k, 0) + v
-        for k, v in info_k.items():
-            if k != "usage":
-                info.setdefault(k, v)
+    with closing(_chunk_outputs(preps, client, schema, validate, concurrency)) as chunks:
+        for start, (tr_k, info_k) in chunks:
+            _renumber(tr_k, start)
+            parts.append(tr_k)
+            info["calls"] += 1
+            for k, v in info_k.get("usage", {}).items():
+                info["usage"][k] = info["usage"].get(k, 0) + v
+            for k, v in info_k.items():
+                if k != "usage":
+                    info.setdefault(k, v)
     tr = merge_chunks(parts)
 
     # 서버 품질 검사 결과를 합친다
