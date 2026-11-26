@@ -362,5 +362,11 @@ _a14 = wa.apply_confirmation(_pl.to_api_transcription(_t14, _chk, _sel, _meta))
 _lc = [b["lowConfidence"] for b in _a14["items"][0]["studentBlocks"]]
 check("14. 확인 화면에 띄운 줄은 확인됨 · 판독 불가 줄과 띄우지 않은 줄은 그대로 불확실", _lc == [False, True, True], _lc)
 
+# 15. 확인 화면에는 '판독 불가' 불확실 줄만 (11/26 decisions check_low_confidence=unreadable_only, 1,000건 61.4% → 43.0%)
+_t15 = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": [], "student_blocks": [
+    _lb(1, "$x=2$", True), _lb(2, "$y=$[판독 불가]", True), _lb(3, "$z=1$", False)]}]}
+_c15 = [c["blockId"] for c in _pl.find_check_items(_t15)]
+check("15. 판독 불가 줄만 확인 요청, 읽은 불확실 줄은 묻지 않음", _c15 == ["p1-b2"], _c15)
+
 print(f"\n결과: {len(PASS)}/{len(PASS) + len(FAIL)}")
 sys.exit(1 if FAIL else 0)
