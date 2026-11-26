@@ -299,36 +299,36 @@ if srv:
 else:
     print("건너뜀 10. 서버 검사 (SERVER_REPO 환경 변수 없음)")
 
-# 12. 사진 경계에 걸린 조각 제외 (11/26, transcribe-v0.2 규칙 12)
-import transcribe as _tx
+# 12. 전사 롤백 이전에 저장된 제외 문항은 조회·확인 계약에서 보존한다.
 import pipeline as _pl
-_b = lambda i, p=1: {"block_id": f"p{p}-b{i}", "page": p, "content": "x", "low_confidence": False, "role": "ATTEMPT", "role_evidence": ""}
-_tr = {"quality_flags": [], "items": [
-    {"item_label": None, "in_frame": "CUT_OFF", "cut_reason": "맨 위 앞 페이지 조각", "printed_blocks": [], "student_blocks": [_b(1)]},
-    {"item_label": "1", "in_frame": "FULL", "printed_blocks": [_b(2)], "student_blocks": [_b(3)]},
-    {"item_label": "6", "in_frame": "CUT_OFF", "cut_reason": "맨 아래 잘림", "printed_blocks": [_b(4)], "student_blocks": []}]}
-_tx.split_cut_off(_tr)
-check("12a. 잘린 조각 2개는 채점 대상에서 빠지고 excluded_items로", [it["item_label"] for it in _tr["items"]] == ["1"]
-      and [x["note"] for x in _tr["excluded_items"]] == ["맨 위 앞 페이지 조각", "맨 아래 잘림"])
-_api = _pl.to_api_transcription(_tr, [], [{"item_label": "1", "decision": "AUTO", "final_answer": None, "answer_only_correction": False, "confirm_question": None}])
-check("12b. 01에 excludedItems, 스키마 통과, 확인 뒤에도 유지", len(_api["items"]) == 1 and _api["excludedItems"][0]["reason"] == "CUT_OFF"
-      and _pl.from_api_transcription(_api)["excluded_items"][1]["item_label"] == "6")
+
+def fixture_block(i):
+    return {
+        "block_id": f"p1-b{i}", "page": 1, "content": "x",
+        "low_confidence": False, "role": "ATTEMPT", "role_evidence": "",
+    }
+
+_tr = {
+    "quality_flags": [],
+    "items": [{"item_label": "1", "printed_blocks": [fixture_block(2)],
+               "student_blocks": [fixture_block(3)]}],
+    "excluded_items": [
+        {"item_label": None, "reason": "CUT_OFF", "note": "맨 위 앞 페이지 조각", "pages": [1]},
+        {"item_label": "6", "reason": "CUT_OFF", "note": "맨 아래 잘림", "pages": [1]},
+    ],
+}
+_api = _pl.to_api_transcription(_tr, [], [
+    {"item_label": "1", "decision": "AUTO", "final_answer": None,
+     "answer_only_correction": False, "confirm_question": None},
+])
+check("12a. 이전 제외 문항을 01 계약에서 보존", _pl.from_api_transcription(_api)["excluded_items"] == _tr["excluded_items"])
 try:
-    wa.check_contract("transcription", _api); _ok = True
+    wa.check_contract("transcription", _api)
+    _ok = True
 except Exception as _e:
-    _ok = False; print("   ", _e)
-check("12c. excludedItems가 든 01이 계약 검사 통과", _ok)
-_all = {"quality_flags": [], "items": [{"item_label": None, "in_frame": "CUT_OFF", "printed_blocks": [], "student_blocks": [_b(1)]}]}
-_tx.split_cut_off(_all)
-check("12d. 모든 문항이 잘렸으면 빼지 않음 (채점할 문항 0개 방지)", len(_all["items"]) == 1 and not _all["excluded_items"])
-_m = _tx.merge_chunks([{"quality_flags": [], "items": [{"item_label": "3", "in_frame": "FULL", "printed_blocks": [], "student_blocks": [_b(1)]}]},
-                       {"quality_flags": [], "items": [{"item_label": "3", "in_frame": "CUT_OFF", "printed_blocks": [], "student_blocks": [_b(1, 6)]}]}])
-check("12e. 다음 장으로 이어진 같은 번호 문항은 온전한 문항", _m["items"][0].get("in_frame") == "FULL" and len(_m["items"][0]["student_blocks"]) == 2)
-_np = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": [_b(1)], "student_blocks": [_b(2)]},
-                                      {"item_label": None, "printed_blocks": [_b(3)], "student_blocks": []}]}
-_tx.split_cut_off(_np)
-check("12f. 학생 풀이 없는 인쇄물 문항도 제외 (서버가 작업 전체를 실패 처리하지 않게)", len(_np["items"]) == 1
-      and _np["excluded_items"][0]["reason"] == "NO_STUDENT_WORK")
+    _ok = False
+    print("   ", _e)
+check("12b. 이전 제외 문항을 포함한 01 계약 검사 통과", _ok)
 
 # 13. 표현상 생략은 등급 유지 (11/26, eval-v0.6 omission_kind · llm_to_api PRESENTATION_OMISSION)
 sys.path.insert(0, str(HERE.parents[1] / "03_JSON_Schema"))

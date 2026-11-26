@@ -25,5 +25,3 @@ jobs:
         run: python3 12_코드/pipeline/test_pipeline.py
       - name: 서버 연동 어댑터 (계약·PDF·실패 처리)
         run: python3 12_코드/pipeline/test_worker_adapter.py
-      - name: 전사 묶음 병렬 처리와 페이지 순서
-        run: python3 12_코드/pipeline/test_transcription_concurrency.py
