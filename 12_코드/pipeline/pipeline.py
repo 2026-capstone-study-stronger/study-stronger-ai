@@ -78,6 +78,12 @@ def find_check_items(tr: dict) -> list[dict]:
     """「읽은 내용 확인」에 띄울 줄: 수식 연결 검사 의심 줄 먼저, 다음 전사 불확실 블록. 최대 3개."""
     import line_check as lc
     blocks = {b["block_id"]: b for it in tr["items"] for b in it["student_blocks"]}
+    # 각 문항의 마지막 풀이 줄(그림·표시 설명 제외) = 최종 답이 있을 가능성이 큰 줄
+    answer_lines = set()
+    for it in tr["items"]:
+        att = [b for b in it["student_blocks"] if not b["content"].lstrip().startswith("[")]
+        if att:
+            answer_lines.add(att[-1]["block_id"])
     out, seen = [], set()
     try:
         _, pairs = lc.check_transcription("submission", tr)
@@ -101,8 +107,10 @@ def find_check_items(tr: dict) -> list[dict]:
         if b["content"].lstrip().startswith("["):
             continue
         if b.get("low_confidence") and not any(c["blockId"] == bid for c in out):
-            # 11/26: '판독 불가'가 없는 불확실 줄은 학생에게 묻지 않는다 (decisions check_low_confidence, 확인 요청 61.4% → 42.7%)
-            if load_decisions().get("check_low_confidence", "all") == "unreadable_only" and "판독 불가" not in b["content"]:
+            # 11/26: 확인 부담 줄이기 (decisions check_low_confidence). 1,000건 실측 확인 요청 비율
+            #   all 61.4% · answer_line 50.0% (판독 불가 줄 + 각 문항의 마지막 답 줄) · unreadable_only 43.0%
+            mode = load_decisions().get("check_low_confidence", "all")
+            if mode != "all" and "판독 불가" not in b["content"] and not (mode == "answer_line" and bid in answer_lines):
                 continue
             lines = [l for l in b["content"].split("\n")]
             idx = next((i for i, l in enumerate(lines) if "판독 불가" in l), None)   # 읽지 못한 줄이 있으면 그 줄만

@@ -14,6 +14,6 @@
  "_answer_only_message": "확정 (10/23 지환·대경). 산출물 평가에만 적용",
  "presentation_omission": "advisory",
  "_presentation_omission": "11/26 — advisory: 표현상 생략(결론 문장·표준 계산 절차·대입식·공식 형태·기호)만 있으면 핵심 풀이 근거를 낮추지 않고 보완 권장으로 표시 (eval-v0.6 omission_kind) / penalize: 예전처럼 모델 판정 그대로",
- "check_low_confidence": "unreadable_only",
- "_check_low_confidence": "11/26 — unreadable_only: 학생 확인 화면에는 '판독 불가'가 남은 불확실 줄만 띄운다(수식 연결 불일치·최종 답 질문은 그대로). 1,000건 실측 확인 요청 61.4% → 42.7%. 다른 불확실 줄은 표시만 남고 첨삭이 계산·표기 진단을 하지 않는다 / all: 예전처럼 불확실 줄 모두"
+ "check_low_confidence": "answer_line",
+ "_check_low_confidence": "11/26 — 학생 확인 화면에 띄울 불확실 줄 (1,000건 실측). answer_line: '판독 불가'가 남은 줄 + 각 문항의 마지막 답 줄 → 확인 요청 61.4% → 50.0%, 답이 다르게 읽힌 오탐 59건 중 46건·놓친 오답 27건 중 17건은 계속 확인 화면에 뜸 / unreadable_only: 43.0%, 44건·14건 / all: 예전처럼 모두 61.4%, 53건·22건. 수식 연결 불일치와 최종 답 질문은 모든 모드에서 그대로"
 }
