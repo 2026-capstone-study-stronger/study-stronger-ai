@@ -372,5 +372,64 @@ _t15b = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": []
 _c15b = [c["blockId"] for c in _pl.find_check_items(_t15b)]
 check("15b. 마지막 답 줄이 불확실하면 확인 요청", _c15b == ["p1-b3"], _c15b)
 
+# 16. 미적분 세션에 경우의 수 문항을 함께 제출하는 경우
+counting_concept = "MATH-2022-CM1-COUNT-002"
+mixed = copy.deepcopy(tr2)
+mixed["items"].append({
+    "itemLabel": "2",
+    "printedBlocks": [{"blockId": "p1-b20", "page": 1, "content": "책 3권을 나란히 놓는 경우의 수를 구하시오."}],
+    "studentBlocks": [{"blockId": "p1-b21", "page": 1, "content": "$3!=6$", "role": "ATTEMPT",
+                       "lowConfidence": False, "edited": False}],
+})
+mixed["finalSelection"].append(dict(mixed["finalSelection"][0], itemIndex=1, itemLabel="2", finalAnswer="6"))
+wa.check_contract("transcription", mixed)
+off_topic = dict(unread, reject_code="OFF_TOPIC")
+counting_result = dict(pl.mock_responder("evaluation"), main_concept_code=counting_concept,
+                       errors=[], concepts=[], element_checks=[])
+
+
+def grade_mixed(responses, only_items=None, unit_code="MATH-2022-CAL1-LIMIT"):
+    responses = iter(responses)
+    requests = []
+    client = AIClient(key="test-only", mock=False)
+
+    def respond(body):
+        requests.append(body)
+        return {"content": [{"type": "text", "text": json.dumps(next(responses))}],
+                "usage": {"input_tokens": 5}, "stop_reason": "end_turn"}
+
+    client._post = respond
+    result = wa.run_evaluation(mixed, {0: "5", 1: "6"}, unit_code=unit_code, client=client, only_items=only_items)
+    return result, requests
+
+
+graded, sent = grade_mixed([pl.mock_responder("evaluation"), off_topic, counting_result])
+rows = graded["results"]
+check("16a. 다른 과목의 문항만 다시 평가해 두 문항 모두 완료",
+      [(row["itemIndex"], row["status"]) for row in rows] == [(0, "COMPLETED"), (1, "COMPLETED")]
+      and rows[1]["evaluation"]["evaluation"]["mainConceptId"] == counting_concept
+      and graded["usage"]["input_tokens"] == 15 and len(sent) == 3)
+check("16b. 재평가의 실제 문항·확인한 답 유지와 전체 수학 개념 목록",
+      counting_concept not in sent[1]["system"][0]["text"]
+      and counting_concept in sent[2]["system"][0]["text"]
+      and all("책 3권" in call["messages"][0]["content"] and "정답(answer_key): 6" in call["messages"][0]["content"]
+              for call in sent[1:]))
+check("16c. 전체 로컬 검증과 별개인 구조화 출력 요청은 보내지 않음",
+      all("output_config" not in call for call in sent))
+regraded, sent = grade_mixed([dict(counting_result, main_concept_code=None), counting_result], [1])
+check("16d. 주 개념을 찾지 못한 문항에 전체 목록을 한 번 사용",
+      len(sent) == 2 and regraded["results"][0]["rawOutput"]["main_concept_code"] == counting_concept)
+rejected, sent = grade_mixed([off_topic, off_topic], [1])
+check("16e. 전체 수학 평가도 범위 밖이면 OFF_TOPIC을 유지",
+      len(sent) == 2 and rejected["results"][0]["status"] == "REJECTED"
+      and rejected["results"][0]["evaluation"]["error"]["errorCode"] == "OFF_TOPIC")
+rejected, sent = grade_mixed([unread], [1])
+check("16f. 판독 불가 문항은 범위를 넓혀 다시 물을 필요가 없음",
+      len(sent) == 1 and rejected["results"][0]["evaluation"]["error"]["errorCode"] == "UNREADABLE")
+regraded, sent = grade_mixed([{"gradable": True}, counting_result], [1], unit_code=None)
+check("16g. 일반 JSON 형식 오류도 재시도하고 원래 스키마로 검증",
+      len(sent) == 2 and "[형식 검사 실패]" in sent[1]["messages"][0]["content"]
+      and regraded["results"][0]["status"] == "COMPLETED")
+
 print(f"\n결과: {len(PASS)}/{len(PASS) + len(FAIL)}")
 sys.exit(1 if FAIL else 0)
