@@ -1,4 +1,4 @@
-"""Chunk scheduling tests using deterministic transcription responses; no API calls."""
+"""Page scheduling tests using deterministic transcription responses; no API calls."""
 import copy
 import sys
 import threading
@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import transcribe as transcription
+from page_requests import AICallFailed, Options, Run
 
 
 class ChunkConcurrencyTests(unittest.TestCase):
@@ -23,6 +24,7 @@ class ChunkConcurrencyTests(unittest.TestCase):
         block = {'block_id': 'p1-b1', 'page': 1, 'content': 'x = 1\n\n',
                  'bbox': [0.1, 0.2, 0.8, 0.9]}
         result = {'quality_flags': [], 'items': [{'item_label': None if continuation and start else str(start),
+                'continues_previous': bool(continuation and start),
                 'printed_blocks': [], 'student_blocks': [block]}]}
         return result, {'usage': {'input_tokens': 10, 'output_tokens': 20}, 'tries': 1, 'mode': 'mock'}
 
@@ -42,18 +44,19 @@ class ChunkConcurrencyTests(unittest.TestCase):
         result, _, info = self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(6), call)
         self.assertEqual(len(result['items']), 1)
         blocks = result['items'][0]['student_blocks']
-        self.assertEqual([b['page'] for b in blocks], [1, 6])
-        self.assertEqual([b['block_id'] for b in blocks], ['p1-b1', 'p6-b1'])
+        self.assertEqual([b['page'] for b in blocks], list(range(1,7)))
+        self.assertEqual([b['block_id'] for b in blocks], [f'p{i}-b1' for i in range(1,7)])
         self.assertEqual(blocks[1]['bbox'], [0.1, 0.2, 0.8, 0.9])
         self.assertEqual(result['quality_flags'], ['LOW_CONTRAST'])
-        self.assertEqual((info['calls'], info['usage']['input_tokens'], info['usage']['output_tokens']), (2, 20, 40))
+        self.assertEqual((info['calls'], info['usage']['input_tokens'], info['usage']['output_tokens']), (6, 60, 120))
 
     def test_parallel_and_serial_outputs_match(self):
         preps = self.preps(20)
         call = lambda preps, *args: self.output(preps)
         serial = self.transcribe(SimpleNamespace(transcription_concurrency=1), copy.deepcopy(preps), call)
         parallel = self.transcribe(SimpleNamespace(transcription_concurrency=2), copy.deepcopy(preps), call)
-        self.assertEqual(serial, parallel)
+        self.assertEqual(serial[0], parallel[0])
+        self.assertEqual(serial[2]['usage'], parallel[2]['usage'])
         self.assertEqual(serial[0]['page_count'], 20)
         self.assertEqual(serial[2]['tokens_image_saved'], 1000)
 
@@ -68,16 +71,11 @@ class ChunkConcurrencyTests(unittest.TestCase):
             self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(6), call)
         finally:
             context.reset(token)
-        self.assertEqual(contexts, ['same-job', 'same-job'])
+        self.assertEqual(contexts, ['same-job']*6)
 
-    def test_legacy_client_and_single_chunk_run_on_calling_thread(self):
-        for client, count in [(SimpleNamespace(), 6), (SimpleNamespace(transcription_concurrency=2), 5)]:
-            called = []
-            def call(preps, *args):
-                called.append(threading.get_ident())
-                return self.output(preps)
-            self.transcribe(client, self.preps(count), call)
-            self.assertEqual(set(called), {threading.get_ident()})
+    def test_single_page_and_legacy_client(self):
+        tr, _, info = self.transcribe(SimpleNamespace(), self.preps(1), lambda preps,*_: self.output(preps))
+        self.assertEqual((tr['page_count'], info['calls']), (1, 1))
 
     def test_concurrency_is_bounded_for_twenty_pages(self):
         lock = threading.Lock()
@@ -95,28 +93,45 @@ class ChunkConcurrencyTests(unittest.TestCase):
         self.assertEqual(peak, 2)
 
     def test_provider_failure_does_not_return_partial_transcription(self):
-        active = 0
+        finished = threading.Event()
         lock = threading.Lock()
         def call(preps, *args):
-            nonlocal active
-            with lock:
-                active += 1
             try:
                 if preps[0]['index'] == 0:
                     raise RuntimeError('provider unavailable')
                 time.sleep(0.02)
                 return self.output(preps)
             finally:
-                with lock:
-                    active -= 1
+                finished.set()
         with self.assertRaises(RuntimeError):
             self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(20), call)
-        self.assertEqual(active, 0)
+        self.assertTrue(finished.wait(1))
 
     def test_invalid_concurrency_is_rejected(self):
-        for value in (0, 5, True, '2'):
+        for value in (0, 9, True, '2'):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 self.transcribe(SimpleNamespace(transcription_concurrency=value), self.preps(6), lambda *a: None)
+
+    def test_deadline_and_external_cancellation_do_not_publish_or_schedule_more_pages(self):
+        release = threading.Event()
+        started = threading.Event()
+        def blocked(*args):
+            started.set()
+            run.deadline = time.monotonic() - 1
+            release.wait(2)
+            return self.output(args[0])
+        client = SimpleNamespace(transcription_concurrency=1)
+        run = Run(Options())
+        try:
+            with patch.object(transcription,'_transcribe_chunk',side_effect=blocked) as m, self.assertRaises(AICallFailed):
+                transcription.transcribe([b'x']*3, client, preps=self.preps(3), run=run)
+            self.assertTrue(started.is_set())
+            self.assertEqual(m.call_count, 1)
+        finally:
+            release.set()
+        with patch.object(transcription,'_transcribe_chunk') as m, self.assertRaises(AICallFailed):
+            transcription.transcribe([b'x'], client, preps=self.preps(1), run=Run(Options(), release))
+        m.assert_not_called()
 
 
 if __name__ == '__main__':

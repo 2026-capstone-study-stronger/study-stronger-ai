@@ -1,0 +1,15 @@
+[
+  {"id":"tablet","subject":"공통수학1","label":"1","style":"tablet","steps":["$x^{2}+2x+1=(x+1)^{2}$","$x=-1$"]},
+  {"id":"pencil","subject":"공통수학1","label":"2","style":"faint","steps":["$\\frac{1}{\\frac{2}{3}}=\\frac{3}{2}$","$a_{2}=a_{1}^{2}$"]},
+  {"id":"pen","subject":"공통수학2","label":"3","style":"blue","steps":["$|x-1|\\leq 2$","$-1\\leq x\\leq3$"]},
+  {"id":"sigma","subject":"대수","label":"4","style":"blue","steps":["$\\sum_{i=1}^{n} i=\\frac{n(n+1)}{2}$"]},
+  {"id":"limits","subject":"미적분Ⅰ","label":"5","style":"faint","steps":["$\\lim_{x\\to0}\\frac{\\sin{x}}{x}=1$","$f^{\\prime}(x)=2x$"]},
+  {"id":"integral","subject":"미적분Ⅱ","label":"6","style":"tablet","steps":["$\\int_{0}^{2}x^{2}\\,dx=\\frac{8}{3}$","$\\int x^{3}\\,dx=\\frac{x^{4}}{4}+C$"]},
+  {"id":"chance","subject":"확률과 통계","label":"7","style":"blue","steps":["$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$","${}_{5}C_{2}=10$"]},
+  {"id":"vector","subject":"기하","label":"8","style":"tablet","steps":["$\\vec{v}=(1,-2)$","$\\vec{u}\\cdot\\vec{v}=0$"]},
+  {"id":"matrix","subject":"공통수학1","label":"9","style":"matrix","steps":["$A=\\begin{pmatrix}1&0\\\\-2&3\\end{pmatrix}$"]},
+  {"id":"graph","subject":"기하","label":"10","style":"graph","steps":["$A=(1,2)$"],"manual":["x·y축","표시점 A(1,2)","원점에서 A까지 선분","추정한 직교·각도 없음"]},
+  {"id":"correction","subject":"대수","label":"11","style":"correction","steps":["[줄 그어 지움] $2^{3}=6$","$2^{3}=8$"],"wrong":[0]},
+  {"id":"mixed","subject":"공통수학2","label":"12","style":"mixed","printed":"$f(x)=x+1$","steps":["$f(2)=2+1=4$"],"wrong":[0]},
+  {"id":"continued","subject":"공통수학2","label":"12","style":"continued","steps":["$f(f(2))=5$"],"wrong":[0]}
+]

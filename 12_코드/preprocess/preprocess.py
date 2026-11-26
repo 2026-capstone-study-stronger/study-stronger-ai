@@ -62,7 +62,7 @@ def measure(img) -> dict:
     gray = to_gray(img)
     h, w = gray.shape
     s = MAX_LONG / max(h, w)
-    g = cv2.resize(gray, (round(w * s), round(h * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+    g = cv2.resize(gray, (max(1, round(w * s)), max(1, round(h * s))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
 
     # 밝기·대비
     flat = np.sort(g.ravel())
@@ -144,7 +144,7 @@ def content_box(img, margin_ratio=0.02):
 def model_view(w, h):
     """모델이 실제로 보는 크기와 토큰 (가정 상수 기준)."""
     s = min(1.0, MAX_LONG / max(w, h), math.sqrt(MAX_PIXELS / (w * h)))
-    W, H = int(w * s), int(h * s)
+    W, H = max(1, int(w * s)), max(1, int(h * s))
     return {"scale": round(s, 3), "w": W, "h": H, "tokens": round(W * H * TOKENS_PER_PIXEL)}
 
 
@@ -166,6 +166,16 @@ def crop_report(img) -> dict:
 PDF_MAX_SIDE = 2000      # PDF 쪽을 이미지로 바꿀 때 긴 변 (모델이 보는 1568px보다 조금 크게 → 여백 자르기 후에도 글씨 해상도 유지)
 
 
+def render_page(page, *, dpi=None, max_side=PDF_MAX_SIDE, quality=90):
+    import pymupdf
+    w, h = page.rect.width, page.rect.height
+    zoom = min(max_side / max(w, h), math.sqrt(4_500_000 / (w * h)))
+    if dpi is not None:
+        zoom = min(zoom, dpi / 72)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), colorspace=pymupdf.csRGB, alpha=False)
+    return pix.tobytes("jpeg", jpg_quality=quality)
+
+
 def pdf_to_images(pdf, pages=None, max_side=PDF_MAX_SIDE, quality=90) -> list[bytes]:
     """PDF(경로 또는 bytes) → 쪽마다 JPEG bytes. 11/5 연동(결정 D5): 서버 워커가 PDF 제출을 사진처럼 넘길 때 쓴다.
     pages: 1부터 시작하는 쪽 번호 목록(서버의 selected_pages). None이면 전체.
@@ -173,15 +183,12 @@ def pdf_to_images(pdf, pages=None, max_side=PDF_MAX_SIDE, quality=90) -> list[by
     import pymupdf
     doc = pymupdf.open(stream=bytes(pdf), filetype="pdf") if isinstance(pdf, (bytes, bytearray)) else pymupdf.open(str(pdf))
     try:
-        nums = pages or range(1, doc.page_count + 1)
+        nums = range(1, doc.page_count + 1) if pages is None else pages
         out = []
         for n in nums:
             if not 1 <= n <= doc.page_count:
                 raise ValueError(f"PDF에 {n}쪽이 없습니다 (전체 {doc.page_count}쪽)")
-            page = doc[n - 1]
-            zoom = max_side / max(page.rect.width, page.rect.height)
-            pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), colorspace=pymupdf.csRGB, alpha=False)
-            out.append(pix.tobytes("jpeg", jpg_quality=quality))
+            out.append(render_page(doc[n - 1], max_side=max_side, quality=quality))
         return out
     finally:
         doc.close()
