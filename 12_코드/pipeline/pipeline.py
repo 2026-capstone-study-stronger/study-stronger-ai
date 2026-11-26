@@ -56,6 +56,13 @@ ELEMENT_FILES = "평가요소표_*_v0.json"   # 11/12 전 과목: 공통수학1�
 MOCK_DIR = HERE / "mock"
 ALL_COURSES = "ALL"   # 단원 미지정: 특정 과정을 가정하지 않고 고등 수학 전체 개념 목록으로 평가 (10/27 팀 리뷰 반영)
 NO_ELEMENTS = "(이 과정의 평가 요소표는 아직 없습니다. 루브릭 정의와 특별 규칙으로 판단하고, element_checks에는 문제를 풀 때 꼭 필요한 단계를 요소로 적으세요.)"
+SCOPE_GUIDANCE = """
+세션의 과목·단원은 참고 정보다. 한 제출에 여러 수학 과목의 문항이 섞일 수 있다.
+인쇄된 문제나 학생 풀이에 수학 학습 내용이 있으면 실제 문항에 따라 판단한다.
+OFF_TOPIC은 문제와 풀이 모두 수학 학습과 무관할 때만 쓴다.
+문항에 맞는 주 개념이 제공된 목록에 없으면 main_concept_code는 null로 두고, 맞는 개념과 평가 요소만 기록한다.
+전체 과목 목록이 주어지면 문항의 실제 과목에서 개념과 평가 요소를 고르고, 그 과목을 기준으로 풀이 방법의 범위를 판단한다.
+""".strip()
 MAX_CHECK_ITEMS = 3            # 피그마 「읽은 내용 확인」: 최대 3개
 
 
@@ -287,10 +294,14 @@ def _fixed(unit_code: str | None = None):
         left = re.findall(r"\{\{\w+\}\}", system)
         if left:
             raise ValueError(f"채우지 못한 자리표시자 {left}")
-        _FIXED[course] = {"system": system, "user": text.split("## [User]", 1)[1].strip(), "unit_name": info["unit_name"]}
+        _FIXED[course] = {
+            "system": f"{system}\n\n{SCOPE_GUIDANCE}",
+            "user": text.split("## [User]", 1)[1].strip(),
+            "unit_name": info["unit_name"],
+            "concept_codes": frozenset(r["개념코드"] for r in info["rows"]),
+        }
     if "_common" not in _FIXED:
-        _FIXED["_common"] = {"names": load_names(CONCEPTS), "validate": make_validator(EVAL_SCHEMA),
-                             "schema": json.loads(EVAL_SCHEMA.read_text(encoding="utf-8"))}
+        _FIXED["_common"] = {"names": load_names(CONCEPTS), "validate": make_validator(EVAL_SCHEMA)}
     f = dict(_FIXED[course])
     if unit_code and unit_code != course:              # 대단원 이름은 user 쪽에만 들어가므로 단원마다 다시 계산
         f["unit_name"] = unit_info(unit_code)["unit_name"]
@@ -327,12 +338,12 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
     meta: submissionId, transcriptionId, transcriptionVersion, evaluationIds({itemIndex: uuid}, 선택)"""
     import final_select as fs
     client = client or make_client()
-    f = _fixed(unit_code)
     d = load_decisions()
     meta = meta or {}
     sels = fs.select(tr)
     ev_in = fs.to_eval_input(tr, sels)
     results, usage, t0 = [], {}, time.time()
+    scopes = (unit_code, None) if unit_code else (None,)
     def pick(mapping, idx, label):
         if not isinstance(mapping, dict):
             return mapping
@@ -354,8 +365,22 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
         eid = (meta.get("evaluationIds") or {}).get(idx) or str(uuid.uuid4())
         fmeta = {"submissionId": meta.get("submissionId"), "evaluationId": eid}
         try:
-            o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type, unit_code), f["validate"],
-                                      max_tokens=8000, schema=f["schema"])
+            for scope in scopes:
+                f = _fixed(scope)
+                # Claude rejects the compiled grading grammar. Use the already
+                # supported JSON path with the full local validator and retry.
+                o, info = client.ask_json("evaluation", f["system"], build_eval_user(item_tr, key, sub_type, scope),
+                                          f["validate"], max_tokens=8000)
+                for k, v in info.get("usage", {}).items():
+                    usage[k] = usage.get(k, 0) + v
+                if scope is None:
+                    break
+                # The selected course provides a smaller rubric, but does not
+                # determine which math problems can be graded.
+                needs_full_catalog = (o.get("main_concept_code") not in f["concept_codes"] if o["gradable"]
+                                      else o.get("reject_code") == "OFF_TOPIC")
+                if not needs_full_catalog:
+                    break
         except AIOutputInvalid as ex:
             for k, v in ex.usage.items():
                 usage[k] = usage.get(k, 0) + v
@@ -366,8 +391,6 @@ def evaluate_stage(tr: dict, answer_key=None, sub_type="PROBLEM_SOLVING", studen
             results.append({"itemIndex": idx, "itemLabel": label, "result": failure_result(fmeta, "FAILED", "PROVIDER_ERROR", str(ex)),
                             "rawOutput": None})
             continue
-        for k, v in info.get("usage", {}).items():
-            usage[k] = usage.get(k, 0) + v
         m = {"submissionId": meta.get("submissionId") or str(uuid.uuid4()), "evaluationId": eid,
              "completedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "_tid": meta.get("transcriptionId") or str(uuid.uuid4()), "_model": client.model,
