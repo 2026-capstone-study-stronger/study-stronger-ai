@@ -39,10 +39,6 @@
        "null"
       ]
      },
-     "continues_previous": {
-      "type": "boolean",
-      "description": "Only when this page visibly marks a continuation"
-     },
      "in_frame": {
       "enum": [
        "FULL",

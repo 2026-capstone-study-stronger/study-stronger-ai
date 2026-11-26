@@ -91,11 +91,7 @@ def find_check_items(tr: dict) -> list[dict]:
         att = [b for b in it["student_blocks"] if not b["content"].lstrip().startswith("[")]
         if att:
             answer_lines.add(att[-1]["block_id"])
-    # Explicit unresolved readings must not be hidden by the optional math-consistency heuristic.
-    out = [{"checkId": f"c{i+1}", "blockId": b["block_id"], "page": b["page"], "bbox": b.get("bbox"),
-            "aiReading": b["content"], "lineIndex": None, "reason": "LOW_CONFIDENCE"}
-           for i, b in enumerate(b for b in blocks.values() if b.get("_review"))]
-    seen = {c["blockId"] for c in out}
+    out, seen = [], set()
     try:
         _, pairs = lc.check_transcription("submission", tr)
     except Exception:                      # antlr4 없음 등 → 검사 생략 (채점은 계속)
@@ -189,13 +185,13 @@ def needs_student_check(api: dict) -> bool:
     return bool(api.get("checkItems")) or any(s.get("decision") == "ASK" for s in api.get("finalSelection", []))
 
 
-def transcribe_stage(images, client=None, meta=None, *, run=None) -> dict:
-    """images: up to 20 selected page images; preview and grader payloads stay unchanged."""
+def transcribe_stage(images, client=None, meta=None) -> dict:
+    """images: 사진 경로/bytes 목록 (PDF는 preprocess.pdf_to_images로 먼저 바꿈). 최대 20장, 5장씩 나눠 전사."""
     import final_select as fs
     from transcribe import transcribe
     client = client or make_client()
     t0 = time.time()
-    tr, preps, info = transcribe(images, client, manifest=(meta or {}).get("pages"), run=run)
+    tr, preps, info = transcribe(images, client)
     checks = find_check_items(tr)
     selections = fs.select(tr)
     return {
@@ -206,7 +202,7 @@ def transcribe_stage(images, client=None, meta=None, *, run=None) -> dict:
         "finalSelection": selections,
         "retakeRecommended": any(p["retake_recommended"] for p in preps),
         "preprocess": preps,
-        "usage": info.get("usage", {}), "seconds": round(time.time() - t0, 1), "metrics": info,
+        "usage": info.get("usage", {}), "seconds": round(time.time() - t0, 1),
     }
 
 

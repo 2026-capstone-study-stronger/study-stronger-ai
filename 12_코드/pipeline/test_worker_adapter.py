@@ -7,7 +7,7 @@
   1. 사진 1장 → 전사 01(v1, OCR) 계약 통과 · 확인 필요(7+k 오독)
   2. 학생 확인 → 01(v2, USER_EDIT, confirmed) · 확인 항목 비움 · 없는 문항 번호는 거부
   3. 평가 → 02 계약 통과 · itemIndex/itemLabel · transcriptionVersion 2 · 같은 작업·시도면 같은 평가 ID · 쪽 이미지 · 실패 문항만 재시도 · 자체 검사
-  4. PDF 7쪽 + 사진 1장 = 8쪽 → 페이지별 전사 · 쪽 번호·블록 ID가 실제 쪽 · fileId/pageInFile 그대로
+  4. PDF 7쪽 + 사진 1장 = 8쪽 → 5쪽씩 2번 전사 · 쪽 번호·블록 ID가 실제 쪽 · fileId/pageInFile 그대로
   5. 21쪽 · 깨진 PDF · 지원 안 하는 형식 → REJECTED UNREADABLE
   6. API 오류 → FAILED PROVIDER_ERROR · 출력 형식 오류 → FAILED LLM_OUTPUT_INVALID (전사·평가 모두)
   7. 학생 글씨 없음 → REJECTED NO_HANDWRITING · 정답 미입력이면 최종 답 상한 미적용(D4)
@@ -152,7 +152,7 @@ photo = img_file()
 t4 = wa.run_transcription([pdf_file, photo], ids(), base)
 tr4 = t4.get("transcription") or {}
 pages = tr4.get("pages", [])
-check("4. PDF 7쪽 + 사진 1장 = 8쪽 · 전사 8번", t4["ok"] and len(pages) == 8 and calls.count("transcription") == 8, (t4.get("failure"), calls))
+check("4. PDF 7쪽 + 사진 1장 = 8쪽 · 전사 2번(5+3)", t4["ok"] and len(pages) == 8 and calls.count("transcription") == 2, (t4.get("failure"), calls))
 check("4b. pageInFile = 고른 PDF 쪽 번호 · 사진은 1", [p["pageInFile"] for p in pages] == [1, 2, 3, 5, 6, 8, 9, 1]
       and pages[-1]["fileId"] == photo["fileId"] and pages[-1]["mimeType"] == "image/jpeg")
 blk = [b for it in tr4["items"] for b in it["printedBlocks"] + it["studentBlocks"]]

@@ -27,5 +27,3 @@ jobs:
         run: python3 12_코드/pipeline/test_worker_adapter.py
       - name: 전사 묶음 병렬 처리와 페이지 순서
         run: python3 12_코드/pipeline/test_transcription_concurrency.py
-      - name: 페이지 재시도, 전사 품질 및 복구 (오프라인)
-        run: python3 12_코드/pipeline/test_page_quality.py

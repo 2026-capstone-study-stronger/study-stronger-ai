@@ -30,7 +30,6 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from page_requests import AICallFailed, TransientCall, active
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
 
@@ -41,6 +40,10 @@ class AIOutputInvalid(Exception):
     def __init__(self, name, tries, usage=None):
         self.name, self.tries, self.usage = name, tries, usage or {}
         super().__init__(f"{name}: 모델 출력이 스키마를 통과하지 못함 ({tries[-1]['errors'][:2]})")
+
+
+class AICallFailed(Exception):
+    """네트워크·인증·요청 오류 (재시도 후에도 실패)."""
 
 
 def extract_json(text: str):
@@ -54,15 +57,13 @@ def extract_json(text: str):
     return json.loads(t[a:b + 1])
 
 
-def make_validator(schema_path: Path, *, required=False):
+def make_validator(schema_path: Path):
     schema = json.loads(Path(schema_path).read_text(encoding="utf-8"))
     try:
         from jsonschema import Draft202012Validator
         v = Draft202012Validator(schema)
         return lambda o: [f"{list(e.path)}: {e.message[:120]}" for e in v.iter_errors(o)]
     except ImportError:
-        if required:
-            raise
         print("[알림] jsonschema(4.x)가 없어 필수 키만 검사합니다. python3 -m pip install -U jsonschema", file=sys.stderr)
         req = schema.get("required", [])
         return lambda o: [f"필수 키 없음: {k}" for k in req if k not in o]
@@ -142,31 +143,6 @@ class AIClient:
         if self.workspace_id:
             headers["anthropic-workspace-id"] = self.workspace_id
         req = urllib.request.Request(self.url, data=json.dumps(body).encode("utf-8"), method="POST", headers=headers)
-        state = active.get()
-        if state:
-            run, _ = state
-            try:
-                with urllib.request.urlopen(req, timeout=min(run.options.request_seconds, run.remaining())) as r:
-                    data = r.read()
-                run.remaining()
-                payload = json.loads(data)
-                if not isinstance(payload, dict) or not isinstance(payload.get("content"), list):
-                    raise TransientCall("invalid provider envelope")
-                return payload
-            except urllib.error.HTTPError as e:
-                with e:
-                    if e.code in (408, 429, 500, 502, 503, 504, 529):
-                        raise TransientCall(f"HTTP {e.code}", e.headers.get("Retry-After")) from None
-                    # Only the provider's grammar rejection justifies another (unstructured) request.
-                    reason = e.read(2048).lower() if e.code == 400 else b""
-                    if "output_config" in body and any(s in reason for s in (b"grammar", b"output_config", b"json_schema")):
-                        self._no_structured.add("transcription")
-                        raise TransientCall("transcription schema rejected") from None
-                    raise AICallFailed(f"HTTP {e.code}") from None
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                raise TransientCall(type(e).__name__) from None
-            except (ValueError, UnicodeError):
-                raise TransientCall("invalid provider envelope") from None
         for attempt in range(4):
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
@@ -192,8 +168,7 @@ class AIClient:
         """한 번 호출 → (응답 글, usage, stop_reason). content는 문자열 또는 블록 목록(사진 포함).
         schema를 주면 구조화 출력(output_config.format)으로 요청한다. 서버가 그 스키마를 거부(400)하면
         구조화 출력 없이 한 번 더 보낸다 (이후 이 클라이언트는 구조화 출력을 끈다)."""
-        state = active.get()
-        body = {"model": (state[1] if state else None) or self.model, "max_tokens": max_tokens,
+        body = {"model": self.model, "max_tokens": max_tokens,
                 "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 "messages": [{"role": "user", "content": content}]}
         if schema is not None and self.structured and name not in self._no_structured:
@@ -201,7 +176,7 @@ class AIClient:
         try:
             resp = self._post(body)
         except AICallFailed as ex:
-            if not state and "output_config" in body and "HTTP 400" in str(ex):
+            if "output_config" in body and "HTTP 400" in str(ex):
                 print(f"[알림] '{name}' 구조화 출력이 거부되어 일반 모드로 다시 보냅니다: {str(ex)[:160]}", file=sys.stderr)
                 self._no_structured.add(name)
                 body.pop("output_config")
@@ -223,7 +198,7 @@ class AIClient:
                 raise AIOutputInvalid(name, [{"errors": errs}])
             return o, {"tries": 1, "usage": {}, "mode": "mock"}
         tries, usage = [], {}
-        for attempt in range(1 if active.get() else 2):
+        for attempt in range(2):
             ask = content
             if attempt and tries[-1]["errors"]:
                 # 다시 물을 때 무엇이 틀렸는지 알려 준다 (같은 질문을 그대로 다시 보내면 같은 틀린 답이 나오기 쉬움, 11/13)

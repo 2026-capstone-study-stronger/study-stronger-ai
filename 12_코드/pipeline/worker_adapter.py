@@ -26,12 +26,10 @@ import json
 import sys
 import time
 import uuid
-from contextlib import ExitStack
 from pathlib import Path
 
 import pipeline as pl
 from ai_client import AICallFailed, AIOutputInvalid
-from page_requests import Options as TranscriptionOptions, Run, request_remaining
 
 CONTRACT_VERSION = "AI_20261027"          # DB evaluation_results.contract_version (009 마이그레이션)
 SCHEMA_DIR = pl.ROOT / "03_JSON_Schema"
@@ -128,58 +126,34 @@ def check_contract(kind: str, payload: dict) -> None:
 # ---------------------------------------------------------------------------
 # ② 제출 파일 → 쪽 이미지
 # ---------------------------------------------------------------------------
-def load_pages(files: list[dict], *, run=None, metrics=None) -> tuple[list[bytes], list[dict]]:
+def load_pages(files: list[dict]) -> tuple[list[bytes], list[dict]]:
     """files: 서버 submission_files 순서대로
          [{"fileId": uuid, "mimeType": "application/pdf"|"image/jpeg"|"image/png", "content": bytes,
            "pages": [1, 2, 5] 또는 None(전체·사진)}]
     → (쪽 이미지 bytes 목록, 01 pages 목록[{page, fileId, pageInFile, mimeType}]). 전체 최대 20쪽."""
     import preprocess as pp
-    import pymupdf
-    run = run or Run(TranscriptionOptions())
-    started = time.monotonic()
-    images, manifest, sources, seen = [], [], [], set()
-    with ExitStack() as stack:
-        for f in files:
-            run.remaining()
-            mime = f["mimeType"]
-            if mime == "application/pdf":
-                doc = stack.enter_context(pymupdf.open(stream=f["content"], filetype="pdf"))
-                nums = f.get("pages")
-                if nums is None:
-                    nums = range(1, doc.page_count + 1)
-                if not nums or len(nums) + len(manifest) > 20:
-                    raise ValueError("PDF 선택 범위 또는 전체 20쪽 제한 초과")
-                if any(type(n) is not int or not 1 <= n <= doc.page_count for n in nums):
-                    raise ValueError("PDF 선택 범위 오류")
-                nums = sorted(nums)
-            elif mime in IMAGE_TYPES:
-                doc, nums = None, [1]
-            else:
-                raise ValueError(f"지원하지 않는 파일 형식: {mime}")
-            for n in nums:
-                key = (f["fileId"], n)
-                if key in seen or len(manifest) >= 20:
-                    raise ValueError("중복 또는 20쪽 초과")
-                seen.add(key)
-                manifest.append({"page": len(manifest)+1, "fileId": f["fileId"], "pageInFile": n, "mimeType": mime})
-                sources.append((f, doc, n))
-        if not manifest:
-            raise ValueError("제출 파일이 없습니다")
-        render = time.monotonic()
-        for f, doc, n in sources:
-            run.remaining()
-            images.append(bytes(f["content"]) if doc is None else
-                          pp.render_page(doc[n-1], dpi=run.options.dpi, max_side=3400, quality=95))
-    selected = [(f, n) for f, _, n in sources]
-    def detail(index):
-        f, n = selected[index]
-        if f["mimeType"] != "application/pdf" or run.options.dpi >= 300:
-            return images[index]
-        with pymupdf.open(stream=f["content"], filetype="pdf") as d:
-            return pp.render_page(d[n-1], dpi=300, max_side=3400, quality=97)
-    run.detail_renderer = detail
-    if metrics is not None:
-        metrics.update(load_s=render-started, render_s=time.monotonic()-render)
+    images, manifest = [], []
+    for f in files:
+        mime = f["mimeType"]
+        if mime == "application/pdf":
+            nums = f.get("pages")
+            if not nums:
+                import pymupdf
+                with pymupdf.open(stream=bytes(f["content"]), filetype="pdf") as d:
+                    nums = list(range(1, d.page_count + 1))
+            imgs = pp.pdf_to_images(f["content"], nums)
+            for n, img in zip(nums, imgs):
+                images.append(img)
+                manifest.append({"page": len(manifest) + 1, "fileId": f["fileId"], "pageInFile": n, "mimeType": mime})
+        elif mime in IMAGE_TYPES:
+            images.append(bytes(f["content"]))
+            manifest.append({"page": len(manifest) + 1, "fileId": f["fileId"], "pageInFile": 1, "mimeType": mime})
+        else:
+            raise ValueError(f"지원하지 않는 파일 형식: {mime}")
+    if not images:
+        raise ValueError("제출 파일이 없습니다")
+    if len(images) > 20:
+        raise ValueError(f"전체 {len(images)}쪽 — 최대 20쪽입니다")
     return images, manifest
 
 
@@ -202,24 +176,19 @@ def run_transcription(files: list[dict], meta: dict, client=None) -> dict:
       FAILED LLM_OUTPUT_INVALID 전사 출력이 2회 연속 형식 오류 (다시 시도 가능)
       FAILED PROVIDER_ERROR   API 오류·시간 초과 (다시 시도 가능)"""
     client = client or pl.make_client()
-    t0 = time.monotonic()
-    metrics = {}
-    run = Run(getattr(client, "transcription_options", TranscriptionOptions()), meta.get("cancel"), meta.get("checkpoint"))
+    t0 = time.time()
     try:
-        images, manifest = load_pages(files, run=run, metrics=metrics)
-    except (AICallFailed, TimeoutError) as ex:
-        return _fail(meta, "FAILED", "PROVIDER_ERROR", str(ex))
+        images, manifest = load_pages(files)
     except Exception as ex:                       # 깨진 PDF·이미지, 형식 오류, 쪽 수 초과
         return _fail(meta, "REJECTED", "UNREADABLE", f"파일을 읽을 수 없습니다: {ex}")
     try:
         st = pl.transcribe_stage(images, client, {"submissionId": meta["submissionId"], "transcriptionId": meta["transcriptionId"],
-                                                  "pages": manifest, "version": 1, "sourceKind": "OCR"}, run=run)
-        run.remaining()
+                                                  "pages": manifest, "version": 1, "sourceKind": "OCR"})
     except ValueError as ex:                      # 사진 디코딩 실패·10MB 초과
         return _fail(meta, "REJECTED", "UNREADABLE", str(ex))
     except AIOutputInvalid as ex:
         return _fail(meta, "FAILED", "LLM_OUTPUT_INVALID", f"전사 출력 형식 오류: {ex}")
-    except (AICallFailed, TimeoutError) as ex:
+    except AICallFailed as ex:
         return _fail(meta, "FAILED", "PROVIDER_ERROR", str(ex))
 
     student = [b for it in st["transcription"]["items"] for b in it["student_blocks"]]
@@ -234,8 +203,7 @@ def run_transcription(files: list[dict], meta: dict, client=None) -> dict:
                    for m, img in zip(manifest, images)]
     return {"ok": True, "transcription": api, "needsStudentCheck": pl.needs_student_check(api),
             "retakeRecommended": st["retakeRecommended"], "pageImages": page_images,
-            "usage": st["usage"], "seconds": round(time.monotonic() - t0, 1),
-            "metrics": {**metrics, **st["metrics"]}}
+            "usage": st["usage"], "seconds": round(time.time() - t0, 1)}
 
 
 # ---------------------------------------------------------------------------
