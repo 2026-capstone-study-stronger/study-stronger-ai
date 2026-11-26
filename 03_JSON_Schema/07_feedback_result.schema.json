@@ -541,6 +541,59 @@
     "null"
    ],
    "description": "학생 모델 맥락 (learner-v0.2, 선택). 화면 분기용이며 숙달·관찰 수 같은 수치는 학생에게 보여 주지 않는다. 키: version, conceptCode, mastery, observations, confidence(ENOUGH/LOW), priorSource(DEFAULT/SELF_REPORT/DIAGNOSTIC), verbosity(BRIEF/NORMAL/DETAILED), repeatedMisconceptions, strategy, allowedStrategies, mentionHistory, visualMissing"
+  },
+  "alternativeSolution": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "method",
+    "whyDifferent",
+    "steps",
+    "answer",
+    "verified"
+   ],
+   "description": "11/26: '다른 풀이 보기' 버튼용. 코드가 최종 답 일치(C9)와 등호 검산을 통과한 것만 들어온다. 없으면 키 자체가 없다. 학생 답이 틀렸으면 정답이 보이므로 모범 수정과 같은 위치(힌트 뒤)에 둔다.",
+   "properties": {
+    "method": {
+     "type": "string"
+    },
+    "whyDifferent": {
+     "type": "string"
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "verified"
+      ],
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "verified": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "true 등호 검산 통과 / null 검산 대상 아님"
+       }
+      }
+     }
+    },
+    "answer": {
+     "type": "string"
+    },
+    "verified": {
+     "const": true
+    }
+   }
   }
  }
 }

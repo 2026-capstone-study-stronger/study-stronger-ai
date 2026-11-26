@@ -39,6 +39,19 @@
        "null"
       ]
      },
+     "in_frame": {
+      "enum": [
+       "FULL",
+       "CUT_OFF"
+      ],
+      "description": "규칙 12 (transcribe-v0.2, 11/26): 사진 경계에 걸려 잘린 조각이면 CUT_OFF → 채점 대상에서 뺌"
+     },
+     "cut_reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
      "printed_blocks": {
       "type": "array",
       "items": {

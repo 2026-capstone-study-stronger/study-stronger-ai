@@ -11,5 +11,7 @@
  "area_formula": "partial",
  "_area_formula": "안건 ⑦ — partial: 넓이 공식(1/6 등)은 근거 부분충족 (제안안) / accept: 그대로 인정",
  "answer_only_message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
- "_answer_only_message": "확정 (10/23 지환·대경). 산출물 평가에만 적용"
+ "_answer_only_message": "확정 (10/23 지환·대경). 산출물 평가에만 적용",
+ "presentation_omission": "advisory",
+ "_presentation_omission": "11/26 — advisory: 표현상 생략(결론 문장·표준 계산 절차·대입식·공식 형태·기호)만 있으면 핵심 풀이 근거를 낮추지 않고 보완 권장으로 표시 (eval-v0.6 omission_kind) / penalize: 예전처럼 모델 판정 그대로"
 }

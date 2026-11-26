@@ -257,6 +257,43 @@
      }
     }
    }
+  },
+  "excludedItems": {
+   "type": "array",
+   "description": "11/26: 채점하지 않은 문항. CUT_OFF는 '사진 경계에 걸려 채점하지 않았어요', NO_STUDENT_WORK는 '풀이가 없어 채점하지 않았어요'로 안내. items에는 없다.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "itemLabel",
+     "reason"
+    ],
+    "properties": {
+     "itemLabel": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "reason": {
+      "enum": [
+       "CUT_OFF",
+       "NO_STUDENT_WORK"
+      ],
+      "description": "CUT_OFF 사진 경계에 걸려 잘린 조각 / NO_STUDENT_WORK 인쇄된 문제만 있고 학생 풀이가 없음"
+     },
+     "note": {
+      "type": "string"
+     },
+     "pages": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   }
   }
  },
  "$defs": {

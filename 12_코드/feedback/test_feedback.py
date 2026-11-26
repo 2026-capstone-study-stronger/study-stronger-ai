@@ -130,7 +130,12 @@ for b in item_lc["student_blocks"]:
     b["low_confidence"] = True
 client = AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(base))
 res = feedback.build_feedback(item_lc, ev, answer_key=key, client=client)[0]
-ok(res["diagnoses"] == [] and res["modelFeedback"] is None, "C1: 불확실 블록은 진단하지 않음")
+ok(all(d["errorType"] not in checks.LOW_CONF_BLOCKED for d in res["diagnoses"]) and res["modelFeedback"] is None,
+   "C1: 불확실 블록에는 계산·표기 진단과 모범 수정을 하지 않음")
+lc2 = copy.deepcopy(base); lc2["diagnoses"][0]["errorType"] = "REASONING_ERROR"
+ev_r = copy.deepcopy(ev); ev_r["errors"] = [dict(ev_r["errors"][0], type="REASONING_ERROR")] if ev_r.get("errors") else ev_r.get("errors", [])
+res = feedback.build_feedback(item_lc, ev_r, answer_key=key, client=AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(lc2)))[0]
+ok(any(d["errorType"] == "REASONING_ERROR" for d in res["diagnoses"]), "C1: 불확실 블록이어도 근거 생략 진단은 남김 (11/26)")
 
 bad = copy.deepcopy(base)
 bad["diagnoses"][0]["errorType"] = "CONCEPT_ERROR"
@@ -322,6 +327,35 @@ _ns = link.next_steps([], _cross)
 ok(_cross is not None and all(link.course_of(x["conceptCode"]) == link.course_of(_cross) for x in _ns["next"]),
    f"다음 개념은 같은 과목만 ({_cross}의 과목 밖 발전 개념 제외)")
 ok(link.level_estimate([{**_qs[1]}], "A1", "A") is None, "AI 난이도만 있는 문항은 '약 ○등급' 표시 안 함 (실제 정답률만)")
+
+print("11. 보완 권장 · 다른 풀이 (11/26, feedback-v0.2)")
+_item, _ev, _key = case("P01_V1")
+_base = {"summary": {"headline": "근거와 계산이 맞아요.", "nextAction": "다음 문제를 풀어 보세요."}, "strengthNote": "",
+         "diagnoses": [], "hints": [], "modelFeedback": None, "visual": None}
+_good = dict(_base, alternativeSolution={"method": "다른 방법", "whyDifferent": "접근이 달라요.",
+             "steps": ["$f'(x)=3x^2-6x-9=3(x+1)(x-3)$", "$f(-1)=-1-3+9+k=5+k$", "$5+k=10$"], "answer": f"k={_key}"})
+_r = run_with("P01_V1", _good)
+ok(_r.get("alternativeSolution", {}).get("verified") is True and len(_r["alternativeSolution"]["steps"]) == 3 and not _r["needsReview"],
+   "다른 풀이: 답 일치·검산 통과 → 07에 들어감, 첨삭은 그대로 통과")
+_r = run_with("P01_V1", dict(_base, alternativeSolution={**_good["alternativeSolution"], "answer": "7"}))
+ok("alternativeSolution" not in _r and not _r["needsReview"] and any("ALTERNATIVE_DROPPED" in f for f in _r["flags"]),
+   "다른 풀이: 답이 정답과 다르면 다른 풀이만 버림 (첨삭은 확인 필요로 돌리지 않음)")
+_r = run_with("P01_V1", dict(_base, alternativeSolution={**_good["alternativeSolution"], "steps": ["$3+4=8$", "$k=5$"]}))
+ok("alternativeSolution" not in _r, "다른 풀이: 등호 검산이 틀린 줄이 있으면 버림")
+_r = run_with("P01_V1", _base)
+ok("alternativeSolution" not in _r and check(_r, "C9_ALTERNATIVE")["passed"], "다른 풀이가 없으면 키 없음 (서버 07 사본과 호환)")
+ok(checks.same_answer("k=5", "5") and checks.same_answer("$\\frac{1}{2}$", "0.5") and not checks.same_answer("12", "21"),
+   "최종 답 비교: 'k=5'=5, 1/2=0.5")
+_bid = _item["student_blocks"][0]["block_id"]
+_adv = {**_ev, "errors": [{"type": "REASONING_ERROR", "description": "결론 문장 없음", "evidenceBlockIds": [_bid],
+                           "omissionKind": "CONCLUSION_SENTENCE", "advisory": True}]}
+_out = dict(_base, diagnoses=[{"errorType": "REASONING_ERROR", "blockId": _bid, "studentQuote": _item["student_blocks"][0]["content"].split("\n")[0],
+                               "misconceptionId": None, "explanation": "결론을 한 줄 쓰면 더 분명해져요."}])
+_r = feedback.build_feedback(_item, _adv, answer_key=_key, client=AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(_out)))[0]
+ok(_r["marks"] and _r["marks"][0]["label"] == "보완 권장" and _r["diagnoses"][0]["errorTypeLabel"] == "보완 권장",
+   "표현상 생략(advisory)은 사진 표시·진단 라벨이 '보완 권장'")
+_r = feedback.build_feedback(_item, _adv, answer_key=_key, client=AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(_base)))[0]
+ok(check(_r, "C2_CONSISTENT")["passed"], "보완 권장만 있으면 진단이 없어도 C2 통과 (확인 필요로 돌리지 않음)")
 
 print(f"\n{passed}개 통과, {failed}개 실패")
 sys.exit(1 if failed else 0)

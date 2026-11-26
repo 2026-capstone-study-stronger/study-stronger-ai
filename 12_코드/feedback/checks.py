@@ -6,6 +6,8 @@ C3 고친 줄 검산  등호로 이어진 변이 같은 값인지 SymPy로 확�
 C4 오개념 사전   ID가 사전에 있고 이 문항 개념 소속. 계산 실수는 오개념 없음. 반례 식이 참인지 확인
 C5 출처·수치     AI 글에 출처·정답률·등급·% 가 없다 (그 문장은 지움). 이 값은 DB에서만 붙인다
 C6 힌트 정답     힌트에 정답 값이 나오지 않는다 (나오면 그 힌트를 일반 문장으로 바꿈).
+C9 다른 풀이    (11/26) 최종 답이 정답과 같고, 등호로 이어진 줄이 모두 검산을 통과해야 보여 준다. 아니면 다른 풀이만 버린다
+                (첨삭 전체를 확인 필요로 돌리지 않음 → 통과로 기록하고 버린 이유는 detail·flags에)
                  학생 답이 틀렸으면 요약·잘한 점·진단 문장도 본다 (11/13). 모범 수정은 힌트 뒤에 보는 곳이라 제외
 하나라도 실패하면 needsReview=True (학생에게는 고친 결과를 보여 주고, 교사 검토 목록에 올림).
 """
@@ -49,6 +51,9 @@ class Checker:
         return any(not r["passed"] for r in self.results)
 
 
+LOW_CONF_BLOCKED = {"CALCULATION_ERROR", "NOTATION"}
+
+
 # ---------------------------------------------------------------- C1
 def check_evidence(out, item_tr, ck: Checker):
     blocks = _blocks(item_tr)
@@ -58,8 +63,10 @@ def check_evidence(out, item_tr, ck: Checker):
         if b is None:
             problems.append(f"없는 블록 {d['blockId']}")
             continue
-        if b.get("low_confidence"):
-            problems.append(f"불확실 블록 {d['blockId']} 진단 제외")
+        # 불확실 줄은 숫자·부호를 잘못 읽었을 수 있어 계산·표기 진단만 막는다. 개념·근거 오류는 오독에 덜 민감하므로 둔다
+        # (11/26 실사진 3장: 불확실 줄을 모두 막자 13문항 중 6개가 진단 0개로 검토 대기)
+        if b.get("low_confidence") and d["errorType"] in LOW_CONF_BLOCKED:
+            problems.append(f"불확실 블록 {d['blockId']} {d['errorType']} 진단 제외")
             continue
         if _norm(d["studentQuote"]) not in _norm(b["content"]):
             problems.append(f"{d['blockId']} 인용이 학생 글과 다름 → 블록 글로 바꿈")
@@ -99,7 +106,8 @@ def check_consistency(out, evaluation, ck: Checker):
     if grade == "A" and not etypes and (out["diagnoses"] or out.get("modelFeedback")):
         problems.append("A 등급·오류 없음인데 오류 첨삭 → 제외")
         out["diagnoses"], out["modelFeedback"], out["hints"] = [], None, []
-    serious = etypes - ALLOWED_EXTRA
+    # 보완 권장(advisory, 표현상 생략)은 진단이 없어도 된다 (11/26, eval-v0.6)
+    serious = {e["type"] for e in evaluation.get("errors", []) if not e.get("advisory")} - ALLOWED_EXTRA
     if serious and not any(d["errorType"] in serious for d in out["diagnoses"]):
         problems.append(f"채점 오류 {sorted(serious)} 에 대한 진단이 없음")
     ck.add("C2_CONSISTENT", not problems, "; ".join(problems) or "채점 결과와 일치")
@@ -266,6 +274,112 @@ def check_hint_leak(out, answer_key, ck: Checker, problem_text: str = "", studen
     ck.add("C6_HINT_NO_ANSWER", not detail, "; ".join(detail) or "힌트·요약·진단에 정답 없음")
 
 
+# ---------------------------------------------------------------- C9
+def _ans_norm(a):
+    a = str(a or "").replace("−", "-").replace("–", "-")
+    if "발산" in a or "무한대" in a or "∞" in a:          # '양의 무한대로 발산' = '∞로 발산한다' (11/26 실측)
+        return "-oo" if re.search(r"음의\s*무한대|-\s*∞|-\\infty", a) else ("oo" if re.search(r"무한대|∞|\\infty", a) else "발산")
+    a = re.sub(r"\$|\\left|\\right|\\displaystyle|\s", "", str(a or ""))
+    a = re.sub(r"^[a-zA-Z_]\w*(\([^)]*\))?=", "", a)          # 'k=5', 'f(2)=3' → 값만
+    return a.strip(" .")
+
+
+_CIRCLED = {c: str(i + 1) for i, c in enumerate("①②③④⑤⑥⑦⑧⑨")}
+
+
+def _answer_forms(a):
+    """'⑤ (12)' → {'⑤', '5', '12'}: 보기 번호와 괄호 안 값을 모두 후보로 (채점 AI의 정답 표기, 11/26 실측)."""
+    raw = str(a or "")
+    forms = {raw}
+    forms |= set(re.findall(r"\(([^()]+)\)", raw))
+    forms.add(re.sub(r"\([^()]*\)", "", raw))
+    forms |= {_CIRCLED[c] for c in raw if c in _CIRCLED}
+    forms.add(re.sub("[" + "".join(_CIRCLED) + "]", "", re.sub(r"\([^()]*\)", "", raw)))
+    return {f for f in (_ans_norm(x) for x in forms) if f and not any(c in f for c in _CIRCLED)}
+
+
+def same_answer(a, b):
+    """두 최종 답이 같은가: 글자가 같거나, 수식으로 읽어 값이 같으면 같다. 보기 번호·괄호 값 표기도 맞춰 본다."""
+    for x in _answer_forms(a):
+        for y in _answer_forms(b):
+            if x == y:
+                return True
+            if _safe_same(parse_expr(clean(x)), parse_expr(clean(y))):
+                return True
+    return False
+
+
+def _safe_same(a, b):
+    """same_value가 참/거짓 값(BooleanAtom) 등으로 예외를 내면 '같다고 확인 못 함' (11/26 S0895: 첨삭 전체가 실패하던 문제)."""
+    if a is None or b is None:
+        return False
+    try:
+        return bool(same_value(a, b))
+    except Exception:
+        return False
+
+
+DEFINE_RE = re.compile(r"놓으면|놓자|라\s*하면|이라\s*하자|라\s*두면|로\s*두면|으로\s*두면|치환")
+
+
+def verify_alt_line(tex: str):
+    """다른 풀이 한 줄 검산. verify_line과 같되 (11/26 실측 오탐)
+    - '4^n=t로 놓으면'처럼 새 문자를 정의하는 줄은 검산하지 않는다
+    - 양변의 문자가 다르면(b/2a = 24a/2a: 조건 b=24a를 대입) 비교하지 않는다 → 조건 대입은 맞는 줄일 수 있음"""
+    if DEFINE_RE.search(tex):
+        return None
+    pieces = re.findall(r"\$(.+?)\$", tex, re.S) or [tex]
+    pieces = [q for p in pieces for q in split_top_level_comma(re.sub(r"\\[,;! ]", " ", p))]
+    compared, ok = 0, True
+    for piece in pieces:
+        parts = [p.strip() for p in split_top_level_eq(clean(piece))]
+        exprs = [None if (i == 0 and is_name(p)) or FUNC_VALUE_RE.search(p) or "|" in p else parse_expr(p)
+                 for i, p in enumerate(parts)]
+        for a, b in zip(exprs, exprs[1:]):
+            try:
+                if a is None or b is None or a.free_symbols != b.free_symbols:
+                    continue
+                same = same_value(a, b)
+            except Exception:                     # 비교할 수 없는 식(참/거짓 값 등)은 검산 대상 아님
+                continue
+            compared += 1
+            if not same:
+                ok = False
+    return None if compared == 0 else ok
+
+
+def check_alternative(out, answer_key, ck: Checker):
+    alt = out.get("alternativeSolution")
+    if not alt:
+        out["alternativeSolution"] = None
+        ck.add("C9_ALTERNATIVE", True, "다른 풀이 없음")
+        return
+    why = None
+    steps = [s for s in alt.get("steps") or [] if str(s).strip()]
+    if not answer_key:
+        why = "정답을 몰라 최종 답을 확인할 수 없음"
+    elif not 2 <= len(steps) <= 10:
+        why = f"줄 수 {len(steps)}"
+    elif not same_answer(alt.get("answer"), answer_key):
+        why = f"최종 답 불일치 ({alt.get('answer')} ≠ {answer_key})"
+    checked = []
+    if why is None:
+        for s in steps:
+            v = verify_alt_line(s)
+            if v is False:
+                why = f"검산 불일치: {s[:60]}"
+                break
+            checked.append({"text": s, "verified": v})
+    if why:
+        out["alternativeSolution"] = None
+        out.setdefault("_flags", []).append(f"ALTERNATIVE_DROPPED: {why}")
+        ck.add("C9_ALTERNATIVE", True, f"다른 풀이 제외 ({why})")
+        return
+    out["alternativeSolution"] = {"method": alt["method"], "whyDifferent": alt["whyDifferent"], "steps": checked,
+                                  "answer": alt["answer"], "verified": True}
+    ck.add("C9_ALTERNATIVE", True, f"다른 풀이 {len(checked)}줄, 검산 통과 {sum(c['verified'] is True for c in checked)}줄")
+
+
 def run_all(out, item_tr, evaluation, answer_key):
     ck = Checker()
     check_evidence(out, item_tr, ck)
@@ -276,6 +390,7 @@ def run_all(out, item_tr, evaluation, answer_key):
     problem = " ".join(b["content"] for b in item_tr.get("printed_blocks", []))
     fa = next((c for c in evaluation.get("criteria", []) if c.get("criterionId") == "FINAL_ANSWER"), None)
     check_hint_leak(out, answer_key, ck, problem, student_wrong=bool(fa and fa.get("level") != "충족"))
+    check_alternative(out, answer_key, ck)
     if out["hints"] and len(out["hints"]) != 3:
         ck.add("HINT_COUNT", False, f"힌트 {len(out['hints'])}개 (3개여야 함)")
     return ck

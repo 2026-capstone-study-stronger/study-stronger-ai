@@ -240,6 +240,27 @@
          "type": "string",
          "pattern": "^p\\d+-b\\d+$"
         }
+       },
+       "omissionKind": {
+        "enum": [
+         "CHOICE_REASON",
+         "CONDITION_CHECK",
+         "CASE_MISSING",
+         "JUDGMENT_BASIS",
+         "KEY_STEP",
+         "UNFINISHED",
+         "CONCLUSION_SENTENCE",
+         "ROUTINE_STEP",
+         "SUBSTITUTION_SHOWN",
+         "FORMULA_FORM",
+         "NOTATION_ONLY",
+         null
+        ],
+        "description": "11/26: 생략 종류 (03 omission_kind)"
+       },
+       "advisory": {
+        "type": "boolean",
+        "description": "11/26: true면 등급에 반영하지 않은 '보완 권장' (표현상 생략). 화면에서 오류가 아니라 보완 권장으로 표시"
        }
       }
      }

@@ -10,6 +10,8 @@
   FINAL_ANSWER_CAP   최종 답이 미충족이면 A → B          (안건 ②, decisions.json final_answer_mode)
   METHOD_SCOPE_CAP   교과서 밖 성질·넓이 공식이면 핵심 풀이 근거 최대 부분충족 (안건 ③·⑦)
   ANSWER_ONLY        답만 썼으면 개념·풀이 미충족 → C, 최종 답이 맞으면 확정 문구로 안내
+  PRESENTATION_OMISSION  (11/26, eval-v0.6) 핵심 풀이 근거를 부분충족으로 만든 오류가 모두 표현상 생략(결론 문장·표준 계산 절차·
+                     대입식·공식 형태·기호)이고 최종 답이 맞으면 → 충족으로 되돌리고 그 오류는 advisory(보완 권장). decisions presentation_omission
   NEEDS_REVIEW       (1) 오류 근거가 모두 '전사 불확실' 블록 안 (2) 최종 풀이 확인 필요(final_select ASK)
 
 v0.3 출력(1~5점)도 받는다: 점수를 수준으로 바꾼 뒤(4~5 충족, 3 부분충족, 1~2 미충족) 같은 계산을 한다.
@@ -27,7 +29,7 @@ POINTS = {"충족": 2, "부분충족": 1, "미충족": 0}
 LEVEL_GRADE = {"충족": "A", "부분충족": "B", "미충족": "C"}
 IN_OVERALL = ("CONCEPT_UNDERSTANDING", "SOLUTION_PROCESS")
 DEFAULT_DECISIONS = {"final_answer_mode": "cap", "out_of_curriculum": "partial", "prior_course": "accept",
-                     "area_formula": "partial",
+                     "area_formula": "partial", "presentation_omission": "advisory",
                      "answer_only_message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?"}
 
 
@@ -56,6 +58,14 @@ def overall_keys(levels):
     if "EXPLANATION_ACCURACY" in levels:
         return ("CONCEPT_UNDERSTANDING", "EXPLANATION_ACCURACY")
     return IN_OVERALL
+
+
+PRESENTATION_KINDS = {"CONCLUSION_SENTENCE", "ROUTINE_STEP", "SUBSTITUTION_SHOWN", "FORMULA_FORM", "NOTATION_ONLY"}
+
+
+def is_advisory(e):
+    """등급에 반영하지 않는 '보완 권장' 오류: 표기, 또는 표현상 생략인 근거 생략."""
+    return e.get("type") == "NOTATION" or (e.get("type") == "REASONING_ERROR" and e.get("omission_kind") in PRESENTATION_KINDS)
 
 
 def grade_of(total):
@@ -87,6 +97,14 @@ def compute(o, decisions=None, needs_confirm=False):
     if scope == "OUT_OF_CURRICULUM" and d["out_of_curriculum"] == "reject" and levels.get("SOLUTION_PROCESS") != "미충족":
         levels["SOLUTION_PROCESS"] = "미충족"
         rules.append("METHOD_SCOPE_REJECT")
+
+    # PRESENTATION_OMISSION (11/26): 표현상 생략만으로 핵심 풀이 근거가 깎였으면 되돌린다 (omission_kind가 있는 v0.6 출력만)
+    errs = o.get("errors", [])
+    if (d.get("presentation_omission", "advisory") == "advisory" and levels.get("SOLUTION_PROCESS") == "부분충족"
+            and not o.get("answer_only") and not rules and levels.get("FINAL_ANSWER") != "미충족"
+            and errs and any(e.get("omission_kind") for e in errs) and all(is_advisory(e) for e in errs)):
+        levels["SOLUTION_PROCESS"] = "충족"
+        rules.append("PRESENTATION_OMISSION")
 
     total = sum(POINTS[levels[k]] for k in in_overall if k in levels)
     grade = grade_of(total)
@@ -149,7 +167,9 @@ def convert(o, names, meta, decisions=None, needs_confirm=False):
         "difficulty": ({"value": o["difficulty_estimate"], "basis": "AI_ESTIMATE"} if o.get("difficulty_estimate") else None),
         "criteria": crit,
         "errors": [{"type": e["type"], "description": e["description"], "itemLabel": e.get("item_label"),
-                    "conceptId": e.get("concept_code"), "evidenceBlockIds": e["evidence_block_ids"]} for e in o["errors"]],
+                    "conceptId": e.get("concept_code"), "evidenceBlockIds": e["evidence_block_ids"],
+                    **({"omissionKind": e["omission_kind"], "advisory": is_advisory(e)} if "omission_kind" in e else {})}
+                   for e in o["errors"]],
         "weakConcepts": [{"conceptId": k["concept_code"], "name": names.get(k["concept_code"], ""), "reason": k["evidence_text"],
                           "priority": i + 1, "masteryScore": k["mastery_score"]} for i, k in enumerate(weak)],
         "feedback": feedback_text,

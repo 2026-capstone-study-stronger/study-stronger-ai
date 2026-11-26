@@ -299,5 +299,68 @@ if srv:
 else:
     print("건너뜀 10. 서버 검사 (SERVER_REPO 환경 변수 없음)")
 
+# 12. 사진 경계에 걸린 조각 제외 (11/26, transcribe-v0.2 규칙 12)
+import transcribe as _tx
+import pipeline as _pl
+_b = lambda i, p=1: {"block_id": f"p{p}-b{i}", "page": p, "content": "x", "low_confidence": False, "role": "ATTEMPT", "role_evidence": ""}
+_tr = {"quality_flags": [], "items": [
+    {"item_label": None, "in_frame": "CUT_OFF", "cut_reason": "맨 위 앞 페이지 조각", "printed_blocks": [], "student_blocks": [_b(1)]},
+    {"item_label": "1", "in_frame": "FULL", "printed_blocks": [_b(2)], "student_blocks": [_b(3)]},
+    {"item_label": "6", "in_frame": "CUT_OFF", "cut_reason": "맨 아래 잘림", "printed_blocks": [_b(4)], "student_blocks": []}]}
+_tx.split_cut_off(_tr)
+check("12a. 잘린 조각 2개는 채점 대상에서 빠지고 excluded_items로", [it["item_label"] for it in _tr["items"]] == ["1"]
+      and [x["note"] for x in _tr["excluded_items"]] == ["맨 위 앞 페이지 조각", "맨 아래 잘림"])
+_api = _pl.to_api_transcription(_tr, [], [{"item_label": "1", "decision": "AUTO", "final_answer": None, "answer_only_correction": False, "confirm_question": None}])
+check("12b. 01에 excludedItems, 스키마 통과, 확인 뒤에도 유지", len(_api["items"]) == 1 and _api["excludedItems"][0]["reason"] == "CUT_OFF"
+      and _pl.from_api_transcription(_api)["excluded_items"][1]["item_label"] == "6")
+try:
+    wa.check_contract("transcription", _api); _ok = True
+except Exception as _e:
+    _ok = False; print("   ", _e)
+check("12c. excludedItems가 든 01이 계약 검사 통과", _ok)
+_all = {"quality_flags": [], "items": [{"item_label": None, "in_frame": "CUT_OFF", "printed_blocks": [], "student_blocks": [_b(1)]}]}
+_tx.split_cut_off(_all)
+check("12d. 모든 문항이 잘렸으면 빼지 않음 (채점할 문항 0개 방지)", len(_all["items"]) == 1 and not _all["excluded_items"])
+_m = _tx.merge_chunks([{"quality_flags": [], "items": [{"item_label": "3", "in_frame": "FULL", "printed_blocks": [], "student_blocks": [_b(1)]}]},
+                       {"quality_flags": [], "items": [{"item_label": "3", "in_frame": "CUT_OFF", "printed_blocks": [], "student_blocks": [_b(1, 6)]}]}])
+check("12e. 다음 장으로 이어진 같은 번호 문항은 온전한 문항", _m["items"][0].get("in_frame") == "FULL" and len(_m["items"][0]["student_blocks"]) == 2)
+_np = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": [_b(1)], "student_blocks": [_b(2)]},
+                                      {"item_label": None, "printed_blocks": [_b(3)], "student_blocks": []}]}
+_tx.split_cut_off(_np)
+check("12f. 학생 풀이 없는 인쇄물 문항도 제외 (서버가 작업 전체를 실패 처리하지 않게)", len(_np["items"]) == 1
+      and _np["excluded_items"][0]["reason"] == "NO_STUDENT_WORK")
+
+# 13. 표현상 생략은 등급 유지 (11/26, eval-v0.6 omission_kind · llm_to_api PRESENTATION_OMISSION)
+sys.path.insert(0, str(HERE.parents[1] / "03_JSON_Schema"))
+import llm_to_api as _L
+_raw = json.loads((HERE.parents[1] / "03_JSON_Schema" / "examples" / "03_llm_eval_output.raw.example.json").read_text(encoding="utf-8"))
+def _g(errs, fa="충족"):
+    o = copy.deepcopy(_raw); o["errors"] = errs; o["answer_only"] = False; o["method_scope"] = "IN_CURRICULUM"
+    for c in o["criteria"]:
+        c["level"] = {"CONCEPT_UNDERSTANDING": "충족", "SOLUTION_PROCESS": "부분충족", "FINAL_ANSWER": fa}[c["criterion_id"]]
+    return _L.compute(o)[2]
+_E = lambda k, t="REASONING_ERROR": {"type": t, "omission_kind": k, "description": "d", "evidence_block_ids": ["p1-b2"]}
+check("13a. 결론 문장·표준 계산 절차 생략만 → A", _g([_E("CONCLUSION_SENTENCE"), _E("ROUTINE_STEP"), _E("NOTATION_ONLY", "NOTATION")]) == "A")
+check("13b. 판정 근거 생략이 섞이면 B", _g([_E("ROUTINE_STEP"), _E("JUDGMENT_BASIS")]) == "B")
+check("13c. 최종 답이 틀리면 B 유지", _g([_E("CONCLUSION_SENTENCE")], fa="미충족") == "B")
+check("13d. v0.5 출력(생략 종류 없음)은 예전과 같음", _g([{"type": "REASONING_ERROR", "description": "d", "evidence_block_ids": []}]) == "B")
+_o = copy.deepcopy(_raw); _o["errors"] = [_E("ROUTINE_STEP")]
+_c = _L.convert(_o, {}, {"_tid": str(uuid.uuid4()), "submissionId": str(uuid.uuid4()), "evaluationId": str(uuid.uuid4())})
+check("13e. 02 errors에 omissionKind·advisory", _c["evaluation"]["errors"][0].get("advisory") is True
+      and _c["evaluation"]["errors"][0]["omissionKind"] == "ROUTINE_STEP")
+
+# 14. 학생이 확인한 불확실 줄은 확인된 것으로 (11/26 실사진 3장: 불확실 줄 오류를 첨삭이 진단 못 해 6/13 검토 대기)
+_lb = lambda i, c, lc: {"block_id": f"p1-b{i}", "page": 1, "content": c, "low_confidence": lc, "role": "ATTEMPT", "role_evidence": ""}
+_t14 = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": [], "student_blocks": [
+    _lb(1, "$x=2$", True), _lb(2, "[판독 불가]", True), _lb(3, "$y=3$", True)]}]}
+_chk = [{"checkId": "c1", "blockId": "p1-b1", "page": 1, "bbox": None, "aiReading": "$x=2$", "lineIndex": None, "reason": "LOW_CONFIDENCE"},
+        {"checkId": "c2", "blockId": "p1-b2", "page": 1, "bbox": None, "aiReading": "[판독 불가]", "lineIndex": 0, "reason": "LOW_CONFIDENCE"}]
+_sel = [{"item_label": "1", "decision": "AUTO", "final_answer": None, "answer_only_correction": False, "confirm_question": None}]
+_meta = {"submissionId": str(uuid.uuid4()), "transcriptionId": str(uuid.uuid4()), "pages": [{"page": 1, "fileId": str(uuid.uuid4()), "pageInFile": 1, "mimeType": "image/jpeg"}],
+         "version": 1, "sourceKind": "OCR", "confirmed": False}
+_a14 = wa.apply_confirmation(_pl.to_api_transcription(_t14, _chk, _sel, _meta))
+_lc = [b["lowConfidence"] for b in _a14["items"][0]["studentBlocks"]]
+check("14. 확인 화면에 띄운 줄은 확인됨 · 판독 불가 줄과 띄우지 않은 줄은 그대로 불확실", _lc == [False, True, True], _lc)
+
 print(f"\n결과: {len(PASS)}/{len(PASS) + len(FAIL)}")
 sys.exit(1 if FAIL else 0)

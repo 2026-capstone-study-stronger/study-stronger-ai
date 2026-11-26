@@ -29,11 +29,11 @@ import link  # noqa: E402
 import viz  # noqa: E402
 
 REPO = HERE.parents[1]
-PROMPT = REPO / "02_프롬프트" / "prompt_feedback_v0.1.md"
+PROMPT = REPO / "02_프롬프트" / "prompt_feedback_v0.2.md"   # 11/26 v0.2: 보완 권장, 다른 풀이
 LLM_SCHEMA = REPO / "03_JSON_Schema" / "08_llm_feedback_output.schema.json"
 RESULT_SCHEMA = REPO / "03_JSON_Schema" / "07_feedback_result.schema.json"
 CONTRACT = "FEEDBACK_20261101"
-VERSION = "feedback-v0.1"
+VERSION = "feedback-v0.2"
 
 _validate_llm = make_validator(LLM_SCHEMA)
 _result_validator = jsonschema.Draft202012Validator(json.loads(RESULT_SCHEMA.read_text(encoding="utf-8")))
@@ -189,11 +189,17 @@ def _student_words(result, item_tr):
         st.clean_fields(h, ["text"], fix)
     if result.get("modelFeedback"):
         st.clean_fields(result["modelFeedback"], ["explanation", "selfExplainPrompt"], fix)
+    if result.get("alternativeSolution"):
+        st.clean_fields(result["alternativeSolution"], ["method", "whyDifferent"], fix)
     # 지우고 나서 빈 문자열이 되면 필수 문장 자리에는 기본 문장
     if not result["summary"]["headline"]:
         result["summary"]["headline"] = "채점 결과와 힌트를 차례로 확인해 보세요."
     if not result["summary"]["nextAction"]:
         result["summary"]["nextAction"] = "힌트 1부터 보고 표시된 줄을 다시 써 보세요."
+
+
+ADVISORY_TYPES = ("REASONING_ERROR", "NOTATION")
+ADVISORY_LABEL = "보완 권장"
 
 
 def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx=None):
@@ -227,9 +233,17 @@ def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx
     sims = link.similar(bank, concept, mc_ids, type_code, grade, exclude=source_key) if concept else []
     steps = link.next_steps(bank, concept, exclude={source_key} | {s["sourceKey"] for s in sims}) if concept else {"prereq": [], "next": []}
     marks = []
+    # 보완 권장(advisory, eval-v0.6 표현상 생략): 등급에 반영되지 않은 줄은 '보완 권장'으로 표시 (11/26)
+    advisory_blocks = {b for e in evaluation.get("errors", []) if e.get("advisory") for b in e.get("evidenceBlockIds") or []}
+    strict_blocks = {b for e in evaluation.get("errors", []) if not e.get("advisory") for b in e.get("evidenceBlockIds") or []}
+
+    def _label(d):
+        if d["errorType"] in ADVISORY_TYPES and d["blockId"] in advisory_blocks and d["blockId"] not in strict_blocks:
+            return ADVISORY_LABEL
+        return data.ERROR_LABEL.get(d["errorType"], d["errorType"])
     for d in out["diagnoses"]:
         kind = "ERROR" if d["errorType"] in ("CALCULATION_ERROR", "CONCEPT_ERROR") else "CHECK"
-        mk = {"blockId": d["blockId"], "kind": kind, "label": data.ERROR_LABEL.get(d["errorType"], d["errorType"])}
+        mk = {"blockId": d["blockId"], "kind": kind, "label": _label(d)}
         if mk not in marks:                                # 같은 줄·같은 유형 진단이 둘이면 표시는 하나 (11/13 S0105)
             marks.append(mk)
     result = {
@@ -238,13 +252,16 @@ def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx
                     "nextAction": out["summary"]["nextAction"],
                     "levelEstimate": link.level_estimate(bank, source_key, grade)},
         "marks": marks,
-        "diagnoses": [{"errorType": d["errorType"], "errorTypeLabel": data.ERROR_LABEL.get(d["errorType"], d["errorType"]),
+        "diagnoses": [{"errorType": d["errorType"], "errorTypeLabel": _label(d),
                        "blockId": d["blockId"], "studentQuote": d["studentQuote"],
                        "misconception": _mc_obj(d.get("misconceptionId")), "explanation": d["explanation"]} for d in out["diagnoses"]],
         "hints": [{"level": i + 1, "text": h, "collapsed": i > 0} for i, h in enumerate(out["hints"])],
         "modelFeedback": model, "conceptCard": _concept_card(out, evaluation), "visuals": visuals, "similarQuestions": sims, "nextSteps": steps,
         "checks": ck.results, "needsReview": ck.failed or not ai_ok, "flags": flags,
     }
+    if out.get("alternativeSolution"):                  # 다른 풀이: C9를 통과한 것만, 있을 때만 키가 생긴다 (11/26)
+        result["alternativeSolution"] = out["alternativeSolution"]
+    result["flags"] += out.get("_flags", [])
     _student_words(result, item_tr)
     errs = list(_result_validator.iter_errors(result))
     if errs:
@@ -257,6 +274,14 @@ def _fallback(evaluation):
     return {"summary": {"headline": s.get("improvement") or evaluation.get("feedback") or "채점 결과를 확인해 주세요.",
                         "nextAction": s.get("nextAction") or "선생님 확인 후 자세한 첨삭이 추가됩니다."},
             "strengthNote": s.get("strength") or "", "diagnoses": [], "hints": [], "modelFeedback": None, "visual": None}
+
+
+def _api_schema():
+    """구조화 출력에 보내는 스키마: 다른 풀이는 '있으면 쓰고 없으면 null'을 반드시 고르게 required로 (선택 필드면 모델이 항상 빼 버림, 11/26 실측).
+    출력 검증(08 파일)은 그대로 선택 필드라 예전 출력·가짜 응답도 통과한다."""
+    sc = json.loads(LLM_SCHEMA.read_text(encoding="utf-8"))
+    sc["required"] = list(dict.fromkeys(sc["required"] + ["alternativeSolution"]))
+    return sc
 
 
 def build_feedback(item_tr, evaluation, answer_key=None, client=None, bank=None, source_key=None, learner_ctx=None):
@@ -275,7 +300,7 @@ def build_feedback(item_tr, evaluation, answer_key=None, client=None, bank=None,
         learner_text = bkt.context_text(learner_ctx)
     try:
         out, meta = client.ask_json("feedback", system, build_user(item_tr, evaluation, answer_key, learner_text), _validate_llm,
-                                    max_tokens=3000, schema=to_strict_schema(json.loads(LLM_SCHEMA.read_text(encoding="utf-8"))))
+                                    max_tokens=4500, schema=to_strict_schema(_api_schema()))
         info.update(meta)
         ai_ok = True
     except (AICallFailed, AIOutputInvalid) as ex:

@@ -217,6 +217,13 @@ def apply_confirmation(transcription: dict, edits: list[dict] | None = None, ans
       답한 문항은 finalSelection.decision=CONFIRMED."""
     import final_select as fs
     tr = pl.apply_student_edits(pl.from_api_transcription(transcription), edits or [])
+    # 학생이 확인 화면에서 보고 고치지 않은 불확실 줄은 학생이 확인한 것으로 본다 (11/26 실사진: 불확실 줄의
+    # 오류를 첨삭이 진단하지 못해 13문항 중 6개가 검토 대기). '판독 불가'가 남은 줄은 그대로 불확실.
+    shown = {c["blockId"] for c in transcription.get("checkItems") or []}
+    for it in tr["items"]:
+        for b in it["student_blocks"]:
+            if b["block_id"] in shown and b.get("low_confidence") and "판독 불가" not in b["content"]:
+                b["low_confidence"] = False
     sels = fs.select(tr)
     labels = [s["item_label"] for s in sels]
     by_index = {}

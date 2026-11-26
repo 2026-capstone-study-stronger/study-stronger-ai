@@ -112,6 +112,23 @@
        "OTHER"
       ]
      },
+     "omission_kind": {
+      "enum": [
+       "CHOICE_REASON",
+       "CONDITION_CHECK",
+       "CASE_MISSING",
+       "JUDGMENT_BASIS",
+       "KEY_STEP",
+       "UNFINISHED",
+       "CONCLUSION_SENTENCE",
+       "ROUTINE_STEP",
+       "SUBSTITUTION_SHOWN",
+       "FORMULA_FORM",
+       "NOTATION_ONLY",
+       null
+      ],
+      "description": "eval-v0.6 (11/26): REASONING_ERROR·NOTATION의 생략 종류. 앞 6개(답을 좌우하는 판단)만 등급에 반영, 뒤 5개(표현상 생략)는 보완 권장 (llm_to_api PRESENTATION_OMISSION)"
+     },
      "description": {
       "type": "string"
      },

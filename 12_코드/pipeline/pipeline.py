@@ -47,7 +47,7 @@ from llm_to_api import convert, load_decisions, load_names  # noqa: E402
 import student_text as st  # noqa: E402
 
 # 평가 프롬프트 버전: 기본 v0.5 (10/27 밤 100건×2회 비교에서 v0.4보다 나아 채택 — docs/18 §5). 이전판: AI_EVAL_PROMPT=0.4
-EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.5")
+EVAL_PROMPT_VERSION = os.environ.get("AI_EVAL_PROMPT", "0.6")   # 11/26 v0.6: 표현상 생략은 감점하지 않음
 EVAL_PROMPT = ROOT / "02_프롬프트" / f"prompt_eval_v{EVAL_PROMPT_VERSION}.md"
 EVAL_SCHEMA = ROOT / "03_JSON_Schema" / "03_llm_eval_output.schema.json"
 CONCEPTS = ROOT / "04_개념사전" / "highschool_math_2022.csv"
@@ -136,6 +136,8 @@ def to_api_transcription(tr, checks, selections, meta=None) -> dict:
         "lowConfidenceCount": sum(1 for it in tr["items"] for b in it["student_blocks"] if b.get("low_confidence")),
         "confirmed": bool(meta.get("confirmed", False)),
         "checkItems": [{k: v for k, v in c.items() if not k.startswith("_")} for c in checks],
+        "excludedItems": [{"itemLabel": x.get("item_label"), "reason": x["reason"], "note": x.get("note", ""), "pages": x.get("pages", [1])}
+                          for x in tr.get("excluded_items", [])],
         "finalSelection": [{"itemIndex": i, "itemLabel": s["item_label"], "decision": s["decision"], "finalAnswer": s["final_answer"],
                             "answerOnlyCorrection": s["answer_only_correction"], "confirmQuestion": s["confirm_question"]}
                            for i, s in enumerate(selections)],
@@ -155,7 +157,9 @@ def from_api_transcription(api: dict) -> dict:
                           "low_confidence": bool(b.get("lowConfidence")), "edited": bool(b.get("edited")),
                           "role": b.get("role", "ATTEMPT"), "role_evidence": b.get("roleEvidence", ""), "bbox": b.get("bbox")}.items()
                           if v is not None} for b in it["studentBlocks"]]})
-    return {"quality_flags": list(api.get("qualityFlags", [])), "items": items, "page_count": len(api.get("pages", [])) or 1}
+    return {"quality_flags": list(api.get("qualityFlags", [])), "items": items, "page_count": len(api.get("pages", [])) or 1,
+            "excluded_items": [{"item_label": x.get("itemLabel"), "reason": x["reason"], "note": x.get("note", ""), "pages": x.get("pages", [1])}
+                               for x in api.get("excludedItems", [])]}
 
 
 def needs_student_check(api: dict) -> bool:
