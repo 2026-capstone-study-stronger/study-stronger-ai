@@ -299,36 +299,36 @@ if srv:
 else:
     print("건너뜀 10. 서버 검사 (SERVER_REPO 환경 변수 없음)")
 
-# 12. 사진 경계에 걸린 조각 제외 (11/26, transcribe-v0.2 규칙 12)
-import transcribe as _tx
+# 12. 전사 롤백 이전에 저장된 제외 문항은 조회·확인 계약에서 보존한다.
 import pipeline as _pl
-_b = lambda i, p=1: {"block_id": f"p{p}-b{i}", "page": p, "content": "x", "low_confidence": False, "role": "ATTEMPT", "role_evidence": ""}
-_tr = {"quality_flags": [], "items": [
-    {"item_label": None, "in_frame": "CUT_OFF", "cut_reason": "맨 위 앞 페이지 조각", "printed_blocks": [], "student_blocks": [_b(1)]},
-    {"item_label": "1", "in_frame": "FULL", "printed_blocks": [_b(2)], "student_blocks": [_b(3)]},
-    {"item_label": "6", "in_frame": "CUT_OFF", "cut_reason": "맨 아래 잘림", "printed_blocks": [_b(4)], "student_blocks": []}]}
-_tx.split_cut_off(_tr)
-check("12a. 잘린 조각 2개는 채점 대상에서 빠지고 excluded_items로", [it["item_label"] for it in _tr["items"]] == ["1"]
-      and [x["note"] for x in _tr["excluded_items"]] == ["맨 위 앞 페이지 조각", "맨 아래 잘림"])
-_api = _pl.to_api_transcription(_tr, [], [{"item_label": "1", "decision": "AUTO", "final_answer": None, "answer_only_correction": False, "confirm_question": None}])
-check("12b. 01에 excludedItems, 스키마 통과, 확인 뒤에도 유지", len(_api["items"]) == 1 and _api["excludedItems"][0]["reason"] == "CUT_OFF"
-      and _pl.from_api_transcription(_api)["excluded_items"][1]["item_label"] == "6")
+
+def fixture_block(i):
+    return {
+        "block_id": f"p1-b{i}", "page": 1, "content": "x",
+        "low_confidence": False, "role": "ATTEMPT", "role_evidence": "",
+    }
+
+_tr = {
+    "quality_flags": [],
+    "items": [{"item_label": "1", "printed_blocks": [fixture_block(2)],
+               "student_blocks": [fixture_block(3)]}],
+    "excluded_items": [
+        {"item_label": None, "reason": "CUT_OFF", "note": "맨 위 앞 페이지 조각", "pages": [1]},
+        {"item_label": "6", "reason": "CUT_OFF", "note": "맨 아래 잘림", "pages": [1]},
+    ],
+}
+_api = _pl.to_api_transcription(_tr, [], [
+    {"item_label": "1", "decision": "AUTO", "final_answer": None,
+     "answer_only_correction": False, "confirm_question": None},
+])
+check("12a. 이전 제외 문항을 01 계약에서 보존", _pl.from_api_transcription(_api)["excluded_items"] == _tr["excluded_items"])
 try:
-    wa.check_contract("transcription", _api); _ok = True
+    wa.check_contract("transcription", _api)
+    _ok = True
 except Exception as _e:
-    _ok = False; print("   ", _e)
-check("12c. excludedItems가 든 01이 계약 검사 통과", _ok)
-_all = {"quality_flags": [], "items": [{"item_label": None, "in_frame": "CUT_OFF", "printed_blocks": [], "student_blocks": [_b(1)]}]}
-_tx.split_cut_off(_all)
-check("12d. 모든 문항이 잘렸으면 빼지 않음 (채점할 문항 0개 방지)", len(_all["items"]) == 1 and not _all["excluded_items"])
-_m = _tx.merge_chunks([{"quality_flags": [], "items": [{"item_label": "3", "in_frame": "FULL", "printed_blocks": [], "student_blocks": [_b(1)]}]},
-                       {"quality_flags": [], "items": [{"item_label": "3", "in_frame": "CUT_OFF", "printed_blocks": [], "student_blocks": [_b(1, 6)]}]}])
-check("12e. 다음 장으로 이어진 같은 번호 문항은 온전한 문항", _m["items"][0].get("in_frame") == "FULL" and len(_m["items"][0]["student_blocks"]) == 2)
-_np = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": [_b(1)], "student_blocks": [_b(2)]},
-                                      {"item_label": None, "printed_blocks": [_b(3)], "student_blocks": []}]}
-_tx.split_cut_off(_np)
-check("12f. 학생 풀이 없는 인쇄물 문항도 제외 (서버가 작업 전체를 실패 처리하지 않게)", len(_np["items"]) == 1
-      and _np["excluded_items"][0]["reason"] == "NO_STUDENT_WORK")
+    _ok = False
+    print("   ", _e)
+check("12b. 이전 제외 문항을 포함한 01 계약 검사 통과", _ok)
 
 # 13. 표현상 생략은 등급 유지 (11/26, eval-v0.6 omission_kind · llm_to_api PRESENTATION_OMISSION)
 sys.path.insert(0, str(HERE.parents[1] / "03_JSON_Schema"))
@@ -371,6 +371,65 @@ _t15b = {"quality_flags": [], "items": [{"item_label": "1", "printed_blocks": []
     _lb(1, "$x=2$", True), _lb(2, "$y=3$", False), _lb(3, "$z=1$", True)]}]}
 _c15b = [c["blockId"] for c in _pl.find_check_items(_t15b)]
 check("15b. 마지막 답 줄이 불확실하면 확인 요청", _c15b == ["p1-b3"], _c15b)
+
+# 16. 미적분 세션에 경우의 수 문항을 함께 제출하는 경우
+counting_concept = "MATH-2022-CM1-COUNT-002"
+mixed = copy.deepcopy(tr2)
+mixed["items"].append({
+    "itemLabel": "2",
+    "printedBlocks": [{"blockId": "p1-b20", "page": 1, "content": "책 3권을 나란히 놓는 경우의 수를 구하시오."}],
+    "studentBlocks": [{"blockId": "p1-b21", "page": 1, "content": "$3!=6$", "role": "ATTEMPT",
+                       "lowConfidence": False, "edited": False}],
+})
+mixed["finalSelection"].append(dict(mixed["finalSelection"][0], itemIndex=1, itemLabel="2", finalAnswer="6"))
+wa.check_contract("transcription", mixed)
+off_topic = dict(unread, reject_code="OFF_TOPIC")
+counting_result = dict(pl.mock_responder("evaluation"), main_concept_code=counting_concept,
+                       errors=[], concepts=[], element_checks=[])
+
+
+def grade_mixed(responses, only_items=None, unit_code="MATH-2022-CAL1-LIMIT"):
+    responses = iter(responses)
+    requests = []
+    client = AIClient(key="test-only", mock=False)
+
+    def respond(body):
+        requests.append(body)
+        return {"content": [{"type": "text", "text": json.dumps(next(responses))}],
+                "usage": {"input_tokens": 5}, "stop_reason": "end_turn"}
+
+    client._post = respond
+    result = wa.run_evaluation(mixed, {0: "5", 1: "6"}, unit_code=unit_code, client=client, only_items=only_items)
+    return result, requests
+
+
+graded, sent = grade_mixed([pl.mock_responder("evaluation"), off_topic, counting_result])
+rows = graded["results"]
+check("16a. 다른 과목의 문항만 다시 평가해 두 문항 모두 완료",
+      [(row["itemIndex"], row["status"]) for row in rows] == [(0, "COMPLETED"), (1, "COMPLETED")]
+      and rows[1]["evaluation"]["evaluation"]["mainConceptId"] == counting_concept
+      and graded["usage"]["input_tokens"] == 15 and len(sent) == 3)
+check("16b. 재평가의 실제 문항·확인한 답 유지와 전체 수학 개념 목록",
+      counting_concept not in sent[1]["system"][0]["text"]
+      and counting_concept in sent[2]["system"][0]["text"]
+      and all("책 3권" in call["messages"][0]["content"] and "정답(answer_key): 6" in call["messages"][0]["content"]
+              for call in sent[1:]))
+check("16c. 전체 로컬 검증과 별개인 구조화 출력 요청은 보내지 않음",
+      all("output_config" not in call for call in sent))
+regraded, sent = grade_mixed([dict(counting_result, main_concept_code=None), counting_result], [1])
+check("16d. 주 개념을 찾지 못한 문항에 전체 목록을 한 번 사용",
+      len(sent) == 2 and regraded["results"][0]["rawOutput"]["main_concept_code"] == counting_concept)
+rejected, sent = grade_mixed([off_topic, off_topic], [1])
+check("16e. 전체 수학 평가도 범위 밖이면 OFF_TOPIC을 유지",
+      len(sent) == 2 and rejected["results"][0]["status"] == "REJECTED"
+      and rejected["results"][0]["evaluation"]["error"]["errorCode"] == "OFF_TOPIC")
+rejected, sent = grade_mixed([unread], [1])
+check("16f. 판독 불가 문항은 범위를 넓혀 다시 물을 필요가 없음",
+      len(sent) == 1 and rejected["results"][0]["evaluation"]["error"]["errorCode"] == "UNREADABLE")
+regraded, sent = grade_mixed([{"gradable": True}, counting_result], [1], unit_code=None)
+check("16g. 일반 JSON 형식 오류도 재시도하고 원래 스키마로 검증",
+      len(sent) == 2 and "[형식 검사 실패]" in sent[1]["messages"][0]["content"]
+      and regraded["results"][0]["status"] == "COMPLETED")
 
 print(f"\n결과: {len(PASS)}/{len(PASS) + len(FAIL)}")
 sys.exit(1 if FAIL else 0)
