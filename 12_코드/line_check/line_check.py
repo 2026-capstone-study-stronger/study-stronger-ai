@@ -43,6 +43,7 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 import sympy as sp
+from sympy.core.function import AppliedUndef
 from sympy.parsing.latex import parse_latex
 
 # ---------------------------------------------------------------------------
@@ -220,6 +221,7 @@ def split_top_level_eq(t: str):
     return parts
 
 
+ARROW_RE = re.compile(r"\\to\b|\\rightarrow|\\Rightarrow|\\longrightarrow|→|⇒")
 NOTE_RE = re.compile(r"\((?=[^()]*[가-힣])[^()]*(?:\([^()]*\)[^()]*)*\)")
 
 
@@ -254,7 +256,9 @@ def statements_from_block(block) -> list[Statement]:
         prefix = bool(re.search(r"[가-힣]", line.split("$", 1)[0])) if "$" in line else False
         segs = []
         for seg in found:
-            segs.extend(split_top_level_comma(seg))     # 'a=1,\ b=3' → 'a=1', 'b=3'
+            # 'A=0 \to B=0', 'A ⇒ B': 화살표 양쪽은 '같다'가 아니라 '이어서 얻은 식'이므로 따로 진술로 나눈다 (12/5 실제 제출)
+            for piece in ARROW_RE.split(seg):
+                segs.extend(split_top_level_comma(piece))     # 'a=1,\ b=3' → 'a=1', 'b=3'
         for seg in segs:
             t = clean(seg)
             if not t:
@@ -389,6 +393,9 @@ def compare(a_raw, a, b_raw, b, allow_scale=True):
         return "SKIP_PARSE", ""
     if FUNC_VALUE_RE.search(a_raw) or FUNC_VALUE_RE.search(b_raw):
         return "SKIP_PARSE", "함수 기호의 값 (정의 필요)"
+    if a.atoms(AppliedUndef) or b.atoms(AppliedUndef):
+        # 'f(x)=(x-1)^2Q_1(x)+x+2 = (x-2)Q_2(x)+3': 같은 f(x)를 두 가지로 나타낸 식. 몫 Q_1, Q_2를 모르면 비교할 수 없다 (12/5)
+        return "SKIP_PARSE", "정의되지 않은 함수 (몫 Q(x) 등)"
     if not (b.free_symbols <= a.free_symbols):
         return "SKIP_NEW", f"새 문자 {sorted(map(str, b.free_symbols - a.free_symbols))}"
     if same_value(a, b):
@@ -419,6 +426,35 @@ def is_value_listing(st: Statement) -> bool:
     return False
 
 
+def _terms_shape(e):
+    """전개된 다항식의 항 모양(차수 묶음). 전개된 꼴이 아니면 None."""
+    try:
+        if not e.free_symbols:
+            return None
+        terms = e.args if e.is_Add else (e,)
+        # 괄호 묶음(덧셈이 안에 든 곱·거듭제곱)이 있으면 전개된 꼴이 아니다
+        if any(isinstance(x, sp.Add) for t in terms for x in sp.preorder_traversal(t) if x is not t or not e.is_Add and x is not e):
+            return None
+        return frozenset(sp.Poly(e, *sorted(e.free_symbols, key=str)).monoms())
+    except Exception:
+        return None
+
+
+def listing_not_step(a, b):
+    """등호 없이 이어진 두 식이 '계산 단계'가 아니라 나열·대입·새 식인 경우의 이유 (12/5 실제 제출 13건 중 12건 오경보).
+    인공 오독(숫자·부호만 바뀜)은 문자 구성과 식 모양을 바꾸지 않으므로 이 규칙으로 놓치지 않는다."""
+    if a is None or b is None:
+        return None
+    if a.is_Atom:                                   # '30' 다음 '60+30', '0' 다음 '8': 값 하나 뒤의 새 식·값
+        return "값 하나 다음 줄"
+    if a.free_symbols != b.free_symbols:            # 'ax^2+bx+c' → 'ax^2-9ax+6', '1-(a+b+c)+…' → '1-1-10-8': 조건 대입
+        return "문자 구성이 다름 (조건 대입·새 식)"
+    sa, sb = _terms_shape(a), _terms_shape(b)
+    if sa is not None and sa == sb:                 # '3x^2-9x+6', '2x^2-8x+6': 같은 꼴의 후보 나열
+        return "같은 꼴의 식 나열"
+    return None
+
+
 def compare_statements(s1: Statement, s2: Statement):
     """연속한 두 진술 비교. 결과 (status, note, 비교한 앞쪽 raw, 뒤쪽 raw)."""
     # (0) 같은 줄의 두 진술('$x=-1$, $x=3$')은 나열이므로 비교하지 않는다 / 설명 문장은 비교하지 않는다 (10/24 오후)
@@ -435,12 +471,18 @@ def compare_statements(s1: Statement, s2: Statement):
                 s1.parts_raw[-1], s2.parts_raw[0])
     # (나) 식 → 식
     if s1.kind == "expr" and s2.kind == "expr":
+        skip = listing_not_step(s1.parts[0], s2.parts[0])
+        if skip:
+            return "SKIP_TYPE", skip, s1.raw, s2.raw
         return (*compare(s1.parts_raw[0], s1.parts[0], s2.parts_raw[0], s2.parts[0]),
                 s1.parts_raw[0], s2.parts_raw[0])
     # (다) 방정식 → 방정식 : 해 집합 비교
     if (s1.kind == "eq" and s2.kind == "eq"
             and (len(s1.parts) == 2 or eq_residual(s1) is not None)
             and (len(s2.parts) == 2 or eq_residual(s2) is not None)):
+        if is_value_listing(s1) and not is_value_listing(s2):
+            # 'a=2' 다음 줄 '12-a=-5a': 앞 경우의 답을 구한 뒤 다른 경우를 새로 세운 것 (12/5 실제 제출)
+            return "SKIP_TYPE", "앞 줄이 구한 값 → 새 식 시작", s1.raw, s2.raw
         r1, r2 = eq_residual(s1), eq_residual(s2)
         if r1 is None or r2 is None:
             return "SKIP_PARSE", "", s1.raw, s2.raw
@@ -452,10 +494,15 @@ def compare_statements(s1: Statement, s2: Statement):
         if so1 and so2 and so1[0] == so2[0]:
             if so2[1] and so2[1] <= so1[1]:
                 return "OK_SOLUTION", f"해 {so2[1]} ⊆ {so1[1]}", s1.raw, s2.raw
+            if so1[1] and so1[1] <= so2[1]:          # 'a^3=-1' → 'a^6=1': 양변을 제곱해 얻은 식 (앞 식이면 뒤 식도 성립, 12/5)
+                return "OK_SOLUTION", f"앞 식에서 얻은 식: 해 {so1[1]} ⊆ {so2[1]}", s1.raw, s2.raw
             return "FLAG", f"해가 다름: 앞 {so1[1]} / 뒤 {so2[1]}", s1.raw, s2.raw
         return "SKIP_TYPE", "해 집합 비교 불가(문자 여러 개)", s1.raw, s2.raw
     # (라) 방정식 → 식 : 방정식 오른쪽 값을 이어서 정리한 경우만 비교
     if s1.kind == "eq" and s2.kind == "expr" and not is_name(s1.parts_raw[-1]):
+        skip = listing_not_step(s1.parts[-1], s2.parts[0])
+        if skip:                                     # 'a+bx=0' 다음 줄 '8': '= 0'과 새 값 8은 이어진 계산이 아님 (12/5)
+            return "SKIP_TYPE", skip, s1.raw, s2.raw
         return (*compare(s1.parts_raw[-1], s1.parts[-1], s2.parts_raw[0], s2.parts[0]),
                 s1.parts_raw[-1], s2.parts_raw[0])
     return "SKIP_TYPE", "", s1.raw, s2.raw
