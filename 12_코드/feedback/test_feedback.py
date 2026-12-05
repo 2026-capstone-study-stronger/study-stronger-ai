@@ -123,15 +123,24 @@ ok(not res["needsReview"] and all(c["passed"] for c in res["checks"]), "정상 �
 bad = copy.deepcopy(base)
 bad["diagnoses"][0]["blockId"] = "p9-b9"
 res = run_with("P01_V3", bad)
-ok(not check(res, "C1_EVIDENCE")["passed"] and res["needsReview"], "C1: 없는 블록 진단 → 제외·검토")
+ok(all(d["blockId"] != "p9-b9" for d in res["diagnoses"]) and check(res, "C1_EVIDENCE")["detail"].startswith("자동 수정")
+   and any(f.startswith("C1_EVIDENCE") for f in res["flags"]), "C1: 없는 블록 진단 → 제외하고 flags에 기록 (12/5: 자동 수정은 검토 대기 아님)")
 
 item_lc = copy.deepcopy(item)
 for b in item_lc["student_blocks"]:
     b["low_confidence"] = True
 client = AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(base))
 res = feedback.build_feedback(item_lc, ev, answer_key=key, client=client)[0]
-ok(all(d["errorType"] not in checks.LOW_CONF_BLOCKED for d in res["diagnoses"]) and res["modelFeedback"] is None,
-   "C1: 불확실 블록에는 계산·표기 진단과 모범 수정을 하지 않음")
+ok(all(d["errorType"] not in checks.LOW_CONF_BLOCKED for d in res["diagnoses"])
+   and (res["modelFeedback"] is None or res["modelFeedback"]["fixedLines"] == []),
+   "C1: 불확실 블록에는 계산·표기 진단과 고친 줄(모범 수정)을 하지 않음 (인용·설명은 12/5부터 허용)")
+item_unread = copy.deepcopy(item)
+qb = base["modelFeedback"]["quoteBlockId"] if base.get("modelFeedback") else None
+for b in item_unread["student_blocks"]:
+    if b["block_id"] == qb:
+        b["content"] += " [판독 불가]"
+res = feedback.build_feedback(item_unread, ev, answer_key=key, client=AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(base)))[0]
+ok(qb is None or res["modelFeedback"] is None, "C1: '판독 불가'가 남은 줄은 모범 피드백에 인용하지 않음")
 lc2 = copy.deepcopy(base); lc2["diagnoses"][0]["errorType"] = "REASONING_ERROR"
 ev_r = copy.deepcopy(ev); ev_r["errors"] = [dict(ev_r["errors"][0], type="REASONING_ERROR")] if ev_r.get("errors") else ev_r.get("errors", [])
 res = feedback.build_feedback(item_lc, ev_r, answer_key=key, client=AIClient(mock=True, mock_responder=lambda n: copy.deepcopy(lc2)))[0]
@@ -155,7 +164,8 @@ ok(res["modelFeedback"]["fixedLines"][0]["verified"] is True, "C3: 맞는 고친
 bad = copy.deepcopy(base)
 bad["modelFeedback"]["fixedLines"] = [{"blockId": "p1-b4", "original": "$f(-1)=7+k$", "fixed": "$f(-1)=-1-3+9+k=6+k$"}]
 res = run_with("P01_V3", bad)
-ok(res["modelFeedback"]["fixedLines"] == [] and not check(res, "C3_FIXED_LINES")["passed"], "C3: 틀린 고친 줄 → 지움")
+ok(res["modelFeedback"]["fixedLines"] == [] and check(res, "C3_FIXED_LINES")["detail"].startswith("자동 수정")
+   and not res["needsReview"], "C3: 틀린 고친 줄 → 지우고 검토 대기로 보내지 않음 (12/5)")
 
 c_item, c_ev, c_key = case("P01_V4")
 c_base = feedback.mock_output(c_item, c_ev, c_key)

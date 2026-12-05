@@ -42,8 +42,16 @@ def _blocks(item_tr):
 class Checker:
     def __init__(self):
         self.results = []
+        self.flags = []          # 검사기가 스스로 고치고 끝난 것 (교사 검토 대기로 보내지 않음, 12/5)
 
-    def add(self, cid, passed, detail):
+    def add(self, cid, passed, detail, fixed=False):
+        """fixed=True: 문제를 찾았지만 그 부분을 빼거나 학생 글로 바꿔 이미 고친 경우.
+        학생에게 가는 첨삭에 문제가 남지 않으므로 통과로 기록하고 flags에만 남긴다 (12/5 실제 제출: 검토 대기 15문항 중 10문항,
+        그중 9문항이 이런 자동 수정이었음). 진단이 모두 빠져 설명이 없어지면 C2가 따로 잡는다."""
+        if fixed and not passed:
+            self.results.append({"id": cid, "passed": True, "detail": f"자동 수정: {detail}"})
+            self.flags.append(f"{cid}: {detail}")
+            return
         self.results.append({"id": cid, "passed": bool(passed), "detail": detail})
 
     @property
@@ -76,13 +84,25 @@ def check_evidence(out, item_tr, ck: Checker):
     mf = out.get("modelFeedback")
     if mf:
         b = blocks.get(mf["quoteBlockId"])
-        if b is None or b.get("low_confidence"):
+        # 불확실 줄도 인용은 허용한다: 인용은 학생 글을 그대로 옮기는 것이라 오독이 있어도 학생이 바로 알아본다.
+        # '판독 불가'가 남은 줄만 막는다 (12/5 실제 제출: 확인을 마친 제출도 묻지 않은 줄은 불확실 표시가 남아 6문항이 검토 대기)
+        if b is None or "판독 불가" in b.get("content", ""):
             problems.append(f"모범 피드백 인용 블록 {mf['quoteBlockId']} 사용 불가 → 모범 피드백 제외")
             out["modelFeedback"] = None
+        elif b.get("low_confidence") or any((blocks.get(fl.get("blockId")) or {}).get("low_confidence") for fl in mf.get("fixedLines") or []):
+            # 불확실 줄을 고친 줄(모범 수정)은 오독을 '실수'로 고칠 수 있어 뺀다. 인용과 설명은 남긴다
+            n0 = len(mf.get("fixedLines") or [])
+            mf["fixedLines"] = [fl for fl in mf.get("fixedLines") or [] if not (blocks.get(fl.get("blockId")) or {}).get("low_confidence")
+                                and not (fl.get("blockId") is None and b.get("low_confidence"))]
+            if len(mf["fixedLines"]) != n0:
+                problems.append(f"불확실 블록의 고친 줄 {n0 - len(mf['fixedLines'])}개 제외")
+            if _norm(mf["quote"]) not in _norm(b["content"]):
+                mf["quote"] = b["content"].split("\n")[0][:120]
+                problems.append("모범 피드백 인용을 학생 글로 바꿈")
         elif _norm(mf["quote"]) not in _norm(b["content"]):
             mf["quote"] = b["content"].split("\n")[0][:120]
             problems.append("모범 피드백 인용을 학생 글로 바꿈")
-    ck.add("C1_EVIDENCE", not problems, "; ".join(problems) or "모든 진단이 학생 줄을 가리킴")
+    ck.add("C1_EVIDENCE", not problems, "; ".join(problems) or "모든 진단이 학생 줄을 가리킴", fixed=True)
 
 
 # ---------------------------------------------------------------- C2
@@ -156,8 +176,9 @@ def check_fixed_lines(out, ck: Checker):
         n_none += v is None
         kept.append(fl)
     mf["fixedLines"] = kept
+    # 검산이 맞지 않는 줄은 빼고 보여 준다. '$a+b=1-c$'처럼 문제 조건을 써야 맞는 줄도 여기서 빠지므로 검토 대기로 보내지 않는다 (12/5)
     ck.add("C3_FIXED_LINES", not problems,
-           "; ".join(problems) or f"검산 통과 {n_ok}줄, 검산 대상 아님 {n_none}줄")
+           "; ".join(problems) or f"검산 통과 {n_ok}줄, 검산 대상 아님 {n_none}줄", fixed=True)
 
 
 # ---------------------------------------------------------------- C4

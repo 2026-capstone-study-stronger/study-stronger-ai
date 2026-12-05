@@ -257,7 +257,7 @@ def _assemble(out, evaluation, item_tr, ck, bank, source_key, ai_ok, learner_ctx
                        "misconception": _mc_obj(d.get("misconceptionId")), "explanation": d["explanation"]} for d in out["diagnoses"]],
         "hints": [{"level": i + 1, "text": h, "collapsed": i > 0} for i, h in enumerate(out["hints"])],
         "modelFeedback": model, "conceptCard": _concept_card(out, evaluation), "visuals": visuals, "similarQuestions": sims, "nextSteps": steps,
-        "checks": ck.results, "needsReview": ck.failed or not ai_ok, "flags": flags,
+        "checks": ck.results, "needsReview": ck.failed or not ai_ok, "flags": flags + ck.flags,
     }
     if out.get("alternativeSolution"):                  # 다른 풀이: C9를 통과한 것만, 있을 때만 키가 생긴다 (11/26)
         result["alternativeSolution"] = out["alternativeSolution"]
