@@ -12,6 +12,8 @@
      save_transcription(새 버전) → 작업 재개
   ⑥ 평가 ─────────────────────────────▶ run_evaluation(...)           문항별 [02 payload + 03 raw_output]
   ⑦ 문항마다 save_evaluation(02, raw_output=03)  ← 실패 문항은 save_evaluation_failure(02)
+  ⑥+⑦ 다수결 (12/5) ──────────────────▶ run_evaluation_and_feedback(...)  같은 문항 N회(기본 3) 채점·첨삭 → 다수결에 가장 가까운 1회
+     반환값의 evaluation["results"]·feedback["results"]를 위와 똑같이 저장. 설정 feedback_votes=1이면 기존과 같음
 
 원칙
   - ID는 서버가 준다(submissionId, transcriptionId, fileId). 어댑터는 서버 ID를 그대로 쓴다.
@@ -352,6 +354,153 @@ def run_feedback(transcription: dict, evaluation_results: list, answer_keys=None
     if learner_store is not None and learner_id:
         res["learnerObservations"] = obs_rows
     return res
+
+
+# ---------------------------------------------------------------------------
+# ⑥+⑦ 다수결 채점·첨삭 (12/5). 서버는 run_evaluation → run_feedback 대신 이 함수 하나를 불러도 된다.
+#   같은 문항을 N번(기본 3, decisions feedback_votes) 따로 채점·첨삭하고, 다수결 결과(2회 이상 나온 등급·오류 유형·
+#   빨간 줄·진단)와 가장 많이 겹치는 1회 결과를 그대로 쓴다. 지적을 합쳐 새 문장을 만들지 않으므로 첨삭 문장은 자연스럽다.
+#   12/3 실측 (같은 300건 6회, 3회 다수결 두 번끼리 비교): 원인 진단 일치 63.4% → 73.1%, 오류 유형 81.8% → 88.7%,
+#   틀린 줄 93.1% → 95.3%, 등급 93.3% → 95.7%. 풀이당 빨간 줄·진단 수는 그대로 (지적을 줄여서 얻은 값이 아님).
+#   비용은 N배, 시간은 N번을 동시에 돌려 거의 같다.
+# ---------------------------------------------------------------------------
+def _vote_view(ev_res: dict, fb_res: dict | None) -> dict:
+    ev02 = ev_res.get("evaluation") or {}
+    e = ev02.get("evaluation") or {}
+    errs = e.get("errors") or []
+    f = (fb_res or {}).get("feedback") or {}
+    marks = [(m.get("blockId"), m.get("kind")) for m in f.get("marks") or []]
+    return {"grade": e.get("grade"),
+            "ety": frozenset(x.get("type") for x in errs),
+            "mlines": frozenset(b for b, _ in marks),
+            "err": frozenset(b for b, k in marks if k == "ERROR"),
+            "diag": frozenset((d.get("blockId"), d.get("errorType")) for d in f.get("diagnoses") or []),
+            "fixq": (f.get("modelFeedback") or {}).get("quoteBlockId")}
+
+
+def _pick_majority(views: list[dict]) -> tuple[int, float]:
+    """views 중 다수결 결과와 가장 가까운 것의 번호와 점수(0~1)."""
+    n = len(views)
+    need = n // 2 + 1
+
+    def maj(key):
+        from collections import Counter
+        c = Counter(z for v in views for z in v[key])
+        return frozenset(k for k, m in c.items() if m >= need)
+
+    from collections import Counter
+    grade = Counter(v["grade"] for v in views).most_common(1)[0][0]
+    fixq = Counter(v["fixq"] for v in views).most_common(1)[0][0]
+    m = {k: maj(k) for k in ("ety", "mlines", "err", "diag")}
+    jac = lambda a, b: 1.0 if not a and not b else len(a & b) / len(a | b)
+    scores = [((v["grade"] == grade) * 2 + sum(jac(v[k], m[k]) for k in m) + (v["fixq"] == fixq) * 0.5) / 6.5
+              for v in views]
+    best = max(range(n), key=lambda i: (scores[i], -i))
+    return best, round(scores[best], 3)
+
+
+class _ShadowLearnerStore:
+    """다수결 실행마다 학생 모델을 따로 갱신하지 않도록 복사본으로 첨삭만 만든다. 실제 갱신은 고른 결과로 한 번."""
+    def __init__(self, real):
+        self.real, self.states = real, {}
+
+    def get(self, learner_id):
+        import copy
+        if learner_id not in self.states:
+            self.states[learner_id] = copy.deepcopy(self.real.get(learner_id))
+        return self.states[learner_id]
+
+    def save(self, state):
+        pass
+
+
+def _add_usage(a: dict, b: dict) -> dict:
+    out = dict(a or {})
+    for k, v in (b or {}).items():
+        out[k] = out.get(k, 0) + v if isinstance(v, (int, float)) else v
+    return out
+
+
+def run_evaluation_and_feedback(transcription: dict, answer_keys=None, sub_type: str = "PROBLEM_SOLVING",
+                                unit_code: str | None = None, meta: dict | None = None, client=None,
+                                only_items: list[int] | None = None, votes: int | None = None,
+                                learner_store=None, learner_id: str | None = None, learner_params=None,
+                                **feedback_kwargs) -> dict:
+    """run_evaluation + run_feedback를 votes번 동시에 돌려 문항마다 다수결에 가장 가까운 1회 결과를 고른다.
+    votes: 기본은 decisions.json feedback_votes (없으면 1). 1이면 지금과 똑같이 한 번만 돈다.
+    feedback_kwargs: run_feedback의 나머지 인자 (bank_paths, classification, mapping_db 등)
+    → {"evaluation": run_evaluation과 같은 형식, "feedback": run_feedback과 같은 형식,
+       "votes": N, "chosen": {itemIndex: 고른 실행 번호}, "agreement": {itemIndex: 다수결과 겹친 정도 0~1}}
+    저장은 지금처럼 evaluation["results"]를 save_evaluation, feedback["results"]를 첨삭 저장에 쓰면 된다.
+    학생 모델(learner_store)은 고른 결과로 한 번만 갱신한다."""
+    from concurrent.futures import ThreadPoolExecutor
+    from llm_to_api import load_decisions
+    votes = int(votes or load_decisions().get("feedback_votes", 1) or 1)
+
+    def chain(k):
+        shadow = _ShadowLearnerStore(learner_store) if (learner_store is not None and learner_id and votes > 1) else learner_store
+        c = client or pl.make_client()
+        ev = run_evaluation(transcription, answer_keys, sub_type, unit_code, meta=meta, client=c, only_items=only_items)
+        fb = run_feedback(transcription, ev["results"], answer_keys, client=c, learner_store=shadow, learner_id=learner_id,
+                          learner_params=learner_params, **feedback_kwargs)
+        return ev, fb
+
+    if votes <= 1:
+        ev, fb = chain(0)
+        return {"evaluation": ev, "feedback": fb, "votes": 1,
+                "chosen": {r["itemIndex"]: 0 for r in ev["results"]}, "agreement": {}}
+
+    with ThreadPoolExecutor(max_workers=votes) as ex:
+        runs = list(ex.map(chain, range(votes)))
+
+    by_item = {}
+    for k, (ev, fb) in enumerate(runs):
+        fmap = {f["itemIndex"]: f for f in fb["results"]}
+        for r in ev["results"]:
+            by_item.setdefault(r["itemIndex"], []).append((k, r, fmap.get(r["itemIndex"])))
+
+    ev_out, fb_out, chosen, agree = [], [], {}, {}
+    usage, seconds = {}, 0
+    for ev, _ in runs:
+        usage = _add_usage(usage, ev.get("usage"))
+        seconds = max(seconds, ev.get("seconds") or 0)
+    for idx in sorted(by_item):
+        cands = by_item[idx]
+        ok = [c for c in cands if c[1]["status"] == "COMPLETED" and c[2] and c[2]["status"] == "COMPLETED"]
+        if len(ok) >= 2:
+            i, score = _pick_majority([_vote_view(r, f) for _, r, f in ok])
+            k, r, f = ok[i]
+            agree[idx] = score
+        else:
+            k, r, f = (ok or cands)[0]
+        chosen[idx] = k
+        ev_out.append(r)
+        fb_out.append(f or {"itemIndex": idx, "itemLabel": r.get("itemLabel"), "status": "SKIPPED", "feedback": None,
+                            "needsReview": False, "mode": None})
+
+    fb_res = {"results": fb_out, "contractVersion": runs[0][1].get("contractVersion")}
+    if learner_store is not None and learner_id:
+        obs_rows = []
+        fb_dir = str(Path(__file__).resolve().parents[1] / "feedback")
+        if fb_dir not in sys.path:
+            sys.path.insert(0, fb_dir)
+        import data as fb_data
+        bkt = _bkt()
+        state = learner_store.get(learner_id)
+        for r, f in zip(ev_out, fb_out):
+            ev02 = r.get("evaluation") or {}
+            ev = ev02.get("evaluation")
+            if not ev or not f or f.get("status") != "COMPLETED":
+                continue
+            bkt.observe_evaluation(state, ev02, params=learner_params, log=obs_rows)
+            cands = [m["id"] for m in fb_data.misconceptions_for(ev.get("mainConceptId"))]
+            ctx = bkt.feedback_context(state, ev02, cands, params=learner_params)
+            bkt.record_feedback(state, f["feedback"], ctx)
+        learner_store.save(state)
+        fb_res["learnerObservations"] = obs_rows
+
+    return {"evaluation": {"results": ev_out, "usage": usage, "seconds": seconds, "contractVersion": CONTRACT_VERSION},
+            "feedback": fb_res, "votes": votes, "chosen": chosen, "agreement": agree}
 
 
 # ---------------------------------------------------------------------------

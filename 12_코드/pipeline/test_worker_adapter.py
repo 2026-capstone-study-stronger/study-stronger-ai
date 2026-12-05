@@ -431,5 +431,63 @@ check("16g. 일반 JSON 형식 오류도 재시도하고 원래 스키마로 검
       len(sent) == 2 and "[형식 검사 실패]" in sent[1]["messages"][0]["content"]
       and regraded["results"][0]["status"] == "COMPLETED")
 
+# 17. 다수결 채점·첨삭 (12/5): 3회 중 다수결에 가장 가까운 1회 결과를 그대로 고름
+def _fake_runs(plan):
+    """plan[k] = (등급, 오류 유형, 빨간 줄) 실행 k의 결과. run_evaluation / run_feedback 대역."""
+    calls = {"ev": 0, "fb": 0}
+    import threading
+    lock = threading.Lock()
+
+    def fake_ev(transcription, *a, **kw):
+        with lock:
+            k = calls["ev"]; calls["ev"] += 1
+        grade, ety, red = plan[k]
+        ev02 = {"status": "COMPLETED", "evaluationId": f"e{k}",
+                "evaluation": {"grade": grade, "errors": [{"type": ety, "evidenceBlockIds": [red]}] if ety else []}}
+        return {"results": [{"itemIndex": 0, "itemLabel": "1", "attemptNo": 1, "status": "COMPLETED",
+                             "evaluation": ev02, "rawOutput": {"run": k}}], "usage": {"input_tokens": 10}, "seconds": 1.0}
+
+    def fake_fb(transcription, results, *a, **kw):
+        with lock:
+            calls["fb"] += 1
+        k = results[0]["rawOutput"]["run"]
+        grade, ety, red = plan[k]
+        fb = {"marks": [{"blockId": red, "kind": "ERROR"}] if ety else [],
+              "diagnoses": [{"blockId": red, "errorType": ety}] if ety else [], "modelFeedback": {"quoteBlockId": red}}
+        return {"results": [{"itemIndex": 0, "itemLabel": "1", "evaluationId": f"e{k}", "status": "COMPLETED",
+                             "feedback": fb, "needsReview": False, "mode": "AI"}], "contractVersion": "FEEDBACK_20261101"}
+    return fake_ev, fake_fb, calls
+
+
+_orig = (wa.run_evaluation, wa.run_feedback)
+try:
+    wa.run_evaluation, wa.run_feedback, calls = _fake_runs(
+        [("B", "CALCULATION_ERROR", "p1-b3"), ("A", None, None), ("B", "CALCULATION_ERROR", "p1-b3")])
+    out = wa.run_evaluation_and_feedback({"submissionId": "s"}, votes=3, client=object())
+    ev0 = out["evaluation"]["results"][0]["evaluation"]["evaluation"]
+    fb0 = out["feedback"]["results"][0]["feedback"]
+    check("17a. 3회 중 2회 나온 결과(B·계산 오류·p1-b3)를 고름",
+          out["votes"] == 3 and ev0["grade"] == "B" and fb0["diagnoses"][0]["blockId"] == "p1-b3"
+          and out["chosen"][0] in (0, 2) and calls == {"ev": 3, "fb": 3})
+    check("17b. 고른 실행의 채점과 첨삭이 짝이 맞음 (같은 evaluationId)",
+          out["evaluation"]["results"][0]["evaluation"]["evaluationId"] == out["feedback"]["results"][0]["evaluationId"])
+    check("17c. 사용량은 3회 합계", out["evaluation"]["usage"]["input_tokens"] == 30)
+    wa.run_evaluation, wa.run_feedback, calls = _fake_runs([("A", None, None)])
+    one = wa.run_evaluation_and_feedback({"submissionId": "s"}, votes=1, client=object())
+    check("17d. votes=1이면 기존처럼 한 번만", calls == {"ev": 1, "fb": 1} and one["votes"] == 1)
+    import llm_to_api as _L2
+    check("17e. 기본 설정 feedback_votes = 3", _L2.load_decisions().get("feedback_votes") == 3)
+
+    class _Store:
+        def __init__(self): self.saves = 0; self.st = {"n": 0}
+        def get(self, _): return self.st
+        def save(self, _): self.saves += 1
+    shadow = wa._ShadowLearnerStore(_Store())
+    s1 = shadow.get("u"); s1["n"] = 5; shadow.save(s1)
+    check("17f. 다수결 실행 중 학생 모델은 복사본만 바뀌고 실제 저장은 없음",
+          shadow.real.st["n"] == 0 and shadow.real.saves == 0)
+finally:
+    wa.run_evaluation, wa.run_feedback = _orig
+
 print(f"\n결과: {len(PASS)}/{len(PASS) + len(FAIL)}")
 sys.exit(1 if FAIL else 0)
